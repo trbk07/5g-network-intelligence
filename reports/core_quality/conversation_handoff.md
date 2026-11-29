@@ -1,5 +1,26 @@
 # Conversation handoff — 2026-11-29
 
+## Current goal tracker: BLOCKED, original objective INCOMPLETE
+
+The goal tool confirmed `blocked` after three consecutive goal turns with no
+scientific progress and the same verified impasse. Local/remote source was
+`4db50a758f741d115274012d88854d528259998c`; plan/data-screen/correction evidence
+was unchanged. Forecast/risk quality gates fail, the bounded model/policy
+search and one correction job are consumed, and no eligible independent DLPRB
+test is available. This is an operational status update, not project progress,
+quality PASS, a paused/completed goal, or permission to reset any budget.
+
+Resume requires eligible unseen data and a prospectively authorized bounded
+follow-up protocol for new experiments. Preserve owner work and all frozen
+artifacts/holdout boundaries. No further fitting, selection, calibration,
+scientific scoring, dataset search or job submission was performed by this
+audit. If the owner resumes a blocked goal, start a fresh blocked-audit count;
+do not carry the old three-turn counter forward automatically.
+
+Earlier `active` tracker statements below are historical snapshots; current
+status is BLOCKED. Latest code-source CI at 4db50a7 was verified SUCCESS,
+run46224868622. Subsequent blocker-status commit changes only plan/ledger/handoff.
+
 ## Latest verified state: causal risk correction COMPLETE
 
 Read `risk_policy_correction/README.md`, protocol, execution_receipt and import

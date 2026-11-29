@@ -172,7 +172,7 @@
   "goal_complete": false,
   "goal_tracker_status_at_reconciliation": "active",
   "goal_reconciliation_date": "2026-11-29",
-  "goal_status_note": "Bounded execution completion is not completion of the original user goal. Forecasting and primary risk quality gates are unmet; independent generalization is unverified. Preserve all prior results and stop rules.",
+  "goal_status_note": "Original goal remains INCOMPLETE. Tracker blocked after three consecutive no-progress goal turns confirmed unchanged scientific blockers: failed point/risk quality gates, consumed bounded search/correction allowances, and no eligible independent DLPRB test. Completion is not claimed and budgets are not reset.",
   "unmet_goal_outcomes": {
     "forecasting_quality": "NO GAIN; practical 3% gate and strongest matched-control gate not met",
     "risk_prediction": "NO GAIN; corrected primary mean recall gain 0.6639 pp <10 pp; direct FPR above5% at every horizon",
@@ -228,5 +228,30 @@
     "scientific_evaluation_location": "hosted_kaggle_cpu",
     "calibration_fits": 0,
     "correction_jobs_used": 1
+  },
+  "goal_tracker_status": "blocked",
+  "goal_blocker_audit": {
+    "status": "BLOCKED_CONFIRMED_BY_GOAL_TOOL",
+    "consecutive_no_progress_goal_turns": 3,
+    "audited_source_commit": "4db50a758f741d115274012d88854d528259998c",
+    "observed_utc": "2026-11-29T04:31:17.771598+00:00",
+    "checks": {
+      "local_remote_head_unchanged": true,
+      "plan_and_blocker_evidence_unchanged": true,
+      "point_gate_unmet": true,
+      "risk_gate_unmet": true,
+      "fresh_evaluation_blocked": true,
+      "no_further_search_authorized": true,
+      "correction_allowance_consumed": true,
+      "quality_checkboxes_remain_unchecked": true
+    },
+    "unblocking_requirements": [
+      "Eligible genuinely unseen compatible DLPRB data with verified provenance, license, chronology, semantics and adequate history.",
+      "A prospectively authorized bounded follow-up protocol and budget before additional model/policy experiments; prior holdout and frozen artifacts remain protected."
+    ],
+    "model_fits_this_audit": 0,
+    "policy_selections_this_audit": 0,
+    "scientific_evaluations_this_audit": 0,
+    "completion_claimed": false
   }
 }

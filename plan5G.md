@@ -49,10 +49,12 @@
 
 ### 0.4. Tiến độ đã xác minh — cập nhật 29/11/2026
 
-**Trạng thái goal gốc: CHƯA HOÀN THÀNH.** Hoàn tất các thí nghiệm có giới
-hạn không đồng nghĩa đã giải quyết ba mục tiêu chất lượng. Goal tracker giữ
-`active`; danh sách dưới đây ghi kết quả chưa đạt, không mở thêm ngân sách
-hoặc cho phép chạy lại search đã dừng theo §13:
+**Trạng thái goal gốc: CHƯA HOÀN THÀNH — BLOCKED.** Hoàn tất thí nghiệm
+có giới hạn không đồng nghĩa đã giải quyết ba mục tiêu chất lượng. Goal tracker
+đã chuyển sang `blocked` sau ba lượt liên tiếp xác minh cùng blocker: quality
+gates chưa đạt, số lượt nghiên cứu cho phép đã dùng hết và chưa có fresh DLPRB
+data đủ điều kiện. Cần dữ liệu phù hợp và protocol/ngân sách bổ sung được chốt
+trước để tiếp tục; trạng thái này không mở lại search đã dừng theo §13:
 
 - [ ] Forecasting Quality: candidate đạt §2.4 — **NO GAIN**; mức giảm MAE
   tương đối trung bình 0,1765% / 0,1416% theo hai fold, dưới gate 3%; thua strongest matched control.
