@@ -2,7 +2,7 @@
 # 5G Network Intelligence — Master Plan v8.1
 ## Closeout & Portfolio Finalization Edition
 
-**Beam-level DLPRB Forecasting & Historical Capacity-Risk Monitoring**  
+**Beam-level DLPRB Forecasting & Historical Capacity-Risk Monitoring**
 **Solo project · AI Engineer Portfolio / VDT · Closeout Sprint: 6 giờ (không training thêm)**
 
 > **Vị trí tài liệu:** Đây là **master plan duy nhất** thay thế phạm vi thực thi của v6.1, v7.0 và v8.0. Lịch sử Git, release `v1.0.0`, tag `pre-holdout`, frozen artifacts và toàn bộ báo cáo kết quả lịch sử trong `reports/` phải được giữ nguyên tuyệt đối.
