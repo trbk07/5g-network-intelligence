@@ -124,10 +124,10 @@ Không chạy lại phần lịch sử đã đạt chỉ để tick.
 - [x] T7.1–T7.6: frozen-product inference/API/dashboard/Docker/assets/smoke —
   fresh remote-clone QA tại `b834242`, 72 CPU/API point comparisons;
   `reports/core_quality/engineering_qa.md`, `clean_clone_qa.json`.
-- [x] T8.1: non-fitting QA/lint/CI — source `cf41c81` remote CI 94 PASS;
-  expanded local subset 102 PASS/1 fitting test deselected, full source lint PASS;
-  `reports/core_quality/risk_policy_correction/engineering_verification.json`.
-  Frozen-product clone tại `b834242`; CI của commit import được ghi riêng khi có kết quả.
+- [x] T8.1: non-fitting QA/lint/CI — correction/import source `3b33b32` remote CI
+  102 PASS/1 fitting test deselected, full source lint PASS (run `46224420350`);
+  `reports/core_quality/risk_policy_correction/remote_ci_verification.json`.
+  Local 102-test QA có receipt riêng; frozen-product clone tại `b834242`.
 - [x] T8.2: CPU latency/load/RAM/image benchmark —
   `reports/core_quality/inference_benchmark.json`; không claim SLA.
 - [x] T8.3: final report từ outputs thật, giữ kết quả âm/blocker —
@@ -464,7 +464,7 @@ Trong task 5, tối đa 1h tìm fresh DLPRB dataset nếu cần. Nếu chưa có
 
 ### Engineering và portfolio
 - [x] G7 Shared inference, API 5 endpoints, dashboard offline, Docker smoke, parity và artifact integrity — frozen product, source QA `b834242`.
-- [x] G8 CI/lint/tests, clean clone, latency benchmark thật, report, README, model card và release manifest — frozen-product clone `b834242`, final source CI `cf2414f` PASS, `reports/core_quality/final_qa.json`; giữ v1.0.0 theo stop rules.
+- [x] G8 CI/lint/tests, clean clone, latency benchmark thật, report, README, model card và release manifest — frozen-product clone `b834242`, correction/import source CI `3b33b32` 102 PASS, `reports/core_quality/risk_policy_correction/remote_ci_verification.json`; giữ v1.0.0 theo stop rules.
 - [x] Git commits, data/config/artifact hashes và results có provenance; no local fitting/no holdout tuning — commits `872dd13` / `c2a1c37` / `cf2414f`, hosted hashes verified, owner identity giữ nguyên.
 - [x] Final report ghi `VERIFIED / NO GAIN / BLOCKED / PENDING` cho từng hạng mục, dataset đã dùng, comparison, limitations, budget thực tế, task deferred — `reports/core_quality/final_report.md`.
 

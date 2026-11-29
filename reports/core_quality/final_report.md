@@ -150,6 +150,11 @@ New freeze/fresh scoring/promotion are not complete and remain unchecked in
 the plan. The valid research handoff can be finished while these claims remain
 unverified.
 
+The correction/import source `3b33b329b0566ebd947734f6109fe271025ee9a8` passed
+remote non-training CI: 102 tests, one cloud-fitting test deselected, full source
+lint PASS. [CI receipt](risk_policy_correction/remote_ci_verification.json) records
+run `46224420350`; committed aggregate/log hashes match the hosted identities.
+
 ## Delivery decision
 
 **Current decision:** the separate hosted correction and aggregate verification

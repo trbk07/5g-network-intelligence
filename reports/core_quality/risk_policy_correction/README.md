@@ -74,6 +74,13 @@ no automatic retry or further search follows these results.
   forbidden execution and raw-array access. No metric or bootstrap was
   recomputed locally; local work inspected saved aggregates and formatted this report.
 
+The aggregate importer/evidence commit `3b33b329b0566ebd947734f6109fe271025ee9a8`
+also passed remote CI: **102 tests, one cloud-fitting test deselected**, plus full
+source lint. [CI receipt](remote_ci_verification.json) records run `46224420350`;
+[local QA](engineering_verification.json) records its separate scope. All six
+committed aggregate/metadata files and the execution log match their hosted
+hashes. These checks validate engineering and evidence integrity, not quality.
+
 ## Limits and current decision
 
 These are previously observed development labels. Causal availability is now

@@ -1,0 +1,20 @@
+{
+  "observed_utc": "2026-11-29T04:22:50.387941+00:00",
+  "repository": "trbk07/5g-network-intelligence",
+  "source_commit": "3b33b329b0566ebd947734f6109fe271025ee9a8",
+  "run_id": 46224420350,
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/trbk07/5g-network-intelligence/actions/runs/46224420350",
+  "scope": "Remote non-fitting lint and engineering/HTTP/causality/integrity tests; no scientific model evaluation",
+  "passed": 102,
+  "cloud_fitting_tests_deselected": 1,
+  "pytest_log_summary": "causal-and-api\tCausal, metric, policy-boundary and HTTP contracts (no fitting)\t2026-11-29T04:21:48.6295955Z 102 passed, 1 deselected, 1 warning in 1.82s",
+  "lint_log_summary": "causal-and-api\tLint\t2026-11-29T04:21:46.2454825Z All checks passed!",
+  "downloaded_ci_log_sha256": "67b7c68edd4e34427724264b3e60ce601445d8de7970c5c5741177039264f9f9",
+  "scientific_evaluation": false,
+  "workflow_rerun": false,
+  "committed_hosted_result_and_log_hashes": "PASS; all six aggregate/metadata files and execution log",
+  "protected_tracked_artifacts_config_source_original_metrics_protocol": "UNCHANGED versus preregistration cf41c81",
+  "note": "Subsequent checklist/receipt-only commit does not change the tested code or scientific artifacts."
+}

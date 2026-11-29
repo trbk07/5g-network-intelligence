@@ -33,6 +33,14 @@ notebooks47/48 are unchanged, unexecuted and AST-valid. Six imported result
 files plus the execution log retain their hosted hashes. Protected tracked
 artifacts/configs/source/original metrics/protocol remain unchanged.
 
+Correction evidence and importer committed/pushed at
+`3b33b329b0566ebd947734f6109fe271025ee9a8` on `core-quality-v8-review`.
+Remote CI run46224420350 is SUCCESS: 102 PASS, one cloud-fitting test
+deselected, full source lint PASS. See `risk_policy_correction/remote_ci_verification.json`.
+Committed hosted aggregate/log hashes match; protected artifacts/configs/source/
+original metrics/protocol are unchanged versus cf41c81. Subsequent commit is
+checklist/receipt-only. No main merge, new freeze or model promotion.
+
 Earlier sections below describe superseded intermediate states.
 
 ## Latest correction: risk chronology defect, G6 reopened

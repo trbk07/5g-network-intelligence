@@ -129,6 +129,14 @@
       "receipt": "reports/core_quality/risk_policy_correction/engineering_verification.json",
       "scientific_evaluation": false,
       "source_note": "102-test final QA observed before narrow notebook-formatting/Markdown cleanup; unchanged code verified"
+    },
+    "risk_policy_correction_import_remote_ci": {
+      "source_commit": "3b33b329b0566ebd947734f6109fe271025ee9a8",
+      "run_id": 46224420350,
+      "conclusion": "success",
+      "non_fitting_tests": 102,
+      "cloud_fitting_tests_deselected": 1,
+      "receipt": "reports/core_quality/risk_policy_correction/remote_ci_verification.json"
     }
   },
   "holdout_tuning": false,
