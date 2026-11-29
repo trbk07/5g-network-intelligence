@@ -20,3 +20,14 @@ keeping the already observed holdout unavailable for tuning.
 
 This literature check does not modify the frozen split, train a model, evaluate
 an unused target week or establish a forecasting-error lower bound.
+
+## Version follow-up — 2026-11-29
+
+[Version 3](https://arxiv.org/html/2504.17493v3), revised 2025-08-14, retains
+100 DLPRB beams, 70/10/20 and 96/24, and specifies 1,025 points. Its Table 1
+reports scaled MAE; it does not provide a matched full-panel benchmark for this
+project. The dataset link redirects to the same source as above, providing no
+new independent block or release-week calendar mapping. See the metadata-only
+[provenance recheck](../reports/core_quality/fresh_data_screen.md) for scope and
+an explicit correction to the historical minimum-length arithmetic. No frozen
+split, candidate, policy, artifact or result was changed.

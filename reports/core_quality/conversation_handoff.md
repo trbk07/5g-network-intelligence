@@ -1,5 +1,23 @@
 # Conversation handoff — 2026-11-29
 
+## Priority correction: original goal remains incomplete
+
+The owner rejected equating bounded investigation delivery with solving the
+original quality objectives. The goal tracker is active. Forecasting is NO GAIN,
+primary risk quality FAILS, and independent generalization is BLOCKED. Do not
+mark the goal complete based on the older bounded-delivery wording below.
+`execution_ledger.json` now records goal status separately from execution status;
+`plan5G.md` section 0.4 leaves all four outcome/promotion boxes unchecked.
+
+A metadata-only follow-up inspected arXiv v3 (2025-08-14) and the linked current
+publisher card at c9ecaf1. It identifies the same dataset alias/layout, with no
+new eligible data or continuity/exposure clearance. See `fresh_data_screen.md`.
+No new targets, model fits, scientific evaluation or cloud jobs were performed.
+The 18-fit/one-rerun stop rules and cumulative budgets remain binding. This is
+the first resumed blocker audit; do not mark the tracker blocked prematurely.
+A new conversation was not created. Preserve the existing handoff rather than
+claiming an automatic branch tool exists.
+
 Owner asks to transition conversations before 100 responses. This session has
 no tool to create/branch conversations automatically; this file preserves the
 continuation state. It is not evidence that a new conversation was created.

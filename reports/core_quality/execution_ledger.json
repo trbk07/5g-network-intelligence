@@ -109,11 +109,36 @@
   },
   "execution_status": "BOUNDED_PLAN_DELIVERED_WITH_NEGATIVE_RESULTS_AND_INDEPENDENT_TEST_BLOCKER",
   "finalized_utc": "2026-11-29T03:24:37.866608+00:00",
-  "required_work_remaining_in_authorized_scope": [],
+  "required_work_remaining_in_authorized_scope": [
+    "T6.4 new candidate freeze: ineligible until corresponding quality gates pass.",
+    "T6.5 fresh independent evaluation: blocked until compatible genuinely unseen data and a valid frozen protocol are available."
+  ],
   "milestone_commits": [
     "872dd1370f91a6e1dcfd20a2555133f155e3a6e0",
     "c2a1c37",
     "cf2414fc8d32d53c123333d8b51bc4a1492f8cd1"
   ],
-  "future_work_boundary": "Do not reopen search or resubmit completed jobs; any future independent study requires a genuinely fresh compatible source and separately bounded preregistered protocol."
+  "future_work_boundary": "Do not reopen search or resubmit completed jobs; any future independent study requires a genuinely fresh compatible source and separately bounded preregistered protocol.",
+  "goal_status": "INCOMPLETE",
+  "goal_complete": false,
+  "goal_tracker_status_at_reconciliation": "active",
+  "goal_reconciliation_date": "2026-11-29",
+  "goal_status_note": "Bounded execution completion is not completion of the original user goal. Forecasting and primary risk quality gates are unmet; independent generalization is unverified. Preserve all prior results and stop rules.",
+  "unmet_goal_outcomes": {
+    "forecasting_quality": "NO GAIN; practical 3% gate and strongest matched-control gate not met",
+    "risk_prediction": "FAIL; primary mean recall gain below 10 pp and assessment FPR above 5%",
+    "generalization": "BLOCKED; no eligible fresh independent evaluation"
+  },
+  "authorized_research_remaining": "No further model fits, threshold selection, calibration, new arms or broad dataset search under this exhausted study. Remaining compute does not reopen its stop rules.",
+  "provenance_recheck": {
+    "date": "2026-11-29",
+    "scope": "Narrow metadata-only follow-up of original paper v3 and its publisher dataset link",
+    "paper_version": "arXiv:2504.17493v3, 2025-08-14",
+    "publisher_card_revision": "c9ecaf1",
+    "result": "Same dataset alias and existing layout; no new eligible source or continuity/exposure clearance",
+    "new_target_download": false,
+    "new_cloud_job": false,
+    "model_fits": 0,
+    "evidence": "reports/core_quality/fresh_data_screen.md"
+  }
 }

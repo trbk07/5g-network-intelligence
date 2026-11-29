@@ -49,6 +49,19 @@
 
 ### 0.4. Tiến độ đã xác minh — cập nhật 29/11/2026
 
+**Trạng thái goal gốc: CHƯA HOÀN THÀNH.** Hoàn tất các thí nghiệm có giới
+hạn không đồng nghĩa đã giải quyết ba mục tiêu chất lượng. Goal tracker giữ
+`active`; danh sách dưới đây ghi kết quả chưa đạt, không mở thêm ngân sách
+hoặc cho phép chạy lại search đã dừng theo §13:
+
+- [ ] Forecasting Quality: candidate đạt §2.4 — **NO GAIN**; mức giảm MAE
+  tương đối trung bình 0,1765% / 0,1416% theo hai fold, dưới gate 3%; thua strongest matched control.
+- [ ] Risk Prediction: P90 recall tăng ≥10 điểm phần trăm tại FPR ≤5% —
+  **FAIL**; mức tăng trung bình +0,0907 điểm phần trăm, assessment FPR vượt 5%.
+- [ ] Generalization: fresh independent DLPRB evaluation — **BLOCKED**;
+  chưa có nguồn tương thích đủ điều kiện, không dùng lại holdout đã quan sát.
+- [ ] Freeze/promotion mới — **INELIGIBLE** do các gate trên chưa đạt.
+
 Tick `[x]` nghĩa là deliverable/quy trình đã được kiểm chứng, **không có nghĩa
 model đã đạt quality gate**. Kết quả âm ghi `NO GAIN`; fresh test/promotion
 chưa đủ điều kiện giữ `[ ]`. Evidence tổng hợp:

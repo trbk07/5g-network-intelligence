@@ -1,5 +1,12 @@
 # 5G Network Intelligence — v8 bounded completion report
 
+**Original user goal: INCOMPLETE (status reconciliation, 2026-11-29).**
+The bounded execution status below describes delivered experiments and engineering
+only. Forecasting Quality and primary Risk Prediction have not passed their
+quality gates; Generalization remains unverified. Keep the original goal active.
+The completed procedure checkboxes do not close these outcome gaps or authorize
+additional research beyond the existing stop rules.
+
 Date: 2026-11-29 (Asia/Bangkok). Authority: [plan5G.md](../../plan5G.md),
 existing-repository route, maximum 24 additional engineering hours / 8 hosted
 compute hours. This report supplements immutable historical release evidence.
