@@ -113,7 +113,7 @@ def run(keep=False, ref=None, report_dir="reports", project="fiveg-cleanqa"):
             ids = list(predictor.store.index)
             response = client.post("/forecast", json={"origin": 671, "beam_ids": ids})
             response.raise_for_status()
-            local = predictor.predict_forecast(ids, 671)
+            local = predictor.predict(ids, 671)
             pairs = 0
             for a, b in zip(response.json()["beams"], local["beams"], strict=True):
                 assert a["beam_id"] == b["beam_id"]
