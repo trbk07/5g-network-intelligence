@@ -132,7 +132,7 @@ reads saved reports by default. Historical executed snapshots and all results
 under `reports/` are immutable.
 
 Non-fitting engineering QA from an environment with the project development,
-ML and CPU Torch dependencies installed:
+ML, audit and CPU Torch dependencies installed:
 
 ```powershell
 ruff check .
