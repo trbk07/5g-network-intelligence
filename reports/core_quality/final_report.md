@@ -24,7 +24,7 @@ is distinct from a quality PASS or a production promotion.
 | G6 independent test | BLOCKED | [Bounded fresh-data screen](fresh_data_screen.md); no compatible fresh beam-DLPRB test with adequate history/provenance. |
 | Promotion | BLOCKED | Both primary quality gates fail; independent evidence absent. No new release candidate promoted. |
 | G7 | VERIFIED for frozen product | [Engineering QA](engineering_qa.md): 5 endpoints, Docker startup, dashboard, 72 CPU/API comparisons; research candidates are not deployed. |
-| G8 | VERIFIED for cited source; final tooling checks recorded separately | [Clean remote clone](clean_clone_qa.json), [real CI](https://github.com/trbk07/5g-network-intelligence/actions/runs/46214425938), [latency](inference_benchmark.json), existing release assets/portfolio. Earlier CI is not claimed for later commits. |
+| G8 | VERIFIED for cited sources | [Clean remote clone](clean_clone_qa.json) of frozen product at b834242, [final source CI](https://github.com/trbk07/5g-network-intelligence/actions/runs/46220060646) at cf2414f, [latency](inference_benchmark.json), existing release assets/portfolio and [final QA](final_qa.json). |
 
 ## Forecasting quality
 
@@ -129,3 +129,14 @@ models, seed/weight/calibration searches, quantile pilot and public hosting.
 New freeze/fresh scoring/promotion are not complete and remain unchecked in
 the plan. The valid research handoff can be finished while these claims remain
 unverified.
+
+## Delivery decision
+
+The bounded plan's required deliverables and engineering handoff are complete
+with the documented negative results and independent-test blocker. Milestone
+commits `872dd13`, `c2a1c37` and `cf2414f` preserve the owner's configured Git
+identity on `core-quality-v8-review`; the last source commit has successful
+remote CI. Final checklist/receipt-only updates do not change that code or
+scientific protocol. The plan keeps new freeze, fresh evaluation and promotion
+unchecked. This is a completed bounded investigation and reproducible prototype
+handoff, not confirmation that all three model-quality problems are solved.

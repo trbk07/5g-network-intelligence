@@ -102,8 +102,9 @@ Không chạy lại phần lịch sử đã đạt chỉ để tick.
 - [x] T7.1–T7.6: frozen-product inference/API/dashboard/Docker/assets/smoke —
   fresh remote-clone QA tại `b834242`, 72 CPU/API point comparisons;
   `reports/core_quality/engineering_qa.md`, `clean_clone_qa.json`.
-- [x] T8.1: non-fitting QA/lint/CI — kết quả CI thật tại `b834242` và local
-  suite được ghi trong engineering QA; không gán CI cũ cho commit mới.
+- [x] T8.1: non-fitting QA/lint/CI — CI source `cf2414f` PASS, expanded local
+  subset 65 PASS/1 deselected; frozen-product clone tại `b834242`.
+  `reports/core_quality/final_qa.json` ghi đúng source cho từng kiểm tra.
 - [x] T8.2: CPU latency/load/RAM/image benchmark —
   `reports/core_quality/inference_benchmark.json`; không claim SLA.
 - [x] T8.3: final report từ outputs thật, giữ kết quả âm/blocker —
@@ -112,8 +113,9 @@ Không chạy lại phần lịch sử đã đạt chỉ để tick.
   `README.md`, `docs/model_card.md` liên kết báo cáo v8.
 - [x] T8.5: reuse portfolio/CV/interview notes, screenshots/video và v1.0.0
   release assets; giữ release cũ theo §10/§13, không tạo release model mới.
-- [ ] T8.6: final source/tooling verification và milestone commit đang hoàn tất;
-  cập nhật sau khi tests/hash/link checks PASS.
+- [x] T8.6: final source/tooling verification và milestone commits — CI `cf2414f`
+  PASS, lint PASS, 96/96 protected/link checks và committed cloud hashes PASS;
+  owner identity giữ nguyên, evidence trên branch `core-quality-v8-review`.
 
 **Stop decision:** dừng point/risk search theo §13; không thêm arm hoặc điều
 chỉnh threshold từ assessment. Generalization và promotion vẫn chưa xác minh.
@@ -434,8 +436,8 @@ Trong task 5, tối đa 1h tìm fresh DLPRB dataset nếu cần. Nếu chưa có
 
 ### Engineering và portfolio
 - [x] G7 Shared inference, API 5 endpoints, dashboard offline, Docker smoke, parity và artifact integrity — frozen product, source QA `b834242`.
-- [ ] G8 CI/lint/tests, clean clone, latency benchmark thật, report, README, model card và release manifest — source-specific engineering QA đã có; final tooling/milestone checks đang hoàn tất.
-- [ ] Git commits, data/config/artifact hashes và results có provenance; no local fitting/no holdout tuning — hashes verified, milestone commit đang hoàn tất.
+- [x] G8 CI/lint/tests, clean clone, latency benchmark thật, report, README, model card và release manifest — frozen-product clone `b834242`, final source CI `cf2414f` PASS, `reports/core_quality/final_qa.json`; giữ v1.0.0 theo stop rules.
+- [x] Git commits, data/config/artifact hashes và results có provenance; no local fitting/no holdout tuning — commits `872dd13` / `c2a1c37` / `cf2414f`, hosted hashes verified, owner identity giữ nguyên.
 - [x] Final report ghi `VERIFIED / NO GAIN / BLOCKED / PENDING` cho từng hạng mục, dataset đã dùng, comparison, limitations, budget thực tế, task deferred — `reports/core_quality/final_report.md`.
 
 **Không tuyên bố:** confirmed congestion/incident detection khi không có labels thật; real-time monitoring khi replay; calibrated uncertainty nếu chưa kiểm chứng; generalization/SOTA khi không có matched benchmark; production-ready khi chỉ là prototype. Spatial features được phép mô tả chính xác khi đã triển khai, không claim GNN hoặc nghiên cứu spatial-temporal đã thắng nếu chưa có evidence.

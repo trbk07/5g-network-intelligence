@@ -61,9 +61,14 @@ deliverables, then completed a zero-fit hosted diagnostic (source `c2a1c37`):
 4.718 seconds, 2,880 beam rows, 768 tier/phase rows and plot, all verified.
 That job is COMPLETE and must not be resubmitted. It did not reopen point/risk
 search or change the negative findings. The expanded final CI subset passes
-65 tests locally (1 fitting test deselected). Finish/check the final checklist
-commit and corresponding remote CI if still pending in the ledger.
-No new model release or main merge is needed.
+65 tests locally (1 fitting test deselected), and source `cf2414f` has passed
+remote CI (run 46220060646). The final plan checkboxes reflect this evidence;
+G1–G8 execution/engineering are complete, with NO GAIN and fresh-test BLOCKED
+explicitly retained. Only new freeze, fresh independent scoring and promotion
+remain unchecked and ineligible. No new model release or main merge is needed.
+The bounded execution is delivered; do not auto-resubmit any completed job or
+start more research in a follow-on conversation merely because quality gates
+were not met. Read the final ledger/commit before answering a status request.
 Fresh independent evaluation cannot proceed without a compatible, genuinely
 unseen source and a separately bounded preregistered protocol. Report this
 limitation clearly; do not claim all model-quality/generalization gates passed.

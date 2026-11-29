@@ -78,11 +78,9 @@
       "failed": 0
     },
     "ci_observed": {
-      "source_commit": "872dd1370f91a6e1dcfd20a2555133f155e3a6e0",
+      "source_commit": "cf2414fc8d32d53c123333d8b51bc4a1492f8cd1",
       "status": "success",
-      "passed": 59,
-      "deselected": 1,
-      "url": "https://github.com/trbk07/5g-network-intelligence/actions/runs/46219365831"
+      "url": "https://github.com/trbk07/5g-network-intelligence/actions/runs/46220060646"
     },
     "clean_clone": "reports/core_quality/clean_clone_qa.json",
     "cpu_latency": "reports/core_quality/inference_benchmark.json",
@@ -97,9 +95,8 @@
   "production_promoted": false,
   "fresh_test": "BLOCKED; see fresh_data_screen.md",
   "pending": [
-    "Fresh independent DLPRB test: BLOCKED (bounded screen completed)",
-    "New promotion/freeze: not eligible; primary quality gates failed",
-    "Final tooling QA and milestone commit"
+    "Fresh independent DLPRB evaluation: BLOCKED, bounded screen completed",
+    "New candidate freeze/promotion: ineligible, primary quality gates failed"
   ],
   "budget_note": "Worker v2 555.900s; log through 600.680s. Failed bootstrap v1 log through 22.035s, no fit. Allocation overhead not measured exactly. Cumulative 24h engineering/8h hosted caps not reset. One diagnostic-only completion of the specifically identified T2.5 gap is capped at 1200s; no further fits or model/policy search.",
   "outcomes": {
@@ -109,5 +106,14 @@
     "risk_quality": "NO GAIN on primary P90; direct assessment FPR above 5% at every horizon",
     "generalization": "BLOCKED; no compatible fresh test",
     "stop_decision": "No further fits, weighting/calibration search, or new arms under this study"
-  }
+  },
+  "execution_status": "BOUNDED_PLAN_DELIVERED_WITH_NEGATIVE_RESULTS_AND_INDEPENDENT_TEST_BLOCKER",
+  "finalized_utc": "2026-11-29T03:24:37.866608+00:00",
+  "required_work_remaining_in_authorized_scope": [],
+  "milestone_commits": [
+    "872dd1370f91a6e1dcfd20a2555133f155e3a6e0",
+    "c2a1c37",
+    "cf2414fc8d32d53c123333d8b51bc4a1492f8cd1"
+  ],
+  "future_work_boundary": "Do not reopen search or resubmit completed jobs; any future independent study requires a genuinely fresh compatible source and separately bounded preregistered protocol."
 }

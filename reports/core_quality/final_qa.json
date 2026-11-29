@@ -22,7 +22,7 @@
     "conclusion": "success",
     "url": "https://github.com/trbk07/5g-network-intelligence/actions/runs/46214891464"
   },
-  "source_note": "These local results cover the final importer/tests/workflow working tree. New source-specific remote CI must be recorded after a milestone commit.",
+  "source_note": "Remote CI validates code/workflow/evidence at cf2414f. Subsequent final checklist/receipt-only updates do not change that source or scientific protocol. Product Docker clone remains tied to b834242.",
   "staged_hosted_identities": {
     "aggregate_metadata_files": 27,
     "logs": 2,
@@ -38,5 +38,17 @@
     "source_input_output_hashes": "PASS",
     "model_fits": 0,
     "local_scientific_evaluation": false
+  },
+  "remote_ci_final_source": {
+    "source_commit": "cf2414fc8d32d53c123333d8b51bc4a1492f8cd1",
+    "status": "success",
+    "url": "https://github.com/trbk07/5g-network-intelligence/actions/runs/46220060646"
+  },
+  "committed_hash_checks": "PASS: all 27 core-study files, all 4 descriptive output/metadata files and descriptive execution log retain original identities in Git",
+  "post_documentation_release_check": {
+    "passed": 96,
+    "failed": 0,
+    "local_fitting": false,
+    "scientific_scoring": false
   }
 }

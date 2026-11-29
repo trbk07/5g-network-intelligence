@@ -38,3 +38,9 @@ repeat import preserves identical evidence. Frozen data/release checks again
 pass **96/96**, recorded separately in `final_release_integrity.json`.
 These are integrity/engineering checks, not local scientific scoring or fitting.
 See `final_qa.json` for their scope; source-specific remote CI remains separate.
+
+The expanded source commit `cf2414fc8d32d53c123333d8b51bc4a1492f8cd1` subsequently
+passed [remote CI](https://github.com/trbk07/5g-network-intelligence/actions/runs/46220060646).
+This includes the saved diagnostic source/output identities and synthetic
+diagnostic math tests. It is distinct from the frozen-product Docker clone at
+`b834242`; no product inference code changed in this completion milestone.
