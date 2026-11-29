@@ -1,6 +1,6 @@
 # 5G Network Intelligence - Master Plan v8.1
 
-**Status: CLOSEOUT IN PROGRESS**
+**Status: CLOSED — DELIVERED (v1.0.0 Product + v8.0 Research Post-Mortem)**
 
 This is the sole current execution plan. The [owner-supplied v8.1 contract](docs/closeout_contract_v8_1.md)
 is preserved as the detailed task specification. Budget: at most six active hours
@@ -46,10 +46,10 @@ References to old plan sections in immutable reports mean that historical plan.
   CPU footprint, actual screenshots and the v8.0 post-mortem.
 - [x] 5G-T3: synchronize model card, English portfolio summary and four CV bullets;
   ten interview questions explain conditional noise and multi-step availability.
-- [ ] 5G-T4: clean commits with owner identity; inspect merge diff; merge the review
+- [x] 5G-T4: clean commits with owner identity; inspect merge diff; merge the review
   branch into main where permitted; `ruff check .`, `pytest -q -m "not fitting"`,
   all local Markdown/image links, historical tag invariance and main CI pass.
-- [ ] 5G-T5: annotate v1.0.1-docs, retain v1.0.0 product assets, verify remote
+- [x] 5G-T5: annotate v1.0.1-docs, retain v1.0.0 product assets, verify remote
   rendering/access and set status CLOSED - DELIVERED.
 
 [Closeout QA receipt and release notes](docs/closeout_v8_1.md) record actual
