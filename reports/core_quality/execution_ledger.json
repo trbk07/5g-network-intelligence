@@ -61,6 +61,19 @@
       "max_log_seconds": 15.90143801,
       "result_import": "reports/core_quality/forecastability_completion/import_verification.json",
       "source_hash_verified": true
+    },
+    "risk_policy_correction": {
+      "kernel": "truongbaokien/5g-ni-frozen-risk-policy-chronology-correction",
+      "version": 1,
+      "authoritative_status": "COMPLETE",
+      "source_commit": "cf41c81074dff82fbb2053d77004c29fe71987b7",
+      "model_fits": 0,
+      "policy_selections": 0,
+      "calibration_fits": 0,
+      "worker_elapsed_seconds": 3.4638003580000714,
+      "max_log_seconds": 27.240739281,
+      "correction_jobs_used": 1,
+      "correction_jobs_allowed": 1
     }
   },
   "engineering": {
@@ -102,6 +115,20 @@
       "cloud_fitting_tests_deselected": 1,
       "full_source_lint": "PASS",
       "scientific_evaluation": false
+    },
+    "risk_policy_correction_source_ci": {
+      "source_commit": "cf41c81074dff82fbb2053d77004c29fe71987b7",
+      "status": "success",
+      "run_id": 46222985066,
+      "non_fitting_tests": 94
+    },
+    "risk_policy_correction_import_local_qa": {
+      "passed": 102,
+      "cloud_fitting_tests_deselected": 1,
+      "full_source_lint": "PASS",
+      "receipt": "reports/core_quality/risk_policy_correction/engineering_verification.json",
+      "scientific_evaluation": false,
+      "source_note": "102-test final QA observed before narrow notebook-formatting/Markdown cleanup; unchanged code verified"
     }
   },
   "holdout_tuning": false,
@@ -109,23 +136,21 @@
   "production_promoted": false,
   "fresh_test": "BLOCKED; see fresh_data_screen.md",
   "pending": [
-    "G6 / T6.3 reopened: causal decision-time policy availability was not enforced at +6h/+24h.",
     "Fresh independent DLPRB evaluation: BLOCKED, bounded screen completed",
     "New candidate freeze/promotion: ineligible, primary quality gates failed"
   ],
-  "budget_note": "Worker v2 555.900s; log through 600.680s. Failed bootstrap v1 log through 22.035s, no fit. Allocation overhead not measured exactly. Cumulative 24h engineering/8h hosted caps not reset. One diagnostic-only completion of the specifically identified T2.5 gap is capped at 1200s; no further fits or model/policy search.",
+  "budget_note": "Worker v2 555.900s; log through 600.680s. Failed bootstrap v1 log through 22.035s, no fit. Allocation overhead not measured exactly. Cumulative 24h engineering/8h hosted caps not reset. One diagnostic-only completion of the specifically identified T2.5 gap is capped at 1200s; no further fits or model/policy search. One no-fit/no-selection correction under §13/T6.6 used3.464 worker seconds (27.241s through export log); original18-fit/one-bootstrap-rerun limits unchanged. Its one correction job is consumed; no further search or automatic retry.",
   "outcomes": {
     "point_execution": "VERIFIED; 18/18 fits",
     "point_quality": "NO GAIN; both arms fail 3% gate and lose to fixed blend",
-    "risk_execution": "EXECUTED; causal assessment invalid at +6h/+24h, G6 reopened",
-    "risk_quality": "UNVERIFIED; archived three-horizon frozen-policy comparison cannot support causal performance claims",
+    "risk_execution": "VERIFIED_CORRECTION; causal origins>=473 and frozen decisions unchanged, 36 aggregate rows",
+    "risk_quality": "NO GAIN; corrected primary mean recall gain 0.6639 pp <10 pp; direct FPR above5% at every horizon",
     "generalization": "BLOCKED; no compatible fresh test",
     "stop_decision": "No further fits, weighting/calibration search, or new arms under this study"
   },
-  "execution_status": "INCOMPLETE_RISK_POLICY_CHRONOLOGY_CORRECTION_REQUIRED",
+  "execution_status": "BOUNDED_EXECUTION_CORRECTED_WITH_NEGATIVE_QUALITY_AND_FRESH_TEST_BLOCKER",
   "finalized_utc": "2026-11-29T03:24:37.866608+00:00",
   "required_work_remaining_in_authorized_scope": [
-    "T6.3 correction: one preregistered hosted-only zero-fit/zero-selection evaluation under §13; not yet submitted or verified.",
     "T6.4 new candidate freeze: ineligible until corresponding quality gates pass.",
     "T6.5 fresh independent evaluation: blocked until compatible genuinely unseen data and a valid frozen protocol are available."
   ],
@@ -142,7 +167,7 @@
   "goal_status_note": "Bounded execution completion is not completion of the original user goal. Forecasting and primary risk quality gates are unmet; independent generalization is unverified. Preserve all prior results and stop rules.",
   "unmet_goal_outcomes": {
     "forecasting_quality": "NO GAIN; practical 3% gate and strongest matched-control gate not met",
-    "risk_prediction": "UNVERIFIED; archived three-horizon frozen-policy comparison cannot support causal performance claims",
+    "risk_prediction": "NO GAIN; corrected primary mean recall gain 0.6639 pp <10 pp; direct FPR above5% at every horizon",
     "generalization": "BLOCKED; no eligible fresh independent evaluation"
   },
   "authorized_research_remaining": "No further model fits, threshold selection, calibration, new arms or broad dataset search under this exhausted study. Remaining compute does not reopen its stop rules.",
@@ -166,16 +191,16 @@
   "policy_chronology_correction": {
     "date": "2026-11-29",
     "audit": "reports/core_quality/policy_chronology_audit.json",
-    "status": "GUARD_AND_REGRESSION_TESTS_VERIFIED; corrected scientific assessment pending",
+    "status": "HOSTED_CORRECTION_COMPLETE_AND_AGGREGATES_VERIFIED",
     "model_fits": 0,
     "policy_selection": false,
-    "scientific_evaluation": false,
+    "scientific_evaluation": true,
     "historical_metrics_changed": false,
     "correction_authority_decision": {
       "authority": "plan5G.md §13 historical-bug correction and T6.6",
       "interpretation": "One zero-fit/zero-selection evaluation of unchanged frozen decisions is a bug correction, not another hypothesis, training run or policy search.",
       "protocol": "reports/core_quality/risk_policy_correction/protocol.md",
-      "status": "PREREGISTERED_NOT_SUBMITTED",
+      "status": "EXECUTED_ONCE_COMPLETE; no further correction job allowed",
       "max_jobs": 1,
       "max_model_fits": 0,
       "max_policy_selections": 0,
@@ -183,6 +208,17 @@
       "max_runtime_seconds": 600,
       "original_fit_and_rerun_caps_unchanged": true,
       "cumulative_budget_reset": false
-    }
+    },
+    "source_commit": "cf41c81074dff82fbb2053d77004c29fe71987b7",
+    "kernel": "truongbaokien/5g-ni-frozen-risk-policy-chronology-correction",
+    "version": 1,
+    "result": "NO GAIN / assessment FPR FAIL on primary P90",
+    "worker_elapsed_seconds": 3.4638003580000714,
+    "max_log_seconds": 27.240739281,
+    "report": "reports/core_quality/risk_policy_correction/README.md",
+    "import_verification": "reports/core_quality/risk_policy_correction/import_verification.json",
+    "scientific_evaluation_location": "hosted_kaggle_cpu",
+    "calibration_fits": 0,
+    "correction_jobs_used": 1
   }
 }

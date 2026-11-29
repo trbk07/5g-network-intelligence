@@ -18,3 +18,8 @@ reports/core_quality/input_manifest.json -text -eol whitespace=cr-at-eol
 reports/core_quality/kaggle_v1_bootstrap_error.log -text -eol whitespace=cr-at-eol
 reports/core_quality/kaggle_v2_execution.log -text -eol whitespace=cr-at-eol
 reports/core_quality/forecastability_completion/kaggle_execution.log -text -eol whitespace=cr-at-eol
+
+# Preserve exact hosted correction aggregate/log bytes for manifest verification.
+reports/core_quality/risk_policy_correction/results/*.csv -text -eol whitespace=cr-at-eol
+reports/core_quality/risk_policy_correction/results/*.json -text -eol whitespace=cr-at-eol
+reports/core_quality/risk_policy_correction/execution.log -text -eol whitespace=cr-at-eol

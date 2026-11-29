@@ -1,5 +1,40 @@
 # Conversation handoff — 2026-11-29
 
+## Latest verified state: causal risk correction COMPLETE
+
+Read `risk_policy_correction/README.md`, protocol, execution_receipt and import
+verification first. Under §13/T6.6 exactly one zero-fit/zero-selection correction
+was preregistered at cf41c81074dff82fbb2053d77004c29fe71987b7 and submitted as
+`truongbaokien/5g-ni-frozen-risk-policy-chronology-correction/1`. Authoritative
+state COMPLETE,3.464 worker seconds/27.241 seconds through export log. Do not
+resubmit this completed job or use this correction to reopen research.
+
+All36 cutoffs and six comparator identities are unchanged. Corrected assessment
+origins start473, giving30/25/7 times and100% coverage. Six aggregate/metadata
+files were imported; no raw scores/checkpoints downloaded or local scoring.
+P90 mean recall gain is+0.6639 pp; direct FPR5.6652%/5.6067%/10.3328%. Thus
+primary quality is still NO GAIN/FPR FAIL. G6/T6.3 procedure and T6.3b can be
+checked for this correction, not quality PASS. Original CSVs/JSON/logs remain
+immutable and their invalid interpretation is explicitly superseded.
+
+Current safe review notebook48 defaults RUN_CORRECTION=False and displays only
+imported aggregates. Original closed-study notebook47 remains blocked from
+rerunning. Source cf41c81 passed94-test remote CI run46222985066. Eight new
+importer tests reject tampering, changed decisions, noncausal partitions and
+local/raw-array loading. Goal stays active/INCOMPLETE; forecasting quality is
+NO GAIN and fresh independent DLPRB data/generalization remains BLOCKED.
+All original budgets,18-fit allowance and used bootstrap retry remain unchanged;
+the one extra zero-fit correction allowed by its protocol has also been consumed.
+
+Final local source QA: 102 PASS, one cloud-fitting test deselected; full lint
+PASS. Receipt: `risk_policy_correction/engineering_verification.json`. Notebook47
+serialization restored to the original two-space format; all code cells in
+notebooks47/48 are unchanged, unexecuted and AST-valid. Six imported result
+files plus the execution log retain their hosted hashes. Protected tracked
+artifacts/configs/source/original metrics/protocol remain unchanged.
+
+Earlier sections below describe superseded intermediate states.
+
 ## Latest correction: risk chronology defect, G6 reopened
 
 A code-level audit found policy labels through473 were unavailable at the first

@@ -31,5 +31,6 @@ jobs:
           tests/unit/test_baselines.py tests/unit/test_network_context.py
           tests/unit/test_core_quality_import.py tests/unit/test_policy_chronology.py
           tests/unit/test_risk_policy_correction.py
+          tests/unit/test_risk_policy_correction_import.py
           tests/unit/test_core_forecastability.py
           tests/unit/test_runtime.py tests/integration/test_api.py

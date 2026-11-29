@@ -1,10 +1,10 @@
 # Frozen same-budget alert policy assessment — 2026-11-29
 
-> **Chronology erratum — 2026-11-29:** The +6h/+24h frozen-policy
-> assessment below uses policy labels unavailable at early assessment origins.
-> G6/T6.3 is reopened; the three-horizon risk conclusion is not valid causal
-> policy evidence. Original numeric files remain unchanged. See
-> [the index-only audit](policy_chronology_audit.md). No corrected scoring has run.
+> **Chronology correction — 2026-11-29:** The original +6h/+24h assessment
+> below is invalid at decision time and retained as archived evidence. A separate
+> [zero-fit hosted correction](risk_policy_correction/README.md) is COMPLETE:
+> causal availability verified, frozen decisions unchanged, P90 NO GAIN/FPR FAIL.
+> G6/T6.3 procedure is corrected; original numbers are not rewritten or validated.
 
 ## Archived original interpretation (superseded by erratum)
 

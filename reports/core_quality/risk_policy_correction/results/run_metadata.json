@@ -1,0 +1,68 @@
+{
+  "status": "COMPLETE",
+  "protocol": {
+    "protocol": "risk-policy-availability-correction-v1",
+    "run_id": "risk_policy_availability_correction_20261129",
+    "authority": "plan5G.md section 8.2, T6.6 and section 13 historical-bug correction",
+    "original_kernel": "truongbaokien/5g-ni-causal-network-features-and-alert-policy/2",
+    "original_source_commit": "9319837c838361d2bad9453ba6384be3b4dc0dc3",
+    "original_output_manifest_sha256": "7f80198d6d2b522ac487adf6c599a203d3d1664d011ef272a75ec4e260f12be4",
+    "horizons": [
+      1,
+      6,
+      24
+    ],
+    "levels": [
+      "warning",
+      "critical"
+    ],
+    "score_start_origin": 443,
+    "score_target_end": 503,
+    "policy_target_end": 473,
+    "assessment_origin_min": 473,
+    "expected_assessment_origins": {
+      "1": 30,
+      "6": 25,
+      "24": 7
+    },
+    "expected_beams": 2880,
+    "fpr_budget": 0.05,
+    "bootstrap_repetitions": 500,
+    "seed": 17,
+    "max_worker_seconds": 120,
+    "max_correction_jobs": 1,
+    "max_model_fits": 0,
+    "max_policy_selections": 0,
+    "new_calibration": false,
+    "fresh_test": false,
+    "production_change": false
+  },
+  "model_fits": 0,
+  "policy_selections": 0,
+  "calibration_fits": 0,
+  "fresh_test": false,
+  "production_promoted": false,
+  "holdout_used": false,
+  "validation_504_671_used": false,
+  "runtime": "hosted_kaggle_cpu",
+  "elapsed_seconds": 3.4638003580000714,
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.6.1",
+  "input_files": {
+    "reports/core_quality/run_metadata.json": "211ba89a4f9c444cb2dfd9f820e4152ae1b535a7bec47657d600ab3017a70c12",
+    "reports/core_quality/risk_policies.json": "b412239152a26a39e6744b26f7339c45237101de48d7507da9a4ab3db2aaf26a",
+    "reports/core_quality/risk_comparison.csv": "fc6a0e99a9e9b697076873ea7c5537bc6e88189ad29e0d4ab74e2c321e2184dc",
+    "reports/core_quality/risk_h1_warning.npz": "ab1c76609698576e47fa30b4be1046f85a30b49cd165841e1016d47139dda756",
+    "reports/core_quality/risk_h1_critical.npz": "679c7fa6133195aa14e6ce14d687f06bccfd5d3816f526437ecc93c7605ab8e5",
+    "reports/core_quality/risk_h6_warning.npz": "cbc5f342cbe9b81e88638969f0435a227410ff5e3a5f9548a45e6ff543c438e0",
+    "reports/core_quality/risk_h6_critical.npz": "8907aaa644e3d2b64ce801dc95ceb11941f1a6099c8e8d2a47d4738eddd55708",
+    "reports/core_quality/risk_h24_warning.npz": "84bb42bbd38ed3af99c12bc156ab4f0da2b7421bc36b645b1449ac55410c892f",
+    "reports/core_quality/risk_h24_critical.npz": "bade20496dc7f3cfe710a081f100843c1018e9d40825de1d60a8560da5d68126"
+  },
+  "original_output_manifest_sha256": "7f80198d6d2b522ac487adf6c599a203d3d1664d011ef272a75ec4e260f12be4",
+  "code_sha256": "90738575a663b83bdf513b24947dafe23f35a01fab565f71f3ebb00d17fc5c17",
+  "config_sha256": "569a372204c908d364e92674457aeaac6c46f3aea94d4f274450bf8e1f339565",
+  "warning": "Bug correction on previously viewed development; not independent generalization."
+}

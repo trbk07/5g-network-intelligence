@@ -56,9 +56,9 @@ hoặc cho phép chạy lại search đã dừng theo §13:
 
 - [ ] Forecasting Quality: candidate đạt §2.4 — **NO GAIN**; mức giảm MAE
   tương đối trung bình 0,1765% / 0,1416% theo hai fold, dưới gate 3%; thua strongest matched control.
-- [ ] Risk Prediction: **UNVERIFIED / T6.3 REOPENED** — assessment +6/+24h
-  dùng policy labels chưa có tại forecast origin; kết luận risk ba horizons cũ
-  không còn là bằng chứng causal. Xem `policy_chronology_audit.md` dưới đây.
+- [ ] Risk Prediction: corrected assessment **NO GAIN / FPR FAIL** — P90 recall
+  tăng trung bình 0,6639 điểm phần trăm, dưới gate 10; FPR 5,67% / 5,61% / 10,33%.
+  `reports/core_quality/risk_policy_correction/README.md`; chưa đạt quality gate.
 - [ ] Generalization: fresh independent DLPRB evaluation — **BLOCKED**;
   chưa có nguồn tương thích đủ điều kiện, không dùng lại holdout đã quan sát.
 - [ ] Freeze/promotion mới — **INELIGIBLE** do các gate trên chưa đạt.
@@ -104,18 +104,17 @@ Không chạy lại phần lịch sử đã đạt chỉ để tick.
   `reports/core_quality/risk_comparison.csv` giữ cả deterministic comparators.
 - [x] T6.2: reuse hosted direct-risk classifiers không refit; AP/Brier/coverage
   đủ 3 horizons/P90/P95 — `reports/core_quality/risk_comparison.csv`.
-- [ ] T6.3: **REOPENED** — target-disjoint chưa đủ: policy labels tới 473
-  chưa có ở assessment origins 468 (+6h) / 450 (+24h). Cần corrected hosted
-  assessment hiệu chỉnh, chưa có kết quả. Protocol `reports/core_quality/
-  risk_policy_correction/protocol.md` chốt đúng một hosted correction 0 fits/
-  0 policy selection theo §13; giữ mọi search/run caps cũ, không overwrite số cũ.
+- [x] T6.3: **VERIFIED CORRECTION / NO GAIN** — frozen decisions được đánh giá
+  hosted tại origins≥473; causal availability, cutoffs/comparator invariance và
+  36 aggregate rows đã verify. Kết quả gốc sai giữ nguyên và ghi superseded;
+  `reports/core_quality/risk_policy_correction/README.md`.
 - [x] T6.3a: phát hiện/reproduce lỗi bằng indices, thêm fail-closed availability
   guard trước mọi policy selection, focused 29 tests PASS và expanded CI subset
   82 PASS/1 fitting test deselected, lint PASS;
   `reports/core_quality/policy_chronology_audit.md` và JSON kèm theo.
-- [ ] T6.3b: một hosted evaluation correction của frozen decisions theo §13;
-  assessment origins ≥473, không fit/chọn policy, worker cap 120s/runtime cap 600s;
-  chờ source commit, execution và aggregate verification.
+- [x] T6.3b: đúng một hosted correction theo §13, source `cf41c81`, COMPLETE;
+  0 fits/0 policy selection, worker 3,464 giây, 30/25/7 origins, 36 rows/100% coverage;
+  six-file import verified, giữ nguyên 18 fits và retry cap của study cũ.
 - [ ] T6.4: freeze/tag mới cho promotion — **không thực hiện**: candidate chưa
   đạt gate; giữ nguyên frozen champion và `pre-holdout` lịch sử.
 - [ ] T6.5: fresh independent final evaluation — **BLOCKED**:
@@ -125,9 +124,10 @@ Không chạy lại phần lịch sử đã đạt chỉ để tick.
 - [x] T7.1–T7.6: frozen-product inference/API/dashboard/Docker/assets/smoke —
   fresh remote-clone QA tại `b834242`, 72 CPU/API point comparisons;
   `reports/core_quality/engineering_qa.md`, `clean_clone_qa.json`.
-- [x] T8.1: non-fitting QA/lint/CI — CI source `cf2414f` PASS, expanded local
-  subset 65 PASS/1 deselected; frozen-product clone tại `b834242`.
-  `reports/core_quality/final_qa.json` ghi đúng source cho từng kiểm tra.
+- [x] T8.1: non-fitting QA/lint/CI — source `cf41c81` remote CI 94 PASS;
+  expanded local subset 102 PASS/1 fitting test deselected, full source lint PASS;
+  `reports/core_quality/risk_policy_correction/engineering_verification.json`.
+  Frozen-product clone tại `b834242`; CI của commit import được ghi riêng khi có kết quả.
 - [x] T8.2: CPU latency/load/RAM/image benchmark —
   `reports/core_quality/inference_benchmark.json`; không claim SLA.
 - [x] T8.3: final report từ outputs thật, giữ kết quả âm/blocker —
@@ -459,7 +459,7 @@ Trong task 5, tối đa 1h tìm fresh DLPRB dataset nếu cần. Nếu chưa có
 - [x] G3 LightGBM training/evaluation hợp lệ và reproducible — frozen causal40 và matched C0 metadata.
 - [x] G4 Neural comparator có evidence hoặc blocker/fallback được ghi rõ — reuse GRU A/B, không retrain.
 - [x] G5 Causal hierarchical/activity ablation có kết luận, không cherry-pick — **NO GAIN**, đủ 18 fits và paired intervals.
-- [ ] G6 Risk policy validity — **REOPENED**: +6/+24h assessment vi phạm decision-time availability; corrected hosted assessment chưa chạy, fresh test vẫn BLOCKED. `reports/core_quality/policy_chronology_audit.md`.
+- [x] G6 Risk policy validity — corrected frozen-policy assessment đã verified, **NO GAIN / FPR FAIL**; fresh independent test **BLOCKED**. Tick quy trình correction, không phải quality PASS; xem `reports/core_quality/risk_policy_correction/README.md`.
 - [ ] Promotion cho từng nhánh chỉ khi fresh test đạt gate; nếu không đạt giữ champion.
 
 ### Engineering và portfolio

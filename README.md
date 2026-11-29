@@ -10,11 +10,13 @@ and its MIT declaration remain in [the pinned dataset card](dataset_card.md).
 
 **Core-quality outcome:** [the v8 report](reports/core_quality/final_report.md)
 and [safe review notebook](notebooks/47_causal_network_features_and_alert_policy.ipynb)
-record 18 completed hosted fits and a same-budget risk policy assessment.
+record 18 completed hosted fits and frozen risk policies selected under a
+5% policy-window FPR budget.
 Activity features improve mean development MAE by only 0.14–0.18%, below the
-3% gate. A [chronology audit](reports/core_quality/policy_chronology_audit.md)
-reopened G6: +6h/+24h policy assessment used labels unavailable at forecast
-origin. Its archived three-horizon risk comparison is not valid causal evidence.
+3% gate. A [zero-fit chronology correction](reports/core_quality/risk_policy_correction/README.md)
+repairs unavailable-policy-label leakage in the original assessment while keeping
+all decisions frozen. Corrected P90 gain is only 0.66 pp and assessment FPR is
+5.61–10.33%, above 5%; the invalid original assessment remains archived.
 The [plan checklist](plan5G.md#04-tiến-độ-đã-xác-minh--cập-nhật-29112026)
 tracks verified tasks separately from failed quality gates. A fresh compatible
 DLPRB test remains [blocked](reports/core_quality/fresh_data_screen.md), so the

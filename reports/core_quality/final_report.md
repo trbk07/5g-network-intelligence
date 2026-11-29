@@ -1,10 +1,10 @@
 # 5G Network Intelligence — v8 bounded completion report
 
-> **Chronology erratum — 2026-11-29:** The +6h/+24h frozen-policy
-> assessment below uses policy labels unavailable at early assessment origins.
-> G6/T6.3 is reopened; the three-horizon risk conclusion is not valid causal
-> policy evidence. Original numeric files remain unchanged. See
-> [the index-only audit](policy_chronology_audit.md). No corrected scoring has run.
+> **Chronology correction — 2026-11-29:** The original +6h/+24h assessment
+> below is invalid at decision time and retained as archived evidence. A separate
+> [zero-fit hosted correction](risk_policy_correction/README.md) is COMPLETE:
+> causal availability verified, frozen decisions unchanged, P90 NO GAIN/FPR FAIL.
+> G6/T6.3 procedure is corrected; original numbers are not rewritten or validated.
 
 **Original user goal: INCOMPLETE (status reconciliation, 2026-11-29).**
 The bounded execution status below describes delivered experiments and engineering
@@ -33,7 +33,7 @@ is distinct from a quality PASS or a production promotion.
 | G3 | VERIFIED, reused | Historical causal40 C1; unchanged release artifacts. New C0 is explicitly a matched refit, not a historical artifact. |
 | G4 | VERIFIED, reused | Existing GRU A/B phase4/per-KPI studies and [comparison](../model_comparison_val.csv); no new neural training. |
 | G5 | VERIFIED execution; NO GAIN | [Full analysis](forecast_analysis.md), 18 fits, H/A versus C0/hurdle/fixed blend, paired intervals. |
-| G6 development risk | REOPENED / INVALID at +6h/+24h | [Chronology correction](policy_chronology_audit.md): target separation did not ensure policy availability at decision time. Guard/tests verified; corrected hosted scoring pending. |
+| G6 development risk | VERIFIED CORRECTION; NO GAIN / FPR FAIL | [Separate hosted correction](risk_policy_correction/README.md), source cf41c81, origins≥473, frozen decisions invariant. Original assessment remains invalid/archived. |
 | G6 independent test | BLOCKED | [Bounded fresh-data screen](fresh_data_screen.md); no compatible fresh beam-DLPRB test with adequate history/provenance. |
 | Promotion | BLOCKED | Both primary quality gates fail; independent evidence absent. No new release candidate promoted. |
 | G7 | VERIFIED for frozen product | [Engineering QA](engineering_qa.md): 5 endpoints, Docker startup, dashboard, 72 CPU/API comparisons; research candidates are not deployed. |
@@ -61,7 +61,14 @@ score windows, not the historical holdout or the deployed model. Active/zero,
 zero-to-active, peak and fit-load-tier diagnostics are retained for every arm.
 No new architecture or combined arm is justified within the bounded study.
 
-## Risk prediction
+## Risk prediction — current corrected result
+
+The [causal correction](risk_policy_correction/README.md) ran once on hosted CPU
+with0 fits/0 selections and verified frozen decisions. Assessment has30/25/7
+origins; P90 mean recall gain is+0.6639 pp, below10 pp. Direct FPR is
+5.6652% /5.6067% /10.3328%, all above5%; no risk-quality PASS or promotion.
+
+### Archived original assessment (invalid at decision time)
 
 The [frozen policy assessment](risk_policy.md) separates raw score ranking from
 threshold transfer. Direct P90 recall is 32.90% / 29.94% / 26.70%, versus the
@@ -145,10 +152,11 @@ unverified.
 
 ## Delivery decision
 
-**The previous completion decision below is superseded:** G6/T6.3 is reopened
-by the chronology audit. Corrected causal assessment remains pending; only the
-guard, index-only regression tests and validity correction are complete. The
-older delivery wording is retained for traceability, not as current status.
+**Current decision:** the separate hosted correction and aggregate verification
+are complete, with NO GAIN/FPR FAIL. G6 scientific procedure is corrected; the
+original user goal remains INCOMPLETE because point/risk quality and independent
+generalization requirements are unmet. The older delivery wording below is
+retained for traceability and cannot close the original goal.
 
 The bounded plan's required deliverables and engineering handoff are complete
 with the documented negative results and independent-test blocker. Milestone

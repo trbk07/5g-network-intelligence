@@ -63,3 +63,14 @@ original holdout, new tuning, new arm or deployment change is permitted here.
 
 The original user goal remains **INCOMPLETE**. This is a verified correctness
 repair and validity correction, not improved forecasting/risk performance.
+
+## Subsequent correction — completed, separately versioned
+
+The pending scope decision above was resolved under the plan's existing §13
+bug-correction/T6.6 provision: exactly one no-fitting/no-selection hosted
+evaluation, original models/cutoffs/comparators unchanged. Preregistered source
+`cf41c81` completed in3.464 worker seconds; aggregates are verified.
+See [the corrected report](risk_policy_correction/README.md). It supersedes the
+original assessment interpretation, not its numeric files. G6/T6.3 procedure is
+now corrected; P90 still has NO GAIN/FPR FAIL and fresh generalization is blocked.
+No further correction submission, fitting or search is authorized.

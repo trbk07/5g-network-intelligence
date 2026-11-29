@@ -1,0 +1,50 @@
+{
+  "observed_utc": "2026-11-29T04:20:06.394738+00:00",
+  "scope": "Non-fitting source/integrity verification after one hosted scientific correction",
+  "preregistered_scientific_source": "cf41c81074dff82fbb2053d77004c29fe71987b7",
+  "local_ci_subset": {
+    "passed": 102,
+    "cloud_fitting_tests_deselected": 1,
+    "elapsed_seconds": 5.93,
+    "test_list": ".github/workflows/ci.yml",
+    "marker": "not cloud_training",
+    "result_provenance": "Observed successful final QA process in the preceding continuation; not rerun. Only notebook47 serialization and Markdown changed subsequently; code-cell equality rechecked."
+  },
+  "full_source_lint": "PASS: ruff check src scripts tests app (preceding successful final QA process)",
+  "notebook_verification": {
+    "notebooks/47_causal_network_features_and_alert_policy.ipynb": {
+      "code_cells": 4,
+      "code_unchanged_from_preregistration": true,
+      "ast_parse": "PASS",
+      "executed_locally": false
+    },
+    "notebooks/48_frozen_risk_policy_chronology_correction.ipynb": {
+      "code_cells": 4,
+      "code_unchanged_from_preregistration": true,
+      "ast_parse": "PASS",
+      "executed_locally": false
+    }
+  },
+  "source_files_sha256": {
+    ".github/workflows/ci.yml": "9e746b9eaeac687d1baa5cd965ad5a8e8ab426d340d2551feaa8d929040bec24",
+    "scripts/import_risk_policy_correction.py": "7c809d9d984ec9a3f9b0a6bb22b8d1a859db4c0f71d0779bcfe29241b4ed721f",
+    "scripts/evaluate_risk_policy_correction.py": "90738575a663b83bdf513b24947dafe23f35a01fab565f71f3ebb00d17fc5c17",
+    "src/risk/temporal_policy.py": "7fd02dd35d18b1dbce844f9e324a5b36d5035bb971842307aafad10a02c9b9e9",
+    "tests/unit/test_risk_policy_correction_import.py": "95161d580711778adc2169ffb777a376bcac02c7da46c51968aff9442bad5fa5",
+    "tests/unit/test_risk_policy_correction.py": "acc649689db9f91c4e44bc2e7bae44b03c9cee397c2ddcdc9b5f5e2cc4cf4f0a",
+    "tests/unit/test_policy_chronology.py": "aca666b06d6a342ec65c7dc2e2a3b6b26064ff4ef7219da0db7ac330e50c9530"
+  },
+  "imported_result_members": 6,
+  "result_and_log_hashes": "PASS",
+  "protected_tracked_content_vs_preregistration": "UNCHANGED",
+  "local_model_fitting": false,
+  "local_policy_selection": false,
+  "local_scientific_scoring": false,
+  "remote_ci_at_receipt": {
+    "source_commit": "cf41c81074dff82fbb2053d77004c29fe71987b7",
+    "run_id": 46222985066,
+    "conclusion": "success",
+    "tests_passed": 94
+  },
+  "current_import_commit_remote_ci": "Not yet submitted at receipt creation; record separately after real CI completes"
+}
