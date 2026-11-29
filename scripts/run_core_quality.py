@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score
 
-from src.data.io import sha256
+from src.data.io import sha256 as file_sha256
 from src.data.panel import load_panel
 from src.data.schema import parse_beam_id
 from src.evaluation.bootstrap import paired_cluster_ci
@@ -24,6 +24,10 @@ from src.risk.alert_policy import decision_metrics, select_threshold
 from src.risk.thresholds import Thresholds
 from src.utils.config import load_config
 from src.utils.runtime import require_cloud_training
+
+
+def sha256(path):
+    return file_sha256(Path(path))
 
 
 def write_json(path, value):

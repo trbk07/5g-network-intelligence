@@ -8,11 +8,15 @@ from pathlib import Path
 
 import numpy as np
 
-from src.data.io import sha256
+from src.data.io import sha256 as file_sha256
 from src.data.panel import load_panel, save_panel, Panel
 
 NOTEBOOK = "47_causal_network_features_and_alert_policy.ipynb"
 SLUG = "5g-ni-causal-network-features-and-alert-policy"
+
+
+def sha256(path):
+    return file_sha256(Path(path))
 
 
 def notebook(commit, bundle_hash, training=False):
@@ -126,7 +130,7 @@ def notebook(commit, bundle_hash, training=False):
 
 def main():
     commit = subprocess.check_output(["git", "-c", "safe.directory=D:/5G", "rev-parse", "HEAD"], text=True).strip()
-    stage = Path(".cache/core-quality-package")
+    stage = Path(f".cache/core-quality-{commit[:8]}")
     stage.mkdir(parents=True, exist_ok=False)
     source = stage / "source"
     source.mkdir()
@@ -191,7 +195,8 @@ def main():
     evidence = {"source_commit": commit, "bundle_sha256": digest, "bytes": bundle.stat().st_size,
         "input_manifest_sha256": sha256(source / "input_manifest.json"),
         "source_files": len(manifest["files"]), "training_performed": False,
-        "checkpoints_in_transport": False, "original_values_504_onward_present": False}
+        "checkpoints_in_transport": False, "original_values_504_onward_present": False,
+        "stage": stage.as_posix()}
     Path("reports/core_quality/package.json").write_text(json.dumps(evidence, indent=2), encoding="utf-8")
     print(json.dumps(evidence, indent=2))
 
