@@ -1,0 +1,73 @@
+{
+  "scope": "Local CPU shared Predictor.predict_risk, 3 horizons + 168-point histories; no training",
+  "model": {
+    "champion": "lightgbm_c1",
+    "model_version": "12262838648d",
+    "horizons": [
+      1,
+      6,
+      24
+    ],
+    "dataset_revision": "c9ecaf153354b2cc415c64750a966c47c7f3f6ac",
+    "is_replay": true,
+    "forecast_quantiles_available": false,
+    "preprocessing": "40 causal inputs; native missing values",
+    "limitations": [
+      "Historical offline replay, not live telemetry.",
+      "P90/P95 are historical beam thresholds, not forecast quantiles or congestion probabilities.",
+      "Measured P90 recall is only about 10-16%; many exceedances are missed.",
+      "Internal one-week holdout; external future-network generalization is unproven."
+    ]
+  },
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13",
+  "model_load_ms": 6252.018500000304,
+  "memory": {
+    "python_traced_current_bytes": 57869594,
+    "python_traced_peak_bytes": 58461858,
+    "limitation": "Python allocation tracing excludes native LightGBM/NumPy memory.",
+    "process_rss_bytes_after_load": 186585088
+  },
+  "latency": [
+    {
+      "beams": 1,
+      "warmup": 10,
+      "repetitions": 100,
+      "p50_ms": 3.1069500000739936,
+      "p95_ms": 3.6850449999519697,
+      "min_ms": 2.816999999595282,
+      "max_ms": 3.8956000003054214
+    },
+    {
+      "beams": 10,
+      "warmup": 10,
+      "repetitions": 100,
+      "p50_ms": 7.797149999760222,
+      "p95_ms": 10.492150000141006,
+      "min_ms": 6.923700000243116,
+      "max_ms": 73.11219999974128
+    }
+  ],
+  "docker_images": [
+    {
+      "tags": [
+        "5g-network-intelligence-api:week7"
+      ],
+      "size_bytes": 142259260,
+      "id": "sha256:b005ed95b093c88cf33eccefc8d778bdf4c7c7e2d7b542dc0302b16942274a0b"
+    },
+    {
+      "tags": [
+        "5g-network-intelligence-dashboard:week7"
+      ],
+      "size_bytes": 196415076,
+      "id": "sha256:66ed3c048931a0d70f46c4e521d23304f21d5e225e32b5aa83e97cb466b8e7b9"
+    }
+  ],
+  "limitations": [
+    "Single process, sequential warm requests; not a production SLA or load test.",
+    "Cold model loading and warm inference are reported separately.",
+    "Image sizes reflect the deployed LightGBM profile only; baseline/GRU image sizes are not measured."
+  ]
+}

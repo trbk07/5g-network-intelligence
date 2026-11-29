@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-29",
+  "authority": "plan5G.md v8.0 existing-repository route",
+  "limits": {
+    "active_engineering_hours": 24,
+    "hosted_compute_hours": 8,
+    "point_model_fits": 18,
+    "technical_reruns": 1
+  },
+  "cloud": {
+    "kernel": "truongbaokien/5g-ni-causal-network-features-and-alert-policy",
+    "source_commit": "9319837c838361d2bad9453ba6384be3b4dc0dc3",
+    "launcher_fix_commit": "6f8b447",
+    "bundle_sha256": "3519a4c0866d524cf06dd66e55f3782171e01fc0bb4bf4958c6fa1d91895ecb2",
+    "input_manifest_sha256": "a11f7516222198130186d6fea037df0f2fae1752c651cdf46a86751988c54008",
+    "private_upload_explicitly_approved_by_owner": true,
+    "data_indices": [0, 503],
+    "v1": {
+      "status": "ERROR",
+      "cause": "Kaggle extracted the uploaded ZIP, launcher expected an intact ZIP",
+      "max_log_seconds": 22.035478744,
+      "training_started": false,
+      "policy_selection_started": false
+    },
+    "v2": {
+      "status": "RUNNING_AT_LAST_OBSERVATION",
+      "technical_rerun": true,
+      "change": "Verify the exact input manifest and member hashes after platform extraction",
+      "source_data_model_protocol_changed": false,
+      "max_runtime_seconds": 27000,
+      "internal_budget_seconds": 25200,
+      "checkpoints": "Kaggle Output only"
+    }
+  },
+  "engineering": {
+    "non_fitting_tests": {"passed": 385, "skipped": 1, "deselected": 6},
+    "safe_ci_subset": {"passed": 54, "deselected": 1},
+    "protected_release_checks": {"passed": 96, "failed": 0},
+    "ci_observed": {
+      "source_commit": "b8342427f024d9674ad4cfa4667e9c124f4d9dc3",
+      "status": "success",
+      "url": "https://github.com/trbk07/5g-network-intelligence/actions/runs/46214425938"
+    },
+    "clean_clone": "reports/core_quality/clean_clone_qa.json",
+    "cpu_latency": "reports/core_quality/inference_benchmark.json"
+  },
+  "holdout_tuning": false,
+  "local_fitting": false,
+  "production_promoted": false,
+  "fresh_test": "BLOCKED; see fresh_data_screen.md",
+  "pending": ["hosted model results", "result verification", "final report and gate decisions"],
+  "budget_note": "The v1 log duration is a lower bound on its hosted allocation. Record authoritative v2 duration after completion. Engineering time is conservatively bounded by session wall time; never report an invented exact active-time measurement."
+}

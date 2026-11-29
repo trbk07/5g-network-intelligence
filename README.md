@@ -8,6 +8,16 @@ system using LightGBM, GRU, FastAPI, Streamlit, and Docker.
 Code: [MIT license](LICENSE), copyright 2026 Truong Bao Kien. Dataset attribution
 and its MIT declaration remain in [the pinned dataset card](dataset_card.md).
 
+**Current core-quality work:** [v8 execution audit](reports/core_quality/execution_audit.md)
+and [the safe review notebook](notebooks/47_causal_network_features_and_alert_policy.ipynb)
+track a bounded causal hierarchy/activity ablation and a risk policy evaluated
+at the same 5% false-positive budget. They reuse the existing development
+prefix only; the frozen release remains the deployed model. A fresh compatible
+DLPRB test is [currently blocked](reports/core_quality/fresh_data_screen.md).
+Training, tuning, calibration, full-data preprocessing and scientific evaluation
+run only on hosted Colab/Kaggle. Local work is limited to code, non-training
+tests, artifact checks, product inference and latency measurements.
+
 **Release:** [v1.0.0](https://github.com/trbk07/5g-network-intelligence/releases/tag/v1.0.0)
 includes the verified demo package and champion manifest. The repository remains
 private; release assets require repository access. Download the package, then run
@@ -84,10 +94,11 @@ forecasting, historical-risk replay and application components described in
 model-quality work remain separately documented.
 
 Week 2 adds chronological origins, metrics with coverage flags, a history-only
-evaluator, three baselines and leakage canaries. Run the validation benchmark:
+evaluator, three baselines and leakage canaries. Run the validation benchmark
+only on a hosted Colab/Kaggle runtime; preserve the historical result files:
 
 ```powershell
-.venv/Scripts/python.exe -m scripts.run_baselines --segment val
+python -m scripts.run_baselines --segment val
 ```
 
 See [evaluation protocol](docs/evaluation.md), [baseline analysis](reports/baseline_analysis.md)
@@ -124,9 +135,9 @@ Use [the Week 5 review notebook](notebooks/05_model_quality.ipynb) for code, cov
 paired intervals and the atlas; Run All does not train or reopen holdout.
 
 ```powershell
-# Read existing artifacts/forecasts and perform statistics only; no fitting occurs.
-.venv/Scripts/python.exe -m scripts.quality_audit
-.venv/Scripts/python.exe -m scripts.evaluate_models --model lightgbm --segment val --diagnostics
+# Historical reproduction only, on hosted Colab/Kaggle; do not overwrite evidence.
+python -m scripts.quality_audit
+python -m scripts.evaluate_models --model lightgbm --segment val --diagnostics
 ```
 
 Week 6 is complete: LightGBM C1 was frozen at tag `pre-holdout`, refitted on
@@ -157,12 +168,16 @@ Run commands from the repository root (PowerShell):
 ```powershell
 uv venv --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe -e ".[dev,ml,neural]"
-.venv/Scripts/python.exe -m scripts.prepare_data --step all
+# Run full-data preparation on hosted Colab/Kaggle, not on this local environment.
 .venv/Scripts/python.exe -m pytest -q
 .venv/Scripts/ruff.exe check .
 ```
 
 Or activate a standard Python virtual environment and use `pip install -e ".[dev,ml,neural]"`.
+Full-data pipeline stages run on hosted Colab/Kaggle. The Windows setup/test
+commands above are for the local engineering environment; run
+`python -m scripts.prepare_data --step all` on the hosted runtime instead of
+executing the full-data command locally.
 Individual pipeline stages: `--step download`, `--step panel`, `--step audit`.
 Configuration lives in `configs/data.yaml`; paths resolve from the working directory.
 `requirements-week1.lock.txt` records the validated environment.
