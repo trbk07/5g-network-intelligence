@@ -41,6 +41,15 @@ Committed hosted aggregate/log hashes match; protected artifacts/configs/source/
 original metrics/protocol are unchanged versus cf41c81. Subsequent commit is
 checklist/receipt-only. No main merge, new freeze or model promotion.
 
+The current VDT portfolio and interview notes now explain the decision-time
+policy defect, the zero-fit frozen-decision correction, the failed primary
+P90/FPR gates, and why seven +24h origins cannot establish generalization.
+See `docs/portfolio_summary.md` and interview answers13/14. Task T8.5 records
+this update. The documentation uses saved verified aggregates; no fitting,
+policy selection, metric recomputation, dataset search or cloud job was done.
+Quality outcomes and the original goal remain incomplete; this closes a VDT
+explanation gap only. No remaining model/policy search is authorized.
+
 Earlier sections below describe superseded intermediate states.
 
 ## Latest correction: risk chronology defect, G6 reopened

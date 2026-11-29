@@ -134,8 +134,10 @@ Không chạy lại phần lịch sử đã đạt chỉ để tick.
   `reports/core_quality/final_report.md`.
 - [x] T8.4: README/model card phân biệt frozen release và research evidence —
   `README.md`, `docs/model_card.md` liên kết báo cáo v8.
-- [x] T8.5: reuse portfolio/CV/interview notes, screenshots/video và v1.0.0
-  release assets; giữ release cũ theo §10/§13, không tạo release model mới.
+- [x] T8.5: portfolio/interview notes đã bổ sung causal-policy bug, corrected
+  P90/FPR và giới hạn 7 origins +24h; `docs/portfolio_summary.md`,
+  `docs/interview_questions.md`. CV bullets chỉ mô tả frozen release; reuse
+  screenshots/video/v1.0.0 assets, không tạo release model mới (§10/§13).
 - [x] T8.6: final source/tooling verification và milestone commits — CI `cf2414f`
   PASS, lint PASS, 96/96 protected/link checks và committed cloud hashes PASS;
   owner identity giữ nguyên, evidence trên branch `core-quality-v8-review`.

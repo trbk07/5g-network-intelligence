@@ -7,6 +7,7 @@
    the origin. Split cutoffs constrain targets, preprocessing uses fit data,
    future-perturbation tests check invariance, and final selection precedes the
    annotated pre-holdout tag. Fit-beam summary inputs were rejected and retrained.
+   A later policy chronology defect required a separate correction; see answer 13.
 3. **What is rolling-origin replay?** A fixed model forecasts at successive
    origins. Newly observed historical values may enter later histories, but the
    model is not refitted during evaluation and never sees its future targets.
@@ -36,3 +37,23 @@
 12. **What would you improve next?** Acquire unseen periods and verified event
     labels, test drift and alerting objectives, and quantify performance beyond
     this network. Avoid tuning thresholds against the already observed holdout.
+
+13. **What did the alert-policy leakage bug teach you?** Disjoint target windows
+    do not guarantee decision-time availability for multi-step forecasts. Policy
+    labels through index 473 had been used at origins 468 (+6h) and 450 (+24h),
+    before those labels existed. The guard now requires
+    `max(policy target indices) <= min(assessment origins)` before selection.
+    A preregistered Kaggle correction kept scores, cutoffs and comparators frozen
+    and restricted assessment to causal origins, with no fit or reselection.
+    Original metrics stay archived. Corrected mean P90 recall gain is only
+    0.6639 percentage points, below the 10-point gate; FPR exceeds 5% at every
+    horizon. Fixing an evaluation bug did not fix model quality. Evidence:
+    [chronology correction](../reports/core_quality/risk_policy_correction/README.md).
+14. **Why do thousands of beam-target pairs not prove generalization?** The
+    corrected +24h assessment has 20,160 pairs but only seven forecast origins.
+    Beams share temporal and network conditions; those pairs are not independent
+    time observations. BS-cluster bootstrap intervals describe the declared
+    cluster comparison, not performance on arbitrary future periods or networks.
+    Previously observed development labels remain previously observed after a
+    causal correction. A genuinely unseen compatible DLPRB block and a frozen
+    evaluation protocol are still required before promotion.
