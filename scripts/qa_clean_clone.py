@@ -14,19 +14,23 @@ import numpy as np
 from src.data.io import sha256
 
 
-def run(keep=False):
+def run(keep=False, ref=None, report_dir="reports", project="fiveg-cleanqa"):
     root = Path.cwd()
     target = root / ".cache" / f"clean-clone-{int(time.time())}"
     package = root / ".cache/release/5g-demo-assets.tar.gz"
     expected = json.loads((root / "reports/demo_asset_package.json").read_text())
     if sha256(package) != expected["sha256"]:
         raise ValueError("Asset archive checksum mismatch")
-    subprocess.run(
-        [
+    clone = [
             "git",
             "clone",
             "--depth",
             "1",
+        ]
+    if ref:
+        clone += ["--branch", ref]
+    subprocess.run(
+        clone + [
             "https://github.com/trbk07/5g-network-intelligence.git",
             str(target),
         ],
@@ -46,11 +50,14 @@ def run(keep=False):
             raise ValueError("Unsafe demo archive")
         archive.extractall(target, filter="data")
     env = {**os.environ, "API_PORT": "18000", "DASHBOARD_PORT": "18501"}
-    command = ["docker", "compose", "-p", "fiveg-cleanqa"]
-    log = root / "reports/clean_clone_build.log"
+    command = ["docker", "compose", "-p", project]
+    reports = root / report_dir
+    reports.mkdir(parents=True, exist_ok=True)
+    log = reports / "clean_clone_build.log"
     results = {
         "commit": commit,
         "source": "fresh remote GitHub clone",
+        "ref": ref,
         "assets_sha256": expected["sha256"],
         "local_training": False,
         "checks": {},
@@ -99,6 +106,22 @@ def run(keep=False):
                 negative_404_422=True,
                 forecast_risk_parity=True,
             )
+            # Check predictions only; never calculate new holdout accuracy.
+            from src.inference.predictor import Predictor
+
+            predictor = Predictor(target / "demo_assets")
+            ids = list(predictor.store.index)
+            response = client.post("/forecast", json={"origin": 671, "beam_ids": ids})
+            response.raise_for_status()
+            local = predictor.predict_forecast(ids, 671)
+            pairs = 0
+            for a, b in zip(response.json()["beams"], local["beams"], strict=True):
+                assert a["beam_id"] == b["beam_id"]
+                np.testing.assert_allclose([p["point"] for p in a["predictions"]],
+                    [p["point"] for p in b["predictions"]], atol=1e-10, rtol=0)
+                pairs += len(a["predictions"])
+            assert pairs >= 20
+            results["checks"]["cpu_api_parity_pairs"] = pairs
         response = httpx.get("http://127.0.0.1:18501/_stcore/health", timeout=15)
         response.raise_for_status()
         results["checks"]["dashboard_health"] = True
@@ -112,7 +135,7 @@ def run(keep=False):
         results.update(status="FAIL", error=str(exc))
         raise
     finally:
-        (root / "reports/clean_clone_qa.json").write_text(
+        (reports / "clean_clone_qa.json").write_text(
             json.dumps(results, indent=2), encoding="utf-8", newline="\n"
         )
         if not keep:
@@ -123,4 +146,8 @@ def run(keep=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--keep", action="store_true")
-    run(parser.parse_args().keep)
+    parser.add_argument("--ref", help="Optional committed branch to test instead of remote default")
+    parser.add_argument("--report-dir", default="reports")
+    parser.add_argument("--project", default="fiveg-cleanqa")
+    args = parser.parse_args()
+    run(args.keep, ref=args.ref, report_dir=args.report_dir, project=args.project)

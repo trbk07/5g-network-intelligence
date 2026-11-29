@@ -13,7 +13,7 @@ import numpy as np
 from src.inference.predictor import Predictor
 
 
-def benchmark(repetitions=100, warmup=10):
+def benchmark(repetitions=100, warmup=10, report_dir="reports"):
     if repetitions < 20 or warmup < 1:
         raise ValueError("At least 20 measured requests and one warm-up required")
     tracemalloc.start()
@@ -98,7 +98,8 @@ def benchmark(repetitions=100, warmup=10):
             "Image sizes reflect the deployed LightGBM profile only; baseline/GRU image sizes are not measured.",
         ],
     }
-    reports = Path("reports")
+    reports = Path(report_dir)
+    reports.mkdir(parents=True, exist_ok=True)
     (reports / "inference_benchmark.json").write_text(
         json.dumps(evidence, indent=2), encoding="utf-8", newline="\n"
     )
@@ -131,5 +132,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repetitions", type=int, default=100)
     parser.add_argument("--warmup", type=int, default=10)
+    parser.add_argument("--report-dir", default="reports")
     args = parser.parse_args()
-    benchmark(args.repetitions, args.warmup)
+    benchmark(args.repetitions, args.warmup, report_dir=args.report_dir)
