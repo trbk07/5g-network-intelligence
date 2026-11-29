@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED",
+  "scope": "Transport, frozen-decision and index-only causal validation",
+  "source_commit": "cf41c81074dff82fbb2053d77004c29fe71987b7",
+  "kernel": "truongbaokien/5g-ni-frozen-risk-policy-chronology-correction",
+  "kernel_version": 1,
+  "rows_verified": 36,
+  "model_fits": 0,
+  "policy_selections": 0,
+  "raw_scores_or_checkpoints_loaded": false,
+  "scientific_metrics_recomputed_locally": false,
+  "worker_elapsed_seconds": 3.4638003580000714,
+  "files": {
+    "risk_comparison_corrected.csv": "1f53b1eaac0b364bc0f45023f321faede5cc96fcc582689ef4d218a7d0e54f00",
+    "frozen_decisions.json": "04e7fbcdaf100d7023453a1f5a6096f2d3e09b42d0281c7e4121ca7583af26ff",
+    "partition_audit.json": "f5fe7f4bc9906a166f4cdc61de6d7bf585fd2274d5d880d76fe2b892511eda04",
+    "risk_intervals_corrected.json": "0a0a9cf72fb155155b66f56d73fbf3b92e40357eb64bda1df107fbc9aefeb0bf",
+    "run_metadata.json": "a1f1f186d69998a350229a4254eb9cb96821262bf0d458abf1efb2c94fc1e553",
+    "output_manifest.json": "23692b781907e50d7215d353145fb83b2bee0c701db481bfaec6bd9f465ddc58"
+  }
+}

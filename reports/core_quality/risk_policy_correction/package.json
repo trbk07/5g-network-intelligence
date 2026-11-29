@@ -1,0 +1,11 @@
+{
+  "source_commit": "cf41c81074dff82fbb2053d77004c29fe71987b7",
+  "source_manifest_sha256": "da571dfbdde6f5b1ca3c7bea96eee1d73fb8f8aeb63d0b85b23ab04179698c82",
+  "archive_sha256": "4ebf96b458f0b5bd644f41601a1803dbf00b5de6570b09e40065fe81f4c67f4e",
+  "archive_bytes": 106145,
+  "kernel": "truongbaokien/5g-ni-frozen-risk-policy-chronology-correction",
+  "kernel_version": 1,
+  "worker_code_sha256": "90738575a663b83bdf513b24947dafe23f35a01fab565f71f3ebb00d17fc5c17",
+  "config_sha256": "569a372204c908d364e92674457aeaac6c46f3aea94d4f274450bf8e1f339565",
+  "raw_data_or_checkpoints": false
+}

@@ -1,0 +1,850 @@
+{
+  "protocol": {
+    "fold": "inner2",
+    "classifier": "reuse_direct_warning_and_critical_unchanged",
+    "calibration": "none_raw_ranking_scores",
+    "policy_target_end": 473,
+    "assessment_target_end": 503,
+    "fpr_budget": 0.05,
+    "threshold_ties": "indivisible_score_groups_highest_threshold_among_equal_recall",
+    "primary": "warning",
+    "gate": {
+      "mean_recall_gain": 0.1,
+      "max_horizon_recall_regression": 0.05
+    },
+    "comparator_selection": "policy_partition_recall_at_same_fpr_budget",
+    "assessment_scope": "reused_development_not_fresh_test",
+    "assessment_fpr": "report_actual_no_threshold_readjustment"
+  },
+  "policies": {
+    "h1_warning_persistence": {
+      "threshold": 0.12678930349500162,
+      "policy_metrics": {
+        "n_valid": 86400,
+        "n_excluded": 0,
+        "base_rate": 0.12689814814814815,
+        "TP": 2698,
+        "FP": 3770,
+        "FN": 8266,
+        "TN": 71666,
+        "precision": 0.41713048855906,
+        "recall": 0.24607807369573148,
+        "fpr": 0.04997613871361154,
+        "f1": 0.3095456631482331,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        444,
+        473
+      ]
+    },
+    "h1_warning_seasonal24": {
+      "threshold": 0.18448569482049182,
+      "policy_metrics": {
+        "n_valid": 86400,
+        "n_excluded": 0,
+        "base_rate": 0.12689814814814815,
+        "TP": 1858,
+        "FP": 3770,
+        "FN": 9106,
+        "TN": 71666,
+        "precision": 0.330135039090263,
+        "recall": 0.1694636993797884,
+        "fpr": 0.04997613871361154,
+        "f1": 0.22396335583413693,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        444,
+        473
+      ]
+    },
+    "h1_warning_seasonal168": {
+      "threshold": 0.1428116086746704,
+      "policy_metrics": {
+        "n_valid": 86400,
+        "n_excluded": 0,
+        "base_rate": 0.12689814814814815,
+        "TP": 1800,
+        "FP": 3771,
+        "FN": 9164,
+        "TN": 71665,
+        "precision": 0.32310177705977383,
+        "recall": 0.16417365924844948,
+        "fpr": 0.04998939498382735,
+        "f1": 0.2177199879044451,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        444,
+        473
+      ]
+    },
+    "h1_warning_hurdle": {
+      "threshold": -0.1283059491957405,
+      "policy_metrics": {
+        "n_valid": 86400,
+        "n_excluded": 0,
+        "base_rate": 0.12689814814814815,
+        "TP": 3394,
+        "FP": 3771,
+        "FN": 7570,
+        "TN": 71665,
+        "precision": 0.47369155617585484,
+        "recall": 0.3095585552717986,
+        "fpr": 0.04998939498382735,
+        "f1": 0.37442771250482654,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        444,
+        473
+      ]
+    },
+    "h1_warning_fixed_mlp_blend": {
+      "threshold": -0.12698895416311232,
+      "policy_metrics": {
+        "n_valid": 86400,
+        "n_excluded": 0,
+        "base_rate": 0.12689814814814815,
+        "TP": 3436,
+        "FP": 3769,
+        "FN": 7528,
+        "TN": 71667,
+        "precision": 0.4768910478834143,
+        "recall": 0.31338927398759575,
+        "fpr": 0.04996288244339572,
+        "f1": 0.3782266497881006,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        444,
+        473
+      ]
+    },
+    "h1_warning_direct_risk": {
+      "threshold": 0.2790049097938998,
+      "policy_metrics": {
+        "n_valid": 86400,
+        "n_excluded": 0,
+        "base_rate": 0.12689814814814815,
+        "TP": 3291,
+        "FP": 3771,
+        "FN": 7673,
+        "TN": 71665,
+        "precision": 0.46601529311809686,
+        "recall": 0.30016417365924847,
+        "fpr": 0.04998939498382735,
+        "f1": 0.36513924331521136,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        444,
+        473
+      ]
+    },
+    "h1_critical_persistence": {
+      "threshold": 0.009404761142051798,
+      "policy_metrics": {
+        "n_valid": 86400,
+        "n_excluded": 0,
+        "base_rate": 0.06679398148148148,
+        "TP": 1450,
+        "FP": 4013,
+        "FN": 4321,
+        "TN": 76616,
+        "precision": 0.2654219293428519,
+        "recall": 0.25125628140703515,
+        "fpr": 0.04977117414329832,
+        "f1": 0.2581449172155955,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        444,
+        473
+      ]
+    },
+    "h1_critical_seasonal24": {
+      "threshold": 0.041400475132564896,
+      "policy_metrics": {
+        "n_valid": 86400,
+        "n_excluded": 0,
+        "base_rate": 0.06679398148148148,
+        "TP": 922,
+        "FP": 4019,
+        "FN": 4849,
+        "TN": 76610,
+        "precision": 0.186601902448897,
+        "recall": 0.1597643389360596,
+        "fpr": 0.04984558905604683,
+        "f1": 0.17214339058999253,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        444,
+        473
+      ]
+    },
+    "h1_critical_seasonal168": {
+      "threshold": 0.003853512190423014,
+      "policy_metrics": {
+        "n_valid": 86400,
+        "n_excluded": 0,
+        "base_rate": 0.06679398148148148,
+        "TP": 886,
+        "FP": 4025,
+        "FN": 4885,
+        "TN": 76604,
+        "precision": 0.18041132152311137,
+        "recall": 0.15352625194940217,
+        "fpr": 0.04992000396879535,
+        "f1": 0.16588653810147913,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        444,
+        473
+      ]
+    },
+    "h1_critical_hurdle": {
+      "threshold": -0.21564461750667235,
+      "policy_metrics": {
+        "n_valid": 86400,
+        "n_excluded": 0,
+        "base_rate": 0.06679398148148148,
+        "TP": 1573,
+        "FP": 4020,
+        "FN": 4198,
+        "TN": 76609,
+        "precision": 0.2812444126586805,
+        "recall": 0.27256974527811473,
+        "fpr": 0.049857991541504915,
+        "f1": 0.27683914114748326,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        444,
+        473
+      ]
+    },
+    "h1_critical_fixed_mlp_blend": {
+      "threshold": -0.2130987278070588,
+      "policy_metrics": {
+        "n_valid": 86400,
+        "n_excluded": 0,
+        "base_rate": 0.06679398148148148,
+        "TP": 1592,
+        "FP": 4026,
+        "FN": 4179,
+        "TN": 76603,
+        "precision": 0.283374866500534,
+        "recall": 0.27586206896551724,
+        "fpr": 0.04993240645425343,
+        "f1": 0.27956800421459305,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        444,
+        473
+      ]
+    },
+    "h1_critical_direct_risk": {
+      "threshold": 0.15966349025468546,
+      "policy_metrics": {
+        "n_valid": 86400,
+        "n_excluded": 0,
+        "base_rate": 0.06679398148148148,
+        "TP": 1867,
+        "FP": 4031,
+        "FN": 3904,
+        "TN": 76598,
+        "precision": 0.316547982366904,
+        "recall": 0.323514122335817,
+        "fpr": 0.049994418881543864,
+        "f1": 0.3199931442282972,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        444,
+        473
+      ]
+    },
+    "h6_warning_persistence": {
+      "threshold": 0.24740620359790233,
+      "policy_metrics": {
+        "n_valid": 72000,
+        "n_excluded": 0,
+        "base_rate": 0.12227777777777778,
+        "TP": 493,
+        "FP": 3157,
+        "FN": 8311,
+        "TN": 60039,
+        "precision": 0.13506849315068492,
+        "recall": 0.05599727396637892,
+        "fpr": 0.04995569339831635,
+        "f1": 0.07917135057009796,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        449,
+        473
+      ]
+    },
+    "h6_warning_seasonal24": {
+      "threshold": 0.14732831427031784,
+      "policy_metrics": {
+        "n_valid": 72000,
+        "n_excluded": 0,
+        "base_rate": 0.12227777777777778,
+        "TP": 1696,
+        "FP": 3159,
+        "FN": 7108,
+        "TN": 60037,
+        "precision": 0.3493305870236869,
+        "recall": 0.1926397092230804,
+        "fpr": 0.04998734097094753,
+        "f1": 0.24833443151035947,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        449,
+        473
+      ]
+    },
+    "h6_warning_seasonal168": {
+      "threshold": 0.12428152283404922,
+      "policy_metrics": {
+        "n_valid": 72000,
+        "n_excluded": 0,
+        "base_rate": 0.12227777777777778,
+        "TP": 1484,
+        "FP": 3154,
+        "FN": 7320,
+        "TN": 60042,
+        "precision": 0.31996550237171195,
+        "recall": 0.16855974557019537,
+        "fpr": 0.04990822203936958,
+        "f1": 0.22080047611962506,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        449,
+        473
+      ]
+    },
+    "h6_warning_hurdle": {
+      "threshold": -0.15043233997894417,
+      "policy_metrics": {
+        "n_valid": 72000,
+        "n_excluded": 0,
+        "base_rate": 0.12227777777777778,
+        "TP": 2304,
+        "FP": 3157,
+        "FN": 6500,
+        "TN": 60039,
+        "precision": 0.42190075077824574,
+        "recall": 0.2616992276238074,
+        "fpr": 0.04995569339831635,
+        "f1": 0.32302839116719245,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        449,
+        473
+      ]
+    },
+    "h6_warning_fixed_mlp_blend": {
+      "threshold": -0.14818238566672146,
+      "policy_metrics": {
+        "n_valid": 72000,
+        "n_excluded": 0,
+        "base_rate": 0.12227777777777778,
+        "TP": 2334,
+        "FP": 3152,
+        "FN": 6470,
+        "TN": 60044,
+        "precision": 0.4254465913233686,
+        "recall": 0.265106769650159,
+        "fpr": 0.0498765744667384,
+        "f1": 0.3266620013995801,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        449,
+        473
+      ]
+    },
+    "h6_warning_direct_risk": {
+      "threshold": 0.24711876825506182,
+      "policy_metrics": {
+        "n_valid": 72000,
+        "n_excluded": 0,
+        "base_rate": 0.12227777777777778,
+        "TP": 2334,
+        "FP": 3159,
+        "FN": 6470,
+        "TN": 60037,
+        "precision": 0.4249044238121245,
+        "recall": 0.265106769650159,
+        "fpr": 0.04998734097094753,
+        "f1": 0.32650206336993776,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        449,
+        473
+      ]
+    },
+    "h6_critical_persistence": {
+      "threshold": 0.05632374469585577,
+      "policy_metrics": {
+        "n_valid": 72000,
+        "n_excluded": 0,
+        "base_rate": 0.0644861111111111,
+        "TP": 265,
+        "FP": 3347,
+        "FN": 4378,
+        "TN": 64010,
+        "precision": 0.07336655592469546,
+        "recall": 0.057075166917940984,
+        "fpr": 0.04969045533500601,
+        "f1": 0.06420351302241066,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        449,
+        473
+      ]
+    },
+    "h6_critical_seasonal24": {
+      "threshold": 0.020791990282388206,
+      "policy_metrics": {
+        "n_valid": 72000,
+        "n_excluded": 0,
+        "base_rate": 0.0644861111111111,
+        "TP": 840,
+        "FP": 3365,
+        "FN": 3803,
+        "TN": 63992,
+        "precision": 0.19976218787158145,
+        "recall": 0.18091751023045444,
+        "fpr": 0.04995768813931737,
+        "f1": 0.189873417721519,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        449,
+        473
+      ]
+    },
+    "h6_critical_seasonal168": {
+      "threshold": -0.0023507439577457045,
+      "policy_metrics": {
+        "n_valid": 72000,
+        "n_excluded": 0,
+        "base_rate": 0.0644861111111111,
+        "TP": 736,
+        "FP": 3361,
+        "FN": 3907,
+        "TN": 63996,
+        "precision": 0.17964364168904076,
+        "recall": 0.15851819944001724,
+        "fpr": 0.04989830307169262,
+        "f1": 0.16842105263157894,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        449,
+        473
+      ]
+    },
+    "h6_critical_hurdle": {
+      "threshold": -0.22340052999281024,
+      "policy_metrics": {
+        "n_valid": 72000,
+        "n_excluded": 0,
+        "base_rate": 0.0644861111111111,
+        "TP": 912,
+        "FP": 3361,
+        "FN": 3731,
+        "TN": 63996,
+        "precision": 0.21343318511584367,
+        "recall": 0.19642472539306483,
+        "fpr": 0.04989830307169262,
+        "f1": 0.20457604306864063,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        449,
+        473
+      ]
+    },
+    "h6_critical_fixed_mlp_blend": {
+      "threshold": -0.22074448936633223,
+      "policy_metrics": {
+        "n_valid": 72000,
+        "n_excluded": 0,
+        "base_rate": 0.0644861111111111,
+        "TP": 918,
+        "FP": 3359,
+        "FN": 3725,
+        "TN": 63998,
+        "precision": 0.21463642740238484,
+        "recall": 0.19771699332328235,
+        "fpr": 0.04986861053788025,
+        "f1": 0.20582959641255605,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        449,
+        473
+      ]
+    },
+    "h6_critical_direct_risk": {
+      "threshold": 0.1393636506956362,
+      "policy_metrics": {
+        "n_valid": 72000,
+        "n_excluded": 0,
+        "base_rate": 0.0644861111111111,
+        "TP": 1265,
+        "FP": 3365,
+        "FN": 3378,
+        "TN": 63992,
+        "precision": 0.2732181425485961,
+        "recall": 0.2724531552875296,
+        "fpr": 0.04995768813931737,
+        "f1": 0.27283511269276395,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        449,
+        473
+      ]
+    },
+    "h24_warning_persistence": {
+      "threshold": 0.2315155245515934,
+      "policy_metrics": {
+        "n_valid": 20160,
+        "n_excluded": 0,
+        "base_rate": 0.15223214285714284,
+        "TP": 553,
+        "FP": 850,
+        "FN": 2516,
+        "TN": 16241,
+        "precision": 0.3941553813257306,
+        "recall": 0.18018898664059954,
+        "fpr": 0.04973377801181909,
+        "f1": 0.24731663685152058,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        467,
+        473
+      ]
+    },
+    "h24_warning_seasonal24": {
+      "threshold": 0.2315155245515934,
+      "policy_metrics": {
+        "n_valid": 20160,
+        "n_excluded": 0,
+        "base_rate": 0.15223214285714284,
+        "TP": 553,
+        "FP": 850,
+        "FN": 2516,
+        "TN": 16241,
+        "precision": 0.3941553813257306,
+        "recall": 0.18018898664059954,
+        "fpr": 0.04973377801181909,
+        "f1": 0.24731663685152058,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        467,
+        473
+      ]
+    },
+    "h24_warning_seasonal168": {
+      "threshold": 0.21678864297717348,
+      "policy_metrics": {
+        "n_valid": 20160,
+        "n_excluded": 0,
+        "base_rate": 0.15223214285714284,
+        "TP": 453,
+        "FP": 849,
+        "FN": 2616,
+        "TN": 16242,
+        "precision": 0.347926267281106,
+        "recall": 0.14760508308895406,
+        "fpr": 0.04967526768474636,
+        "f1": 0.20727522306108442,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        467,
+        473
+      ]
+    },
+    "h24_warning_hurdle": {
+      "threshold": -0.12469175237302593,
+      "policy_metrics": {
+        "n_valid": 20160,
+        "n_excluded": 0,
+        "base_rate": 0.15223214285714284,
+        "TP": 726,
+        "FP": 848,
+        "FN": 2343,
+        "TN": 16243,
+        "precision": 0.46124523506988563,
+        "recall": 0.23655913978494625,
+        "fpr": 0.04961675735767363,
+        "f1": 0.3127288391126427,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        467,
+        473
+      ]
+    },
+    "h24_warning_fixed_mlp_blend": {
+      "threshold": -0.1256039293517148,
+      "policy_metrics": {
+        "n_valid": 20160,
+        "n_excluded": 0,
+        "base_rate": 0.15223214285714284,
+        "TP": 733,
+        "FP": 854,
+        "FN": 2336,
+        "TN": 16237,
+        "precision": 0.461877756773787,
+        "recall": 0.23884001303356142,
+        "fpr": 0.04996781932011,
+        "f1": 0.31486254295532645,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        467,
+        473
+      ]
+    },
+    "h24_warning_direct_risk": {
+      "threshold": 0.27373569218955074,
+      "policy_metrics": {
+        "n_valid": 20160,
+        "n_excluded": 0,
+        "base_rate": 0.15223214285714284,
+        "TP": 742,
+        "FP": 853,
+        "FN": 2327,
+        "TN": 16238,
+        "precision": 0.4652037617554859,
+        "recall": 0.2417725643532095,
+        "fpr": 0.04990930899303727,
+        "f1": 0.3181818181818182,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        467,
+        473
+      ]
+    },
+    "h24_critical_persistence": {
+      "threshold": 0.07843999666093199,
+      "policy_metrics": {
+        "n_valid": 20160,
+        "n_excluded": 0,
+        "base_rate": 0.0779265873015873,
+        "TP": 275,
+        "FP": 925,
+        "FN": 1296,
+        "TN": 17664,
+        "precision": 0.22916666666666666,
+        "recall": 0.17504774029280712,
+        "fpr": 0.04976061111409974,
+        "f1": 0.19848430169613857,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        467,
+        473
+      ]
+    },
+    "h24_critical_seasonal24": {
+      "threshold": 0.07843999666093199,
+      "policy_metrics": {
+        "n_valid": 20160,
+        "n_excluded": 0,
+        "base_rate": 0.0779265873015873,
+        "TP": 275,
+        "FP": 925,
+        "FN": 1296,
+        "TN": 17664,
+        "precision": 0.22916666666666666,
+        "recall": 0.17504774029280712,
+        "fpr": 0.04976061111409974,
+        "f1": 0.19848430169613857,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        467,
+        473
+      ]
+    },
+    "h24_critical_seasonal168": {
+      "threshold": 0.0514804363652534,
+      "policy_metrics": {
+        "n_valid": 20160,
+        "n_excluded": 0,
+        "base_rate": 0.0779265873015873,
+        "TP": 213,
+        "FP": 908,
+        "FN": 1358,
+        "TN": 17681,
+        "precision": 0.19000892060660124,
+        "recall": 0.13558243157224698,
+        "fpr": 0.04884609177470547,
+        "f1": 0.15824665676077265,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        467,
+        473
+      ]
+    },
+    "h24_critical_hurdle": {
+      "threshold": -0.21138265534750622,
+      "policy_metrics": {
+        "n_valid": 20160,
+        "n_excluded": 0,
+        "base_rate": 0.0779265873015873,
+        "TP": 302,
+        "FP": 928,
+        "FN": 1269,
+        "TN": 17661,
+        "precision": 0.24552845528455283,
+        "recall": 0.19223424570337364,
+        "fpr": 0.0499219968798752,
+        "f1": 0.21563727240271333,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        467,
+        473
+      ]
+    },
+    "h24_critical_fixed_mlp_blend": {
+      "threshold": -0.20878528168252497,
+      "policy_metrics": {
+        "n_valid": 20160,
+        "n_excluded": 0,
+        "base_rate": 0.0779265873015873,
+        "TP": 302,
+        "FP": 912,
+        "FN": 1269,
+        "TN": 17677,
+        "precision": 0.2487644151565074,
+        "recall": 0.19223424570337364,
+        "fpr": 0.049061272795739415,
+        "f1": 0.21687612208258528,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        467,
+        473
+      ]
+    },
+    "h24_critical_direct_risk": {
+      "threshold": 0.1534899444089105,
+      "policy_metrics": {
+        "n_valid": 20160,
+        "n_excluded": 0,
+        "base_rate": 0.0779265873015873,
+        "TP": 347,
+        "FP": 928,
+        "FN": 1224,
+        "TN": 17661,
+        "precision": 0.27215686274509804,
+        "recall": 0.22087842138765118,
+        "fpr": 0.0499219968798752,
+        "f1": 0.2438510189739986,
+        "flags": ""
+      },
+      "score_kind": "raw_ranking_score",
+      "model_refit": false,
+      "policy_target_indices": [
+        467,
+        473
+      ]
+    }
+  },
+  "warning": "Reused development. Scores are not calibrated deployment probabilities."
+}

@@ -38,3 +38,28 @@ honest limits, rather than production or state-of-the-art claims.
 Ownership note: these bullets describe the repository's delivered engineering
 work. Review and adapt the wording to the parts you can personally explain and
 demonstrate; do not claim unaided authorship or external production deployment.
+
+## Bounded v8 evidence
+
+The [bounded v8 study](../reports/core_quality/final_report.md) tested two
+causal feature hypotheses in 18 hosted fits. Activity gains of 0.14–0.18% fail
+the practical point gate and both feature arms lose to the strongest matched
+control. These are reused development results, not independent generalization.
+
+A subsequent [policy chronology audit](../reports/core_quality/policy_chronology_audit.md)
+found that separating policy and assessment targets was insufficient: at early
++6h/+24h forecast origins, some labels used to select the policy were still in
+the future. The [preregistered hosted correction](../reports/core_quality/risk_policy_correction/README.md)
+kept all model scores, 36 cutoffs and six comparator identities frozen, then
+assessed only origins at which those policy labels were available. It used
+zero new model fits, policy selections or calibration fits; original invalid
+numeric outputs remain archived with a superseded interpretation.
+
+Corrected primary P90 recall gain is only **0.6639 percentage points** against
+a **10-point** gate, and direct assessment FPR is **5.6652% / 5.6067% / 10.3328%**
+at +1h/+6h/+24h. Policies were selected under the same 5% policy-window budget;
+that does not mean they achieved 5% FPR on the later assessment. Only seven
++24h origins remain, and these previously observed development windows do not
+establish independent generalization. Secondary P95 gains cannot rescue the
+primary gate. The original quality goal remains incomplete; the frozen champion
+stays deployed and further search stops under the plan's existing limits.

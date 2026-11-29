@@ -1,0 +1,21 @@
+{
+  "source_commit": "cf41c81074dff82fbb2053d77004c29fe71987b7",
+  "kernel": "truongbaokien/5g-ni-frozen-risk-policy-chronology-correction",
+  "submitted": true,
+  "submission_started_utc": "2026-11-29T04:06:45.089621+00:00",
+  "submission_returncode": 0,
+  "max_runtime_seconds": 600,
+  "version": 1,
+  "authoritative_status": "COMPLETE",
+  "private": true,
+  "model_fits": 0,
+  "policy_selections": 0,
+  "calibration_fits": 0,
+  "worker_elapsed_seconds": 3.4638003580000714,
+  "max_log_seconds": 27.240739281,
+  "execution_log_sha256": "a27ad7f581b2409b5331900526a5e995b2dfb76e6f710ffa460d286356bb616e",
+  "mean_primary_recall_gain_pp": 0.6638715116901653,
+  "correction_jobs_used": 1,
+  "correction_jobs_allowed": 1,
+  "initial_upload_setup_note": "Relative forward-slash path failed in local Kaggle upload-state filename before dataset/job creation; cwd-local -p . created the private code dataset. No correction job was retried."
+}

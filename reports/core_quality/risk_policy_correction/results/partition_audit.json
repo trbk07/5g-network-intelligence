@@ -1,0 +1,74 @@
+[
+  {
+    "horizon": 1,
+    "level": "warning",
+    "latest_policy_target": 473,
+    "earliest_assessment_origin": 473,
+    "decision_gap_hours": 0,
+    "n_policy_origins": 30,
+    "n_assessment_origins": 30,
+    "n_excluded_origins": 0,
+    "assessment_target_min": 474,
+    "assessment_target_max": 503
+  },
+  {
+    "horizon": 1,
+    "level": "critical",
+    "latest_policy_target": 473,
+    "earliest_assessment_origin": 473,
+    "decision_gap_hours": 0,
+    "n_policy_origins": 30,
+    "n_assessment_origins": 30,
+    "n_excluded_origins": 0,
+    "assessment_target_min": 474,
+    "assessment_target_max": 503
+  },
+  {
+    "horizon": 6,
+    "level": "warning",
+    "latest_policy_target": 473,
+    "earliest_assessment_origin": 473,
+    "decision_gap_hours": 0,
+    "n_policy_origins": 25,
+    "n_assessment_origins": 25,
+    "n_excluded_origins": 5,
+    "assessment_target_min": 479,
+    "assessment_target_max": 503
+  },
+  {
+    "horizon": 6,
+    "level": "critical",
+    "latest_policy_target": 473,
+    "earliest_assessment_origin": 473,
+    "decision_gap_hours": 0,
+    "n_policy_origins": 25,
+    "n_assessment_origins": 25,
+    "n_excluded_origins": 5,
+    "assessment_target_min": 479,
+    "assessment_target_max": 503
+  },
+  {
+    "horizon": 24,
+    "level": "warning",
+    "latest_policy_target": 473,
+    "earliest_assessment_origin": 473,
+    "decision_gap_hours": 0,
+    "n_policy_origins": 7,
+    "n_assessment_origins": 7,
+    "n_excluded_origins": 23,
+    "assessment_target_min": 497,
+    "assessment_target_max": 503
+  },
+  {
+    "horizon": 24,
+    "level": "critical",
+    "latest_policy_target": 473,
+    "earliest_assessment_origin": 473,
+    "decision_gap_hours": 0,
+    "n_policy_origins": 7,
+    "n_assessment_origins": 7,
+    "n_excluded_origins": 23,
+    "assessment_target_min": 497,
+    "assessment_target_max": 503
+  }
+]

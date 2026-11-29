@@ -1,0 +1,68 @@
+{
+  "h1_warning": {
+    "comparator": "fixed_mlp_blend",
+    "cutoffs": {
+      "persistence": 0.12678930349500162,
+      "seasonal24": 0.18448569482049182,
+      "seasonal168": 0.1428116086746704,
+      "hurdle": -0.1283059491957405,
+      "fixed_mlp_blend": -0.12698895416311232,
+      "direct_risk": 0.2790049097938998
+    }
+  },
+  "h1_critical": {
+    "comparator": "fixed_mlp_blend",
+    "cutoffs": {
+      "persistence": 0.009404761142051798,
+      "seasonal24": 0.041400475132564896,
+      "seasonal168": 0.003853512190423014,
+      "hurdle": -0.21564461750667235,
+      "fixed_mlp_blend": -0.2130987278070588,
+      "direct_risk": 0.15966349025468546
+    }
+  },
+  "h6_warning": {
+    "comparator": "fixed_mlp_blend",
+    "cutoffs": {
+      "persistence": 0.24740620359790233,
+      "seasonal24": 0.14732831427031784,
+      "seasonal168": 0.12428152283404922,
+      "hurdle": -0.15043233997894417,
+      "fixed_mlp_blend": -0.14818238566672146,
+      "direct_risk": 0.24711876825506182
+    }
+  },
+  "h6_critical": {
+    "comparator": "fixed_mlp_blend",
+    "cutoffs": {
+      "persistence": 0.05632374469585577,
+      "seasonal24": 0.020791990282388206,
+      "seasonal168": -0.0023507439577457045,
+      "hurdle": -0.22340052999281024,
+      "fixed_mlp_blend": -0.22074448936633223,
+      "direct_risk": 0.1393636506956362
+    }
+  },
+  "h24_warning": {
+    "comparator": "fixed_mlp_blend",
+    "cutoffs": {
+      "persistence": 0.2315155245515934,
+      "seasonal24": 0.2315155245515934,
+      "seasonal168": 0.21678864297717348,
+      "hurdle": -0.12469175237302593,
+      "fixed_mlp_blend": -0.1256039293517148,
+      "direct_risk": 0.27373569218955074
+    }
+  },
+  "h24_critical": {
+    "comparator": "fixed_mlp_blend",
+    "cutoffs": {
+      "persistence": 0.07843999666093199,
+      "seasonal24": 0.07843999666093199,
+      "seasonal168": 0.0514804363652534,
+      "hurdle": -0.21138265534750622,
+      "fixed_mlp_blend": -0.20878528168252497,
+      "direct_risk": 0.1534899444089105
+    }
+  }
+}

@@ -25,3 +25,8 @@
   continuous ingestion are implemented.
 - Clean-clone/release requirements are tracked in the completion audit; do not
   infer release readiness from an individual weekly test result.
+- The bounded v8 hierarchy/activity study does not pass its 3% point-improvement
+  gate; both feature arms lose to the strongest matched fixed-blend control.
+  Dedicated risk AP improvements do not establish useful frozen-policy transfer:
+  primary P90 recall gain fails and later assessment FPR exceeds the 5% budget.
+  See the [negative findings and stop decision](../reports/core_quality/final_report.md).

@@ -8,12 +8,19 @@ system using LightGBM, GRU, FastAPI, Streamlit, and Docker.
 Code: [MIT license](LICENSE), copyright 2026 Truong Bao Kien. Dataset attribution
 and its MIT declaration remain in [the pinned dataset card](dataset_card.md).
 
-**Current core-quality work:** [v8 execution audit](reports/core_quality/execution_audit.md)
-and [the safe review notebook](notebooks/47_causal_network_features_and_alert_policy.ipynb)
-track a bounded causal hierarchy/activity ablation and a risk policy evaluated
-at the same 5% false-positive budget. They reuse the existing development
-prefix only; the frozen release remains the deployed model. A fresh compatible
-DLPRB test is [currently blocked](reports/core_quality/fresh_data_screen.md).
+**Core-quality outcome:** [the v8 report](reports/core_quality/final_report.md)
+and [safe review notebook](notebooks/47_causal_network_features_and_alert_policy.ipynb)
+record 18 completed hosted fits and frozen risk policies selected under a
+5% policy-window FPR budget.
+Activity features improve mean development MAE by only 0.14–0.18%, below the
+3% gate. A [zero-fit chronology correction](reports/core_quality/risk_policy_correction/README.md)
+repairs unavailable-policy-label leakage in the original assessment while keeping
+all decisions frozen. Corrected P90 gain is only 0.66 pp and assessment FPR is
+5.61–10.33%, above 5%; the invalid original assessment remains archived.
+The [plan checklist](plan5G.md#04-tiến-độ-đã-xác-minh--cập-nhật-29112026)
+tracks verified tasks separately from failed quality gates. A fresh compatible
+DLPRB test remains [blocked](reports/core_quality/fresh_data_screen.md), so the
+frozen release remains the deployed model and research stops at the declared limits.
 Training, tuning, calibration, full-data preprocessing and scientific evaluation
 run only on hosted Colab/Kaggle. Local work is limited to code, non-training
 tests, artifact checks, product inference and latency measurements.

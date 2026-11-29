@@ -1,0 +1,34 @@
+{
+  "status": "COMPLETE",
+  "purpose": "T2.5 descriptive completion after bounded outcomes; no selection",
+  "data_indices": [
+    0,
+    503
+  ],
+  "shape": [
+    504,
+    2880
+  ],
+  "source_transport_commit": "9319837c838361d2bad9453ba6384be3b4dc0dc3",
+  "input_manifest_sha256": "a11f7516222198130186d6fea037df0f2fae1752c651cdf46a86751988c54008",
+  "source_sha256": "81f6e1c19b783ad857bc42194885e6f4eaa4ae6b0f6771b44d77df2301e1a338",
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "device": "hosted_kaggle_cpu",
+  "no_local_execution": true,
+  "model_fits": 0,
+  "holdout_used": false,
+  "candidate_selection": false,
+  "policy_selection": false,
+  "lag_definition": "Pairwise finite Pearson; >=24 pairs; constant/insufficient flagged",
+  "group_definition": "Same-origin observed cell/BS peer mean excluding focal beam; association only",
+  "profile_definition": "Pooled finite observations by relative 24h/168h phase and diagnostic fit-load tier",
+  "load_tier_definition": "Stable mean-ranked exact thirds on prefix, never exported as model inputs",
+  "elapsed_seconds": 4.717752046999976,
+  "files": {
+    "forecastability_profiles.png": "2785b2a4fb716ee10c173984a69430032ce45d6ee68fa48876f194d7162a334c",
+    "beam_profiles.csv": "fb17ccdd00c41e2bb023d583fa4a3a9d7e8bc69cf80276384dc41d3a0f82e174",
+    "forecastability_by_beam.csv": "0f00d5b02d9ec8f27d34e95c95202fb0dc395a6b896896ece91cdd97fa977450"
+  }
+}

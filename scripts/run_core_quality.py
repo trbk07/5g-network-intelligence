@@ -21,6 +21,7 @@ from src.evaluation.metrics import assign_load_tiers
 from src.evaluation.origins import evaluation_origins, train_origins
 from src.features.network_context import build_network_features, feature_names
 from src.risk.alert_policy import decision_metrics, select_threshold
+from src.risk.temporal_policy import validate_policy_assessment_chronology
 from src.risk.thresholds import Thresholds
 from src.utils.config import load_config
 from src.utils.runtime import require_cloud_training
@@ -97,6 +98,16 @@ def risk_ci(labels, candidate, control, mask, clusters, repetitions, seed):
 
 def run_risk(panel, cfg, out, clusters):
     """Reuse frozen inner2 models' saved scores; no model refit or calibration."""
+    # Validate every horizon before loading scores or fitting any policy. The
+    # historical target-only split fails this guard at +6h/+24h; it must not be
+    # rerun or silently repaired under the same protocol/evidence namespace.
+    partitions = {}
+    for h in cfg["horizons"]:
+        origins = evaluation_origins(443, 503, h)
+        policy_time = origins + h <= cfg["risk"]["policy_target_end"]
+        assessment_time = ~policy_time
+        validate_policy_assessment_chronology(origins, h, policy_time, assessment_time)
+        partitions[h] = (origins, policy_time, assessment_time)
     root = Path("inputs")
     thresholds = Thresholds.load(root / "risk_probability/inner2/thresholds.npz")
     if thresholds.fit_end != 395 or thresholds.beam_ids != panel.beam_ids:
@@ -104,7 +115,7 @@ def run_risk(panel, cfg, out, clusters):
     budget = cfg["risk"]["fpr_budget"]
     rows, ci_rows, policies, records = [], [], {}, []
     for h in cfg["horizons"]:
-        origins = evaluation_origins(443, 503, h)
+        origins, policy_time, assessment_time = partitions[h]
         actual = panel.values[origins + h, :, 0]
         controls = {
             "persistence": panel.values[origins, :, 0],
@@ -115,11 +126,6 @@ def run_risk(panel, cfg, out, clusters):
             "fixed_mlp_blend": load_score(root / f"mlp_blend/confirmation_h{h}.npz",
                                           actual, origins, panel.beam_ids),
         }
-        policy_time = origins + h <= cfg["risk"]["policy_target_end"]
-        assessment_time = ~policy_time
-        if (not policy_time.any() or not assessment_time.any()
-                or (origins[policy_time] + h).max() >= (origins[assessment_time] + h).min()):
-            raise ValueError("Risk policy and assessment target times must be disjoint")
         for level in ("warning", "critical"):
             cutoffs = getattr(thresholds, level)
             labels = np.where(np.isfinite(actual) & thresholds.valid[None, :],
