@@ -55,8 +55,13 @@ the Kaggle executed version remains immutable.
 
 ## Remaining
 
-Finish/check the milestone commit and source-specific remote CI if still pending
-in the ledger. No new model release, main merge or scientific run is needed.
+Milestone `872dd13` is committed/pushed to `core-quality-v8-review`; its remote
+CI passed 59 tests. A subsequent detailed audit found incomplete T2.5 per-beam
+lag/profile deliverables: its checkbox was reopened. One diagnostic-only hosted
+completion (zero fits, unchanged prefix, 1,200s cap) is allowed to fill that
+documentation gap; inspect ledger/job state before any action. It does not
+reopen point/risk search or change the negative findings. Finish/check that
+evidence, final checklist and final commit/CI. No new model release or main merge.
 Fresh independent evaluation cannot proceed without a compatible, genuinely
 unseen source and a separately bounded preregistered protocol. Report this
 limitation clearly; do not claim all model-quality/generalization gates passed.

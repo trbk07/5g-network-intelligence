@@ -41,6 +41,21 @@
       "log_archive": "reports/core_quality/kaggle_v2_execution.log",
       "log_sha256": "3b7ad517adf6bbec50a65227ca60c91e748d647e00189ea27852063ee9323d30",
       "result_import": "reports/core_quality/import_verification.json"
+    },
+    "diagnostics_completion": {
+      "kernel": "truongbaokien/5g-ni-development-forecastability-audit",
+      "status": "PREDECLARED_NOT_SUBMITTED",
+      "reason": "Detailed acceptance audit found T2.5 per-beam lag1/6/24/168 and phase-profile outputs incomplete; original grouped tick was reopened. Descriptive completion only, not a new hypothesis or candidate selection.",
+      "data_indices": [
+        0,
+        503
+      ],
+      "max_runtime_seconds": 1200,
+      "model_fits": 0,
+      "candidate_selection": false,
+      "policy_selection": false,
+      "changes_to_quality_decisions": false,
+      "source_sha256": "81f6e1c19b783ad857bc42194885e6f4eaa4ae6b0f6771b44d77df2301e1a338"
     }
   },
   "engineering": {
@@ -58,9 +73,11 @@
       "failed": 0
     },
     "ci_observed": {
-      "source_commit": "b8342427f024d9674ad4cfa4667e9c124f4d9dc3",
+      "source_commit": "872dd1370f91a6e1dcfd20a2555133f155e3a6e0",
       "status": "success",
-      "url": "https://github.com/trbk07/5g-network-intelligence/actions/runs/46214425938"
+      "passed": 59,
+      "deselected": 1,
+      "url": "https://github.com/trbk07/5g-network-intelligence/actions/runs/46219365831"
     },
     "clean_clone": "reports/core_quality/clean_clone_qa.json",
     "cpu_latency": "reports/core_quality/inference_benchmark.json"
@@ -72,9 +89,10 @@
   "pending": [
     "Fresh independent DLPRB test: BLOCKED (bounded screen completed)",
     "New promotion/freeze: not eligible; primary quality gates failed",
-    "Final tooling QA and milestone commit"
+    "Final tooling QA and milestone commit",
+    "T2.5 diagnostic-only hosted completion: per-beam lag correlations and phase profiles"
   ],
-  "budget_note": "Worker v2: 555.900 seconds; execution log through 600.680 seconds. Bootstrap v1 log through 22.035 seconds with no fit. Allocation/billing overhead is not measured exactly. The 24h engineering/8h hosted caps are not reset; exact pre-commit active time was not instrumented. No additional scientific job is authorized by these negative findings.",
+  "budget_note": "Worker v2 555.900s; log through 600.680s. Failed bootstrap v1 log through 22.035s, no fit. Allocation overhead not measured exactly. Cumulative 24h engineering/8h hosted caps not reset. One diagnostic-only completion of the specifically identified T2.5 gap is capped at 1200s; no further fits or model/policy search.",
   "outcomes": {
     "point_execution": "VERIFIED; 18/18 fits",
     "point_quality": "NO GAIN; both arms fail 3% gate and lose to fixed blend",

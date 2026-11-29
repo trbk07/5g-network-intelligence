@@ -60,9 +60,13 @@ Không chạy lại phần lịch sử đã đạt chỉ để tick.
 - [x] T1.1–T1.6: setup, pinned download/panel/audit/split và tests; reuse
   `reports/data_manifest.json`, `reports/data_audit.md`, `reports/split_decision.md`,
   `reports/core_quality/release_integrity.json` (96/96 checks).
-- [x] T2.1–T2.6: origins, metrics/common mask, baselines, leakage và development
-  diagnostics; reuse evaluator/tests và `reports/development_signal_audit.md`,
-  bổ sung `reports/core_quality/forecast_diagnostics.csv` trên hosted runtime.
+- [x] T2.1–T2.4: origins, metrics/common mask, baselines và leakage;
+  reuse evaluator/tests và `reports/development_signal_audit.md`.
+- [ ] T2.5: còn thiếu bảng per-beam lag autocorrelation 1/6/24/168 và daily/weekly
+  phase profiles trong evidence hiện có; đang bổ sung diagnostic-only hosted job,
+  không fit/tune/chọn lại model. Chưa tick cho tới khi hash/protocol được xác minh.
+- [x] T2.6: baseline/error breakdown và hai hypotheses —
+  `reports/core_quality/forecast_diagnostics.csv`, `forecastability.md`.
 - [x] T3.1–T3.5: causal40 LightGBM, hosted training/benchmark/error analysis;
   reuse `reports/lightgbm_analysis.md`, `reports/release_model_quality_recheck.json`.
 - [x] T4.1–T4.5: GRU A/B phase4/global per-KPI comparator và parity;
@@ -419,7 +423,7 @@ Trong task 5, tối đa 1h tìm fresh DLPRB dataset nếu cần. Nếu chưa có
 
 ### Khoa học
 - [x] G1 Data audit, provenance, missing/zero/unit policy, split đúng — reuse historical evidence và 96/96 integrity checks.
-- [x] G2 Origins, common mask, leakage canaries và baseline benchmark đúng; forecastability có bằng chứng — hosted diagnostics và causal tests.
+- [ ] G2 Origins, common mask, leakage canaries và baseline benchmark đúng; forecastability có bằng chứng — contracts đã verified; còn hoàn tất per-beam ACF/profile của T2.5.
 - [x] G3 LightGBM training/evaluation hợp lệ và reproducible — frozen causal40 và matched C0 metadata.
 - [x] G4 Neural comparator có evidence hoặc blocker/fallback được ghi rõ — reuse GRU A/B, không retrain.
 - [x] G5 Causal hierarchical/activity ablation có kết luận, không cherry-pick — **NO GAIN**, đủ 18 fits và paired intervals.
