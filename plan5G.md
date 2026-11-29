@@ -106,11 +106,16 @@ Không chạy lại phần lịch sử đã đạt chỉ để tick.
   đủ 3 horizons/P90/P95 — `reports/core_quality/risk_comparison.csv`.
 - [ ] T6.3: **REOPENED** — target-disjoint chưa đủ: policy labels tới 473
   chưa có ở assessment origins 468 (+6h) / 450 (+24h). Cần corrected hosted
-  assessment có protocol/stop-rule decision riêng; không sửa số cũ hoặc tự rerun.
+  assessment hiệu chỉnh, chưa có kết quả. Protocol `reports/core_quality/
+  risk_policy_correction/protocol.md` chốt đúng một hosted correction 0 fits/
+  0 policy selection theo §13; giữ mọi search/run caps cũ, không overwrite số cũ.
 - [x] T6.3a: phát hiện/reproduce lỗi bằng indices, thêm fail-closed availability
   guard trước mọi policy selection, focused 29 tests PASS và expanded CI subset
   82 PASS/1 fitting test deselected, lint PASS;
   `reports/core_quality/policy_chronology_audit.md` và JSON kèm theo.
+- [ ] T6.3b: một hosted evaluation correction của frozen decisions theo §13;
+  assessment origins ≥473, không fit/chọn policy, worker cap 120s/runtime cap 600s;
+  chờ source commit, execution và aggregate verification.
 - [ ] T6.4: freeze/tag mới cho promotion — **không thực hiện**: candidate chưa
   đạt gate; giữ nguyên frozen champion và `pre-holdout` lịch sử.
 - [ ] T6.5: fresh independent final evaluation — **BLOCKED**:

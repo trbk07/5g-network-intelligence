@@ -96,6 +96,12 @@
       "scope": "Exact expanded .github/workflows/ci.yml non-fitting subset run locally",
       "full_source_lint": "PASS",
       "scientific_metrics_recomputed": false
+    },
+    "risk_policy_correction_preflight": {
+      "non_fitting_tests_passed": 94,
+      "cloud_fitting_tests_deselected": 1,
+      "full_source_lint": "PASS",
+      "scientific_evaluation": false
     }
   },
   "holdout_tuning": false,
@@ -119,7 +125,7 @@
   "execution_status": "INCOMPLETE_RISK_POLICY_CHRONOLOGY_CORRECTION_REQUIRED",
   "finalized_utc": "2026-11-29T03:24:37.866608+00:00",
   "required_work_remaining_in_authorized_scope": [
-    "T6.3 corrected causal policy assessment: pending a bounded hosted correction protocol and stop-rule/budget decision; no rerun authorized or submitted.",
+    "T6.3 correction: one preregistered hosted-only zero-fit/zero-selection evaluation under §13; not yet submitted or verified.",
     "T6.4 new candidate freeze: ineligible until corresponding quality gates pass.",
     "T6.5 fresh independent evaluation: blocked until compatible genuinely unseen data and a valid frozen protocol are available."
   ],
@@ -164,6 +170,19 @@
     "model_fits": 0,
     "policy_selection": false,
     "scientific_evaluation": false,
-    "historical_metrics_changed": false
+    "historical_metrics_changed": false,
+    "correction_authority_decision": {
+      "authority": "plan5G.md §13 historical-bug correction and T6.6",
+      "interpretation": "One zero-fit/zero-selection evaluation of unchanged frozen decisions is a bug correction, not another hypothesis, training run or policy search.",
+      "protocol": "reports/core_quality/risk_policy_correction/protocol.md",
+      "status": "PREREGISTERED_NOT_SUBMITTED",
+      "max_jobs": 1,
+      "max_model_fits": 0,
+      "max_policy_selections": 0,
+      "max_worker_seconds": 120,
+      "max_runtime_seconds": 600,
+      "original_fit_and_rerun_caps_unchanged": true,
+      "cumulative_budget_reset": false
+    }
   }
 }
