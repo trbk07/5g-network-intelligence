@@ -47,6 +47,71 @@
 - **Repo đang có:** audit W1–W8, gắn trạng thái `VERIFIED / PENDING / FAIL / BLOCKED / N/A`, mỗi trạng thái kèm file/commit/evidence. Tái sử dụng mọi gate đã đạt; chỉ sửa phần thiếu hoặc lỗi. Không chạy lại release lịch sử, không sửa metrics cũ. Thực hiện backlog rút gọn ở §12.
 - Task nghiên cứu có kết quả âm có thể hoàn thành về **quy trình**, nhưng quality gate không tự PASS. Giữ champion/baseline tốt nhất nếu candidate thua. Nếu blocker không giải quyết được trong ngân sách, báo trạng thái thật.
 
+### 0.4. Tiến độ đã xác minh — cập nhật 29/11/2026
+
+Tick `[x]` nghĩa là deliverable/quy trình đã được kiểm chứng, **không có nghĩa
+model đã đạt quality gate**. Kết quả âm ghi `NO GAIN`; fresh test/promotion
+chưa đủ điều kiện giữ `[ ]`. Evidence tổng hợp:
+[báo cáo v8](reports/core_quality/final_report.md),
+[import verification](reports/core_quality/import_verification.json),
+[engineering QA](reports/core_quality/engineering_qa.md).
+Không chạy lại phần lịch sử đã đạt chỉ để tick.
+
+- [x] T1.1–T1.6: setup, pinned download/panel/audit/split và tests; reuse
+  `reports/data_manifest.json`, `reports/data_audit.md`, `reports/split_decision.md`,
+  `reports/core_quality/release_integrity.json` (96/96 checks).
+- [x] T2.1–T2.6: origins, metrics/common mask, baselines, leakage và development
+  diagnostics; reuse evaluator/tests và `reports/development_signal_audit.md`,
+  bổ sung `reports/core_quality/forecast_diagnostics.csv` trên hosted runtime.
+- [x] T3.1–T3.5: causal40 LightGBM, hosted training/benchmark/error analysis;
+  reuse `reports/lightgbm_analysis.md`, `reports/release_model_quality_recheck.json`.
+- [x] T4.1–T4.5: GRU A/B phase4/global per-KPI comparator và parity;
+  reuse `reports/week5_training_summary.csv`, `reports/model_comparison_val.csv`;
+  không retrain neural model.
+- [x] T5.1: root-cause refresh/hai hypotheses —
+  `reports/core_quality/forecastability.md`, `forecast_analysis.md`.
+- [x] T5.2: shared causal hierarchy/activity builder, missing/denominator guards,
+  future canary và history parity — `src/features/network_context.py`,
+  `tests/unit/test_network_context.py`, hosted model metadata.
+- [x] T5.3: hosted bounded ablation — 18/18 fits, 2 folds × 3 horizons × C0/H/A;
+  `reports/core_quality/run_metadata.json`, `forecast_ablation.csv`.
+- [x] T5.4: matched controls, diagnostics, paired 500-draw BS CI — **NO GAIN**;
+  activity mean gain 0,1765% / 0,1416%, dưới gate 3%; H/A thua fixed blend.
+  `reports/core_quality/forecast_analysis.md`; giữ champion.
+- [x] T5.5: đúng một technical rerun cho lỗi platform giải nén, không đổi
+  model/data/protocol — `reports/core_quality/execution_ledger.json`.
+- [x] T6.1: historical risk targets/guards/baselines — reuse threshold contract;
+  `reports/core_quality/risk_comparison.csv` giữ cả deterministic comparators.
+- [x] T6.2: reuse hosted direct-risk classifiers không refit; AP/Brier/coverage
+  đủ 3 horizons/P90/P95 — `reports/core_quality/risk_comparison.csv`.
+- [x] T6.3: chronological policy/assessment, same 5% policy budget, strongest
+  comparator chọn trên policy labels, frozen cutoffs và paired CI — **NO GAIN**
+  cho P90; assessment FPR vượt 5%; `reports/core_quality/risk_policy.md`.
+- [ ] T6.4: freeze/tag mới cho promotion — **không thực hiện**: candidate chưa
+  đạt gate; giữ nguyên frozen champion và `pre-holdout` lịch sử.
+- [ ] T6.5: fresh independent final evaluation — **BLOCKED**:
+  `reports/core_quality/fresh_data_screen.md`; không dùng lại holdout cũ.
+- [x] T6.6: reproducibility/science report và gate decisions —
+  `reports/core_quality/final_report.md`, manifests/hash và import verification.
+- [x] T7.1–T7.6: frozen-product inference/API/dashboard/Docker/assets/smoke —
+  fresh remote-clone QA tại `b834242`, 72 CPU/API point comparisons;
+  `reports/core_quality/engineering_qa.md`, `clean_clone_qa.json`.
+- [x] T8.1: non-fitting QA/lint/CI — kết quả CI thật tại `b834242` và local
+  suite được ghi trong engineering QA; không gán CI cũ cho commit mới.
+- [x] T8.2: CPU latency/load/RAM/image benchmark —
+  `reports/core_quality/inference_benchmark.json`; không claim SLA.
+- [x] T8.3: final report từ outputs thật, giữ kết quả âm/blocker —
+  `reports/core_quality/final_report.md`.
+- [x] T8.4: README/model card phân biệt frozen release và research evidence —
+  `README.md`, `docs/model_card.md` liên kết báo cáo v8.
+- [x] T8.5: reuse portfolio/CV/interview notes, screenshots/video và v1.0.0
+  release assets; giữ release cũ theo §10/§13, không tạo release model mới.
+- [ ] T8.6: final source/tooling verification và milestone commit đang hoàn tất;
+  cập nhật sau khi tests/hash/link checks PASS.
+
+**Stop decision:** dừng point/risk search theo §13; không thêm arm hoặc điều
+chỉnh threshold từ assessment. Generalization và promotion vẫn chưa xác minh.
+
 ## 1. Quy tắc khoa học và kỹ thuật bắt buộc
 
 - Local chỉ coding, Git, synthetic tests, metadata/checksum, CPU inference, API/Docker smoke và latency benchmark. **Mọi fit, refit, tuning, fine-tuning, calibration, full-data preprocessing/EDA/benchmark/bootstrap trên Colab hoặc Kaggle hosted runtime.** Không fit local, kể cả sklearn calibrator; CI không training.
@@ -353,19 +418,19 @@ Trong task 5, tối đa 1h tìm fresh DLPRB dataset nếu cần. Nếu chưa có
 ## 14. Final acceptance checklist
 
 ### Khoa học
-- [ ] G1 Data audit, provenance, missing/zero/unit policy, split đúng.
-- [ ] G2 Origins, common mask, leakage canaries và baseline benchmark đúng; forecastability có bằng chứng.
-- [ ] G3 LightGBM training/evaluation hợp lệ và reproducible.
-- [ ] G4 Neural comparator có evidence hoặc blocker/fallback được ghi rõ.
-- [ ] G5 Causal hierarchical/activity ablation có kết luận, không cherry-pick.
-- [ ] G6 Risk model/policy được kiểm chứng trên development với same alert budget, đủ metrics; final test hợp lệ hoặc BLOCKED rõ.
+- [x] G1 Data audit, provenance, missing/zero/unit policy, split đúng — reuse historical evidence và 96/96 integrity checks.
+- [x] G2 Origins, common mask, leakage canaries và baseline benchmark đúng; forecastability có bằng chứng — hosted diagnostics và causal tests.
+- [x] G3 LightGBM training/evaluation hợp lệ và reproducible — frozen causal40 và matched C0 metadata.
+- [x] G4 Neural comparator có evidence hoặc blocker/fallback được ghi rõ — reuse GRU A/B, không retrain.
+- [x] G5 Causal hierarchical/activity ablation có kết luận, không cherry-pick — **NO GAIN**, đủ 18 fits và paired intervals.
+- [x] G6 Risk model/policy được kiểm chứng trên development với same alert budget, đủ metrics; final test hợp lệ hoặc BLOCKED rõ — **NO GAIN / assessment FPR FAIL; fresh test BLOCKED**. Tick quy trình khoa học, không phải risk quality PASS.
 - [ ] Promotion cho từng nhánh chỉ khi fresh test đạt gate; nếu không đạt giữ champion.
 
 ### Engineering và portfolio
-- [ ] G7 Shared inference, API 5 endpoints, dashboard offline, Docker smoke, parity và artifact integrity.
-- [ ] G8 CI/lint/tests, clean clone, latency benchmark thật, report, README, model card và release manifest.
-- [ ] Git commits, data/config/artifact hashes và results có provenance; no local fitting/no holdout tuning.
-- [ ] Final report ghi `VERIFIED / NO GAIN / BLOCKED / PENDING` cho từng hạng mục, dataset đã dùng, comparison, limitations, budget thực tế, task deferred.
+- [x] G7 Shared inference, API 5 endpoints, dashboard offline, Docker smoke, parity và artifact integrity — frozen product, source QA `b834242`.
+- [ ] G8 CI/lint/tests, clean clone, latency benchmark thật, report, README, model card và release manifest — source-specific engineering QA đã có; final tooling/milestone checks đang hoàn tất.
+- [ ] Git commits, data/config/artifact hashes và results có provenance; no local fitting/no holdout tuning — hashes verified, milestone commit đang hoàn tất.
+- [x] Final report ghi `VERIFIED / NO GAIN / BLOCKED / PENDING` cho từng hạng mục, dataset đã dùng, comparison, limitations, budget thực tế, task deferred — `reports/core_quality/final_report.md`.
 
 **Không tuyên bố:** confirmed congestion/incident detection khi không có labels thật; real-time monitoring khi replay; calibrated uncertainty nếu chưa kiểm chứng; generalization/SOTA khi không có matched benchmark; production-ready khi chỉ là prototype. Spatial features được phép mô tả chính xác khi đã triển khai, không claim GNN hoặc nghiên cứu spatial-temporal đã thắng nếu chưa có evidence.
 

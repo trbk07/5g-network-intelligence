@@ -13,3 +13,7 @@
 *.npz binary
 *.pt binary
 *.webm binary
+# Hosted evidence identities refer to exact original bytes, including CRLF.
+reports/core_quality/input_manifest.json -text -eol whitespace=cr-at-eol
+reports/core_quality/kaggle_v1_bootstrap_error.log -text -eol whitespace=cr-at-eol
+reports/core_quality/kaggle_v2_execution.log -text -eol whitespace=cr-at-eol

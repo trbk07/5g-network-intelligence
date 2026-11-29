@@ -38,3 +38,13 @@ honest limits, rather than production or state-of-the-art claims.
 Ownership note: these bullets describe the repository's delivered engineering
 work. Review and adapt the wording to the parts you can personally explain and
 demonstrate; do not claim unaided authorship or external production deployment.
+
+## Bounded v8 evidence
+
+The [completed v8 study](../reports/core_quality/final_report.md) tests two
+causal feature hypotheses in 18 hosted fits and reuses dedicated risk models
+with chronological policy/assessment partitions. Activity gains of 0.14–0.18%
+fail the practical point gate. Primary P90 risk improvement fails and frozen
+assessment FPR exceeds 5%. These are useful negative findings: the project
+keeps the frozen champion and explicitly blocks promotion without fresh data.
+Do not use secondary P95 gains as a claim that the primary risk problem is solved.

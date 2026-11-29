@@ -22,6 +22,16 @@ three horizons, identical seed/stride/round caps. C0 is a matched refit using
 historical C1 parameters, not the frozen release artifact. No combined arm,
 architecture search, seed search or P1 quantile experiment is planned.
 
+## Completed hosted check
+
+Both hypotheses have now been tested under the pinned protocol. See
+[forecast_analysis.md](forecast_analysis.md) and [forecast_diagnostics.csv](forecast_diagnostics.csv).
+Activity gives only 0.1765% / 0.1416% mean MAE gains against matched C0, while
+hierarchy gives -0.1503% / -0.0471%. Both lose to the matched fixed blend.
+The peak/transition/zero breakdowns do not show a practical resolution of the
+forecasting weakness. Conclude NO GAIN and stop further feature search under §13;
+do not infer an intrinsic forecastability limit from this bounded negative result.
+
 Hosted outputs will include baseline and matched hurdle/fixed-MLP-blend scores,
 coverage, active/zero/transition/peak/load-tier error breakdowns and paired
 BS-cluster intervals. A small positive point estimate cannot override the

@@ -14,28 +14,49 @@
     "bundle_sha256": "3519a4c0866d524cf06dd66e55f3782171e01fc0bb4bf4958c6fa1d91895ecb2",
     "input_manifest_sha256": "a11f7516222198130186d6fea037df0f2fae1752c651cdf46a86751988c54008",
     "private_upload_explicitly_approved_by_owner": true,
-    "data_indices": [0, 503],
+    "data_indices": [
+      0,
+      503
+    ],
     "v1": {
       "status": "ERROR",
       "cause": "Kaggle extracted the uploaded ZIP, launcher expected an intact ZIP",
       "max_log_seconds": 22.035478744,
       "training_started": false,
-      "policy_selection_started": false
+      "policy_selection_started": false,
+      "log_sha256": "1660bdf156e0323f257f19438ddf3b8b2b2273f23a6d2e84102384fa3278575a",
+      "log_archive": "reports/core_quality/kaggle_v1_bootstrap_error.log"
     },
     "v2": {
-      "status": "RUNNING_AT_LAST_OBSERVATION",
+      "status": "COMPLETE",
       "technical_rerun": true,
       "change": "Verify the exact input manifest and member hashes after platform extraction",
       "source_data_model_protocol_changed": false,
       "max_runtime_seconds": 27000,
       "internal_budget_seconds": 25200,
-      "checkpoints": "Kaggle Output only"
+      "checkpoints": "Kaggle Output only",
+      "model_fits": 18,
+      "worker_elapsed_seconds": 555.9003508010001,
+      "max_log_seconds": 600.679761849,
+      "log_archive": "reports/core_quality/kaggle_v2_execution.log",
+      "log_sha256": "3b7ad517adf6bbec50a65227ca60c91e748d647e00189ea27852063ee9323d30",
+      "result_import": "reports/core_quality/import_verification.json"
     }
   },
   "engineering": {
-    "non_fitting_tests": {"passed": 385, "skipped": 1, "deselected": 6},
-    "safe_ci_subset": {"passed": 54, "deselected": 1},
-    "protected_release_checks": {"passed": 96, "failed": 0},
+    "non_fitting_tests": {
+      "passed": 385,
+      "skipped": 1,
+      "deselected": 6
+    },
+    "safe_ci_subset": {
+      "passed": 54,
+      "deselected": 1
+    },
+    "protected_release_checks": {
+      "passed": 96,
+      "failed": 0
+    },
     "ci_observed": {
       "source_commit": "b8342427f024d9674ad4cfa4667e9c124f4d9dc3",
       "status": "success",
@@ -48,6 +69,18 @@
   "local_fitting": false,
   "production_promoted": false,
   "fresh_test": "BLOCKED; see fresh_data_screen.md",
-  "pending": ["hosted model results", "result verification", "final report and gate decisions"],
-  "budget_note": "The v1 log duration is a lower bound on its hosted allocation. Record authoritative v2 duration after completion. Engineering time is conservatively bounded by session wall time; never report an invented exact active-time measurement."
+  "pending": [
+    "Fresh independent DLPRB test: BLOCKED (bounded screen completed)",
+    "New promotion/freeze: not eligible; primary quality gates failed",
+    "Final tooling QA and milestone commit"
+  ],
+  "budget_note": "Worker v2: 555.900 seconds; execution log through 600.680 seconds. Bootstrap v1 log through 22.035 seconds with no fit. Allocation/billing overhead is not measured exactly. The 24h engineering/8h hosted caps are not reset; exact pre-commit active time was not instrumented. No additional scientific job is authorized by these negative findings.",
+  "outcomes": {
+    "point_execution": "VERIFIED; 18/18 fits",
+    "point_quality": "NO GAIN; both arms fail 3% gate and lose to fixed blend",
+    "risk_execution": "VERIFIED; separate chronological policy/assessment",
+    "risk_quality": "NO GAIN on primary P90; direct assessment FPR above 5% at every horizon",
+    "generalization": "BLOCKED; no compatible fresh test",
+    "stop_decision": "No further fits, weighting/calibration search, or new arms under this study"
+  }
 }

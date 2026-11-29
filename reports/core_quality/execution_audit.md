@@ -34,3 +34,24 @@ evidence namespace; historical release/research reports remain immutable.
 
 The intake status is not a claim that missing gates pass. Update results in new
 reports after execution, retaining negative results and blockers explicitly.
+
+## Completed v8 execution — 2026-11-29
+
+The intake table above is historical. The authoritative completion ledger is
+[final_report.md](final_report.md), with task checkboxes in [plan5G.md](../../plan5G.md).
+Kaggle v2 reports COMPLETE: 18/18 fits, 555.900 seconds inside the worker.
+The [import receipt](import_verification.json) verifies 27 aggregate/metadata
+files without loading checkpoints or scoring raw data locally.
+
+G2/G5 now have hosted diagnostics and matched ablations. **G5 execution VERIFIED,
+quality NO GAIN**: activity mean gains 0.1765% / 0.1416%, hierarchy negative;
+both arms lose to the matched fixed blend. **G6 development execution VERIFIED,
+primary quality NO GAIN / assessment FPR FAIL**. Strongest comparators and raw
+score cutoffs were selected only on policy labels. No assessment retuning.
+Independent evaluation and promotion remain **BLOCKED**. Research stops under
+§13; all checkpoints/raw records remain on Kaggle Output.
+
+G7/G8 frozen-product evidence is linked in [engineering_qa.md](engineering_qa.md).
+Final evidence-tooling tests and frozen-integrity refresh are recorded separately
+in [final_qa.json](final_qa.json). No historical CI result is attributed to a later
+commit; local tests do not stand in for a remote CI run.

@@ -8,12 +8,15 @@ system using LightGBM, GRU, FastAPI, Streamlit, and Docker.
 Code: [MIT license](LICENSE), copyright 2026 Truong Bao Kien. Dataset attribution
 and its MIT declaration remain in [the pinned dataset card](dataset_card.md).
 
-**Current core-quality work:** [v8 execution audit](reports/core_quality/execution_audit.md)
-and [the safe review notebook](notebooks/47_causal_network_features_and_alert_policy.ipynb)
-track a bounded causal hierarchy/activity ablation and a risk policy evaluated
-at the same 5% false-positive budget. They reuse the existing development
-prefix only; the frozen release remains the deployed model. A fresh compatible
-DLPRB test is [currently blocked](reports/core_quality/fresh_data_screen.md).
+**Core-quality outcome:** [the v8 report](reports/core_quality/final_report.md)
+and [safe review notebook](notebooks/47_causal_network_features_and_alert_policy.ipynb)
+record 18 completed hosted fits and a same-budget risk policy assessment.
+Activity features improve mean development MAE by only 0.14–0.18%, below the
+3% gate; primary P90 risk improvement fails and later FPR exceeds 5%.
+The [plan checklist](plan5G.md#04-tiến-độ-đã-xác-minh--cập-nhật-29112026)
+tracks verified tasks separately from failed quality gates. A fresh compatible
+DLPRB test remains [blocked](reports/core_quality/fresh_data_screen.md), so the
+frozen release remains the deployed model and research stops at the declared limits.
 Training, tuning, calibration, full-data preprocessing and scientific evaluation
 run only on hosted Colab/Kaggle. Local work is limited to code, non-training
 tests, artifact checks, product inference and latency measurements.

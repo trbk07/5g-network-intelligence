@@ -1,0 +1,55 @@
+[{"stream_name":"stderr","time":8.996623324,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.99667805,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.996683833,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.996686916,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.774055943,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.774093041,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.774098845,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.774102935,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.567869062,"data":"{'protocol': 'core-quality-v8-development-v1', 'run_id': 'core_quality_20261129', 'development_end': 503, 'folds': [{'name': 'inner1', 'fit_end': 335, 'stop_end': 383, 'score_end': 443}, {'name': 'inner2', 'fit_end': 395, 'stop_end': 443, 'score_end': 503}], 'horizons': [1, 6, 24], 'arms': ['hier_c0', 'hier_h', 'hier_a'], 'combined_arm': 'omitted_to_conserve_budget', 'seed': 17, 'training_stride': 2, 'threads': 4, 'max_rounds': 500, 'patience': 50, 'params': {'objective': 'regression_l1', 'num_leaves': 31, 'learning_rate': 0.05}, 'bootstrap_repetitions': 500, 'point_gate': {'mean_relative_gain': 0.03, 'max_horizon_regression': 0.02}, 'risk': {'fold': 'inner2', 'classifier': 'reuse_direct_warning_and_critical_unchanged', 'calibration': 'none_raw_ranking_scores', 'policy_target_end': 473, 'assessment_target_end': 503, 'fpr_budget': 0.05, 'threshold_ties': 'indivisible_score_groups_highest_threshold_among_equal_recall', 'primary': 'warning', 'gate': {'mean_recall_gain': 0.1, 'max_horizon_recall_regression': 0.05}, 'comparator_selection': 'policy_partition_recall_at_same_fpr_budget', 'assessment_scope': 'reused_development_not_fresh_test', 'assessment_fpr': 'report_actual_no_threshold_readjustment'}, 'max_hosted_seconds': 25200, 'max_fits': 18, 'technical_reruns': 1, 'validation_504_671': 'forbidden', 'original_final_holdout': 'forbidden', 'production_change': 'forbidden'}\n"}
+,{"stream_name":"stdout","time":21.958598549,"data":"......s.                                                                 [100%]......s.                                                                 [100%]\n"}
+,{"stream_name":"stdout","time":21.958630472,"data":"=============================== warnings summary ===============================\n"}
+,{"stream_name":"stdout","time":21.95863673,"data":"tests/unit/test_network_context.py:85\n"}
+,{"stream_name":"stdout","time":21.95864176,"data":"  /kaggle/working/core_quality/tests/unit/test_network_context.py:85: PytestUnknownMarkWarning: Unknown pytest.mark.cloud_training - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n"}
+,{"stream_name":"stdout","time":21.958646909,"data":"    @pytest.mark.cloud_training\n"}
+,{"stream_name":"stdout","time":21.958651249,"data":"\n"}
+,{"stream_name":"stdout","time":21.958655807,"data":"-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n"}
+,{"stream_name":"stdout","time":21.958660543,"data":"7 passed, 1 skipped, 1 warning in 0.22s\n"}
+,{"stream_name":"stdout","time":22.162025589,"data":"\n"}
+,{"stream_name":"stdout","time":22.162062294,"data":"=============================== warnings summary ===============================\n"}
+,{"stream_name":"stdout","time":22.162100957,"data":"tests/unit/test_network_context.py:85\n"}
+,{"stream_name":"stdout","time":22.162107189,"data":"  /kaggle/working/core_quality/tests/unit/test_network_context.py:85: PytestUnknownMarkWarning: Unknown pytest.mark.cloud_training - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n"}
+,{"stream_name":"stdout","time":22.162113014,"data":"    @pytest.mark.cloud_training\n"}
+,{"stream_name":"stdout","time":22.162117428,"data":"\n"}
+,{"stream_name":"stdout","time":22.162121217,"data":"-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n"}
+,{"stream_name":"stdout","time":22.162125392,"data":"7 passed, 1 skipped, 1 warning in 0.22s\n"}
+,{"stream_name":"stdout","time":45.742977143,"data":"COMPLETED inner1 h1 hier_c0: rounds=203, seconds=11.2\n"}
+,{"stream_name":"stdout","time":67.948270647,"data":"COMPLETED inner1 h1 hier_h: rounds=258, seconds=22.1\n"}
+,{"stream_name":"stdout","time":126.187579079,"data":"COMPLETED inner1 h1 hier_a: rounds=235, seconds=58.1\n"}
+,{"stream_name":"stdout","time":138.789151749,"data":"COMPLETED inner1 h6 hier_c0: rounds=152, seconds=9.4\n"}
+,{"stream_name":"stdout","time":156.053377696,"data":"COMPLETED inner1 h6 hier_h: rounds=122, seconds=17.2\n"}
+,{"stream_name":"stdout","time":211.242758424,"data":"COMPLETED inner1 h6 hier_a: rounds=243, seconds=55.1\n"}
+,{"stream_name":"stdout","time":221.905765887,"data":"COMPLETED inner1 h24 hier_c0: rounds=151, seconds=7.5\n"}
+,{"stream_name":"stdout","time":235.173583578,"data":"COMPLETED inner1 h24 hier_h: rounds=104, seconds=13.2\n"}
+,{"stream_name":"stdout","time":276.454602424,"data":"COMPLETED inner1 h24 hier_a: rounds=206, seconds=41.2\n"}
+,{"stream_name":"stdout","time":295.077106734,"data":"COMPLETED inner2 h1 hier_c0: rounds=264, seconds=15.8\n"}
+,{"stream_name":"stdout","time":323.979732549,"data":"COMPLETED inner2 h1 hier_h: rounds=302, seconds=28.8\n"}
+,{"stream_name":"stdout","time":392.991523995,"data":"COMPLETED inner2 h1 hier_a: rounds=259, seconds=68.9\n"}
+,{"stream_name":"stdout","time":409.070648651,"data":"COMPLETED inner2 h6 hier_c0: rounds=210, seconds=12.9\n"}
+,{"stream_name":"stdout","time":433.466207196,"data":"COMPLETED inner2 h6 hier_h: rounds=235, seconds=24.3\n"}
+,{"stream_name":"stdout","time":498.638689117,"data":"COMPLETED inner2 h6 hier_a: rounds=265, seconds=65.1\n"}
+,{"stream_name":"stdout","time":512.757018902,"data":"COMPLETED inner2 h24 hier_c0: rounds=208, seconds=11.0\n"}
+,{"stream_name":"stdout","time":531.998471129,"data":"COMPLETED inner2 h24 hier_h: rounds=183, seconds=19.1\n"}
+,{"stream_name":"stdout","time":581.917192346,"data":"COMPLETED inner2 h24 hier_a: rounds=160, seconds=49.8\n"}
+,{"stream_name":"stdout","time":585.088265562,"data":"CORE_QUALITY_COMPLETE\n"}
+,{"stream_name":"stdout","time":591.350961538,"data":"forecast_ablation.csv\n"}
+,{"stream_name":"stdout","time":592.121275152,"data":"risk_comparison.csv\n"}
+,{"stream_name":"stderr","time":595.564894378,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":595.564935086,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":595.748914557,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":595.748945731,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":596.674715935,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":596.77333015,"data":"[NbConvertApp] Writing 64501 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":600.025474761,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":600.679761849,"data":"[NbConvertApp] Writing 325536 bytes to __results__.html\n"}
+]

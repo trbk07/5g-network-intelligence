@@ -1,0 +1,133 @@
+{
+  "protocol": {
+    "protocol": "core-quality-v8-development-v1",
+    "run_id": "core_quality_20261129",
+    "development_end": 503,
+    "folds": [
+      {
+        "name": "inner1",
+        "fit_end": 335,
+        "stop_end": 383,
+        "score_end": 443
+      },
+      {
+        "name": "inner2",
+        "fit_end": 395,
+        "stop_end": 443,
+        "score_end": 503
+      }
+    ],
+    "horizons": [
+      1,
+      6,
+      24
+    ],
+    "arms": [
+      "hier_c0",
+      "hier_h",
+      "hier_a"
+    ],
+    "combined_arm": "omitted_to_conserve_budget",
+    "seed": 17,
+    "training_stride": 2,
+    "threads": 4,
+    "max_rounds": 500,
+    "patience": 50,
+    "params": {
+      "objective": "regression_l1",
+      "num_leaves": 31,
+      "learning_rate": 0.05
+    },
+    "bootstrap_repetitions": 500,
+    "point_gate": {
+      "mean_relative_gain": 0.03,
+      "max_horizon_regression": 0.02
+    },
+    "risk": {
+      "fold": "inner2",
+      "classifier": "reuse_direct_warning_and_critical_unchanged",
+      "calibration": "none_raw_ranking_scores",
+      "policy_target_end": 473,
+      "assessment_target_end": 503,
+      "fpr_budget": 0.05,
+      "threshold_ties": "indivisible_score_groups_highest_threshold_among_equal_recall",
+      "primary": "warning",
+      "gate": {
+        "mean_recall_gain": 0.1,
+        "max_horizon_recall_regression": 0.05
+      },
+      "comparator_selection": "policy_partition_recall_at_same_fpr_budget",
+      "assessment_scope": "reused_development_not_fresh_test",
+      "assessment_fpr": "report_actual_no_threshold_readjustment"
+    },
+    "max_hosted_seconds": 25200,
+    "max_fits": 18,
+    "technical_reruns": 1,
+    "validation_504_671": "forbidden",
+    "original_final_holdout": "forbidden",
+    "production_change": "forbidden"
+  },
+  "source_commit": "9319837c838361d2bad9453ba6384be3b4dc0dc3",
+  "input_manifest_sha256": "a11f7516222198130186d6fea037df0f2fae1752c651cdf46a86751988c54008",
+  "config_sha256": "5117c9d4c487403ac95d27f64616314fe5f42fa206c8150f7a78a752264e8311",
+  "dataset_provenance": {
+    "dataset_revision": "c9ecaf153354b2cc415c64750a966c47c7f3f6ac",
+    "license": "mit",
+    "segment": "train",
+    "source_audit": {
+      "DLPRB": {
+        "rows": 840,
+        "beams": 2880,
+        "unnamed_time_column": true,
+        "duplicate_time_keys": 0,
+        "duplicate_beam_columns": 0
+      },
+      "DLThpVol": {
+        "rows": 840,
+        "beams": 2880,
+        "unnamed_time_column": true,
+        "duplicate_time_keys": 0,
+        "duplicate_beam_columns": 0
+      },
+      "DLThpTime": {
+        "rows": 840,
+        "beams": 2880,
+        "unnamed_time_column": true,
+        "duplicate_time_keys": 0,
+        "duplicate_beam_columns": 0
+      },
+      "MR_number": {
+        "rows": 840,
+        "beams": 2880,
+        "unnamed_time_column": true,
+        "duplicate_time_keys": 0,
+        "duplicate_beam_columns": 0
+      }
+    },
+    "kpis": [
+      "DLPRB",
+      "DLThpVol",
+      "DLThpTime",
+      "MR_number"
+    ],
+    "canonical_panel_sha256": "4343629daac646d569f3df8e1d0f7eaa586ea58fc2f02431e464be585c9d569b",
+    "prefix_only": [
+      0,
+      503
+    ],
+    "original_values_504_onward_present": false
+  },
+  "seed": 17,
+  "python": "3.13.18",
+  "lightgbm": "4.6.0",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "device": "hosted_kaggle_cpu",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "holdout_used": false,
+  "validation_504_671_used": false,
+  "production_promoted": false,
+  "model_fits": 18,
+  "status": "COMPLETE",
+  "elapsed_seconds": 555.9003508010001
+}

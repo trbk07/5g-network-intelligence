@@ -36,6 +36,18 @@ The later improved ensemble is a separate research-only candidate, evaluated
 on reused validation. It is not silently promoted to this frozen model. A new
 promotion requires unseen chronological data and a frozen evaluation protocol.
 
+The completed bounded v8 study adds causal network/activity feature ablations
+and a same-budget risk policy assessment on development indices 0–503 only.
+Activity-arm mean MAE gains of 0.14–0.18% do not meet the 3% gate; both feature
+arms lose to the matched fixed-blend research control. Primary P90 recall gains
+do not meet the risk gate, and frozen policy assessment FPR exceeds 5%.
+See [the final report](../reports/core_quality/final_report.md) and
+[the independent-data blocker](../reports/core_quality/fresh_data_screen.md).
+It does not change this model, certify calibrated probabilities or establish
+fresh-time generalization. Current-source product QA includes72 CPU/API point
+comparisons and a fresh remote-clone Docker check; details and source identities
+are in [engineering QA](../reports/core_quality/engineering_qa.md).
+
 Artifacts have SHA256 manifests and independent load/predict parity checks.
 The app profile uses CPU LightGBM and has no Torch/CUDA dependency. Dataset
 attribution is in `dataset_card.md`; artifact access currently requires the

@@ -1,0 +1,62 @@
+# Conversation handoff — 2026-11-29
+
+Owner asks to transition conversations before 100 responses. This session has
+no tool to create/branch conversations automatically; this file preserves the
+continuation state. It is not evidence that a new conversation was created.
+
+## Read first
+
+`AGENTS.md`, `plan5G.md` §0.4/§12–14, `reports/core_quality/final_report.md`,
+`execution_ledger.json`, `final_qa.json` and the latest Git status/log.
+Use the plan checkboxes to show completed tasks as the owner requested.
+
+## Completed work and stop decision
+
+- Historical data/split/causal40/GRU/product/release evidence reused.
+- Hosted Kaggle v2 `truongbaokien/5g-ni-causal-network-features-and-alert-policy`
+  is COMPLETE, 18 fits, worker 555.900 seconds. Do not resubmit or refit.
+- 27 aggregate/metadata files imported and verified; checkpoints/raw forecast
+  records stay on Kaggle Output. `scripts/import_core_quality.py` is idempotent
+  and forbids conflicting evidence. It does no scientific evaluation.
+- Point hypotheses H/A: NO GAIN; activity mean gain 0.1765% / 0.1416% is below
+  3%; both lose to the strongest matched fixed-blend control.
+- Primary P90 risk: NO GAIN; frozen assessment FPR exceeds 5% at all horizons.
+  Do not tune from assessment, report secondary P95 as a primary win, calibrate
+  scores locally, add a new arm or start another search.
+- Independent test/promotion BLOCKED: bounded fresh-data screen found no suitable
+  fresh beam-DLPRB block with enough verified history. Do not re-search indefinitely,
+  fake continuity, reuse observed holdout, or relabel traffic volume as DLPRB.
+- Frozen C1/v1.0.0 remains deployed. Research stops under plan §13.
+- Current tooling checks: CI subset 59 PASS; focused importer/causality/notebook
+  17 PASS; source lint PASS; protected integrity 96/96. Remote CI is tied to
+  its exact SHA in the ledger, not inferred for later commits.
+
+## Execution constraints
+
+No local training, policy fitting, calibration or scientific evaluation, even
+synthetic fitting. Local code/non-fitting tests/hash checks/CPU inference allowed.
+24h additional engineering / 8h hosted limits are cumulative, not restarted by
+a new conversation. One bootstrap technical rerun already used. No paid quota.
+Do not overwrite historical reports/artifacts/tags or modify Git identity.
+
+Sandbox process startup fails with `setup refresh had errors`; read/write shell
+commands have worked through approved escalation. Use command-scoped
+`git -c safe.directory=D:/5G`; do not edit global trust/identity configuration.
+For gh, use `--repo trbk07/5g-network-intelligence` explicitly.
+
+## Preserve owner work
+
+Intake uncommitted work included notebook 33, model-card/ledger edits, goal.md,
+TCN continuation config/script/test and several historical training logs.
+Do not stage unrelated TCN/notebook changes or delete cache/temp files.
+Model-card/ledger changes related to this task were extended without discarding
+their earlier contents. The notebook 47 update is an unexecuted review only;
+the Kaggle executed version remains immutable.
+
+## Remaining
+
+Finish/check the milestone commit and source-specific remote CI if still pending
+in the ledger. No new model release, main merge or scientific run is needed.
+Fresh independent evaluation cannot proceed without a compatible, genuinely
+unseen source and a separately bounded preregistered protocol. Report this
+limitation clearly; do not claim all model-quality/generalization gates passed.

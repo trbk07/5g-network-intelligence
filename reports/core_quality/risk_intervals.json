@@ -1,0 +1,92 @@
+[
+  {
+    "horizon": 1,
+    "level": "warning",
+    "comparator": "fixed_mlp_blend",
+    "recall": {
+      "lower": -0.025261551906637026,
+      "upper": 0.013668606432130628,
+      "valid_resamples": 500
+    },
+    "precision": {
+      "lower": -0.038812424491816655,
+      "upper": -0.01790374356933587,
+      "valid_resamples": 500
+    }
+  },
+  {
+    "horizon": 1,
+    "level": "critical",
+    "comparator": "fixed_mlp_blend",
+    "recall": {
+      "lower": 0.018357559181084684,
+      "upper": 0.07075054411241402,
+      "valid_resamples": 500
+    },
+    "precision": {
+      "lower": -0.012342471799515198,
+      "upper": 0.022036402082904617,
+      "valid_resamples": 500
+    }
+  },
+  {
+    "horizon": 6,
+    "level": "warning",
+    "comparator": "fixed_mlp_blend",
+    "recall": {
+      "lower": -0.019845676147381065,
+      "upper": 0.02043427170503048,
+      "valid_resamples": 500
+    },
+    "precision": {
+      "lower": -0.030245725710291268,
+      "upper": -0.005756370732493925,
+      "valid_resamples": 500
+    }
+  },
+  {
+    "horizon": 6,
+    "level": "critical",
+    "comparator": "fixed_mlp_blend",
+    "recall": {
+      "lower": 0.04188688878735674,
+      "upper": 0.09167809735329825,
+      "valid_resamples": 500
+    },
+    "precision": {
+      "lower": -0.0007047507809300191,
+      "upper": 0.03946893365917673,
+      "valid_resamples": 500
+    }
+  },
+  {
+    "horizon": 24,
+    "level": "warning",
+    "comparator": "fixed_mlp_blend",
+    "recall": {
+      "lower": -0.00689865088710099,
+      "upper": 0.03051557358276777,
+      "valid_resamples": 500
+    },
+    "precision": {
+      "lower": -0.05556253044725506,
+      "upper": -0.027155911484058503,
+      "valid_resamples": 500
+    }
+  },
+  {
+    "horizon": 24,
+    "level": "critical",
+    "comparator": "fixed_mlp_blend",
+    "recall": {
+      "lower": 0.051411456099147435,
+      "upper": 0.10365152957958328,
+      "valid_resamples": 500
+    },
+    "precision": {
+      "lower": -0.04426035695432007,
+      "upper": 0.004503937356504909,
+      "valid_resamples": 500
+    }
+  }
+]
