@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-29",
+  "scope": "Index-only decision-time availability audit",
+  "status": "HISTORICAL_MULTI_HORIZON_RISK_ASSESSMENT_INVALID",
+  "rule": "max(policy origins + horizon) <= min(assessment origins)",
+  "base_commit": "2d521df",
+  "original_hosted_source_commit": "9319837c838361d2bad9453ba6384be3b4dc0dc3",
+  "original_config_sha256": "5117c9d4c487403ac95d27f64616314fe5f42fa206c8150f7a78a752264e8311",
+  "observations_loaded": false,
+  "model_fits": 0,
+  "policy_selection": false,
+  "scientific_metrics_recomputed": false,
+  "new_cloud_job": false,
+  "historical_metric_files_unchanged": true,
+  "point_results_affected": false,
+  "horizons": [
+    {
+      "horizon": 1,
+      "latest_policy_target": 473,
+      "first_original_assessment_origin": 473,
+      "n_original_assessment_origins": 30,
+      "status": "PASS_AVAILABILITY_ONLY",
+      "reason": null,
+      "index_only_embargo_example": {
+        "latest_policy_target": 473,
+        "earliest_assessment_origin": 473,
+        "decision_gap_hours": 0,
+        "n_policy_origins": 30,
+        "n_assessment_origins": 30,
+        "n_excluded_origins": 0
+      }
+    },
+    {
+      "horizon": 6,
+      "latest_policy_target": 473,
+      "first_original_assessment_origin": 468,
+      "n_original_assessment_origins": 30,
+      "status": "INVALID_POLICY_AVAILABILITY",
+      "reason": "Policy labels through 473 are unavailable at assessment origin 468; target-disjoint partitions do not ensure causal decisions",
+      "index_only_embargo_example": {
+        "latest_policy_target": 473,
+        "earliest_assessment_origin": 473,
+        "decision_gap_hours": 0,
+        "n_policy_origins": 25,
+        "n_assessment_origins": 25,
+        "n_excluded_origins": 5
+      }
+    },
+    {
+      "horizon": 24,
+      "latest_policy_target": 473,
+      "first_original_assessment_origin": 450,
+      "n_original_assessment_origins": 30,
+      "status": "INVALID_POLICY_AVAILABILITY",
+      "reason": "Policy labels through 473 are unavailable at assessment origin 450; target-disjoint partitions do not ensure causal decisions",
+      "index_only_embargo_example": {
+        "latest_policy_target": 473,
+        "earliest_assessment_origin": 473,
+        "decision_gap_hours": 0,
+        "n_policy_origins": 7,
+        "n_assessment_origins": 7,
+        "n_excluded_origins": 23
+      }
+    }
+  ],
+  "focused_non_fitting_tests": {
+    "passed": 29,
+    "deselected_cloud_training": 1,
+    "lint": "PASS"
+  },
+  "initial_test_environment_error": "23 passed and 6 temp-fixture setup errors due to existing .pytest_tmp ACL; retry used a fresh workspace temp and disabled pytest cache, no source bypass",
+  "source_sha256": {
+    "src/risk/temporal_policy.py": "7fd02dd35d18b1dbce844f9e324a5b36d5035bb971842307aafad10a02c9b9e9",
+    "scripts/run_core_quality.py": "c2fc6ad776540ccec8e1901cafe823174c27d4a9802e68bfd45fb8c6e856e760",
+    "tests/unit/test_policy_chronology.py": "aca666b06d6a342ec65c7dc2e2a3b6b26064ff4ef7219da0db7ac330e50c9530"
+  },
+  "remaining": "Corrected hosted-only assessment requires a separately bounded correction protocol and a stop-rule/budget decision; no rerun submitted.",
+  "expanded_local_ci_subset": {
+    "passed": 82,
+    "deselected_cloud_training": 1,
+    "seconds": 4.29,
+    "scope": "Exact expanded .github/workflows/ci.yml non-fitting subset run locally",
+    "full_source_lint": "PASS",
+    "scientific_metrics_recomputed": false
+  },
+  "source_hash_normalization": "UTF-8 source with universal newlines normalized to LF; stable across Windows and Git checkout"
+}

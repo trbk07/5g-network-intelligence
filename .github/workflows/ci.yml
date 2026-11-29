@@ -29,6 +29,6 @@ jobs:
           tests/unit/test_common_mask.py tests/unit/test_lightgbm_features.py
           tests/unit/test_leakage.py tests/unit/test_evaluator.py
           tests/unit/test_baselines.py tests/unit/test_network_context.py
-          tests/unit/test_core_quality_import.py
+          tests/unit/test_core_quality_import.py tests/unit/test_policy_chronology.py
           tests/unit/test_core_forecastability.py
           tests/unit/test_runtime.py tests/integration/test_api.py

@@ -88,6 +88,14 @@
       "passed": 65,
       "deselected": 1,
       "fitting": false
+    },
+    "policy_chronology_local_ci": {
+      "passed": 82,
+      "deselected_cloud_training": 1,
+      "seconds": 4.29,
+      "scope": "Exact expanded .github/workflows/ci.yml non-fitting subset run locally",
+      "full_source_lint": "PASS",
+      "scientific_metrics_recomputed": false
     }
   },
   "holdout_tuning": false,
@@ -95,6 +103,7 @@
   "production_promoted": false,
   "fresh_test": "BLOCKED; see fresh_data_screen.md",
   "pending": [
+    "G6 / T6.3 reopened: causal decision-time policy availability was not enforced at +6h/+24h.",
     "Fresh independent DLPRB evaluation: BLOCKED, bounded screen completed",
     "New candidate freeze/promotion: ineligible, primary quality gates failed"
   ],
@@ -102,14 +111,15 @@
   "outcomes": {
     "point_execution": "VERIFIED; 18/18 fits",
     "point_quality": "NO GAIN; both arms fail 3% gate and lose to fixed blend",
-    "risk_execution": "VERIFIED; separate chronological policy/assessment",
-    "risk_quality": "NO GAIN on primary P90; direct assessment FPR above 5% at every horizon",
+    "risk_execution": "EXECUTED; causal assessment invalid at +6h/+24h, G6 reopened",
+    "risk_quality": "UNVERIFIED; archived three-horizon frozen-policy comparison cannot support causal performance claims",
     "generalization": "BLOCKED; no compatible fresh test",
     "stop_decision": "No further fits, weighting/calibration search, or new arms under this study"
   },
-  "execution_status": "BOUNDED_PLAN_DELIVERED_WITH_NEGATIVE_RESULTS_AND_INDEPENDENT_TEST_BLOCKER",
+  "execution_status": "INCOMPLETE_RISK_POLICY_CHRONOLOGY_CORRECTION_REQUIRED",
   "finalized_utc": "2026-11-29T03:24:37.866608+00:00",
   "required_work_remaining_in_authorized_scope": [
+    "T6.3 corrected causal policy assessment: pending a bounded hosted correction protocol and stop-rule/budget decision; no rerun authorized or submitted.",
     "T6.4 new candidate freeze: ineligible until corresponding quality gates pass.",
     "T6.5 fresh independent evaluation: blocked until compatible genuinely unseen data and a valid frozen protocol are available."
   ],
@@ -126,7 +136,7 @@
   "goal_status_note": "Bounded execution completion is not completion of the original user goal. Forecasting and primary risk quality gates are unmet; independent generalization is unverified. Preserve all prior results and stop rules.",
   "unmet_goal_outcomes": {
     "forecasting_quality": "NO GAIN; practical 3% gate and strongest matched-control gate not met",
-    "risk_prediction": "FAIL; primary mean recall gain below 10 pp and assessment FPR above 5%",
+    "risk_prediction": "UNVERIFIED; archived three-horizon frozen-policy comparison cannot support causal performance claims",
     "generalization": "BLOCKED; no eligible fresh independent evaluation"
   },
   "authorized_research_remaining": "No further model fits, threshold selection, calibration, new arms or broad dataset search under this exhausted study. Remaining compute does not reopen its stop rules.",
@@ -140,5 +150,20 @@
     "new_cloud_job": false,
     "model_fits": 0,
     "evidence": "reports/core_quality/fresh_data_screen.md"
+  },
+  "superseded_risk_assessment_status": {
+    "execution_status": "BOUNDED_PLAN_DELIVERED_WITH_NEGATIVE_RESULTS_AND_INDEPENDENT_TEST_BLOCKER",
+    "risk_execution": "VERIFIED; separate chronological policy/assessment",
+    "risk_quality": "NO GAIN on primary P90; direct assessment FPR above 5% at every horizon",
+    "reason": "Target-disjoint partitions did not ensure policy-label availability at forecast origin."
+  },
+  "policy_chronology_correction": {
+    "date": "2026-11-29",
+    "audit": "reports/core_quality/policy_chronology_audit.json",
+    "status": "GUARD_AND_REGRESSION_TESTS_VERIFIED; corrected scientific assessment pending",
+    "model_fits": 0,
+    "policy_selection": false,
+    "scientific_evaluation": false,
+    "historical_metrics_changed": false
   }
 }

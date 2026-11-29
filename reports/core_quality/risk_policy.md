@@ -1,5 +1,13 @@
 # Frozen same-budget alert policy assessment — 2026-11-29
 
+> **Chronology erratum — 2026-11-29:** The +6h/+24h frozen-policy
+> assessment below uses policy labels unavailable at early assessment origins.
+> G6/T6.3 is reopened; the three-horizon risk conclusion is not valid causal
+> policy evidence. Original numeric files remain unchanged. See
+> [the index-only audit](policy_chronology_audit.md). No corrected scoring has run.
+
+## Archived original interpretation (superseded by erratum)
+
 **NO GAIN for the primary P90 gate; assessment FPR FAIL.** Direct-risk scores
 do not improve P90 recall by the required 10 percentage points against the
 strongest policy-selected control. All three direct P90 assessment FPRs exceed

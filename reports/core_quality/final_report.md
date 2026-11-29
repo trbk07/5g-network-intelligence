@@ -1,5 +1,11 @@
 # 5G Network Intelligence — v8 bounded completion report
 
+> **Chronology erratum — 2026-11-29:** The +6h/+24h frozen-policy
+> assessment below uses policy labels unavailable at early assessment origins.
+> G6/T6.3 is reopened; the three-horizon risk conclusion is not valid causal
+> policy evidence. Original numeric files remain unchanged. See
+> [the index-only audit](policy_chronology_audit.md). No corrected scoring has run.
+
 **Original user goal: INCOMPLETE (status reconciliation, 2026-11-29).**
 The bounded execution status below describes delivered experiments and engineering
 only. Forecasting Quality and primary Risk Prediction have not passed their
@@ -27,7 +33,7 @@ is distinct from a quality PASS or a production promotion.
 | G3 | VERIFIED, reused | Historical causal40 C1; unchanged release artifacts. New C0 is explicitly a matched refit, not a historical artifact. |
 | G4 | VERIFIED, reused | Existing GRU A/B phase4/per-KPI studies and [comparison](../model_comparison_val.csv); no new neural training. |
 | G5 | VERIFIED execution; NO GAIN | [Full analysis](forecast_analysis.md), 18 fits, H/A versus C0/hurdle/fixed blend, paired intervals. |
-| G6 development risk | VERIFIED execution; NO GAIN / FPR FAIL | [Policy assessment](risk_policy.md); unchanged direct classifiers, chronological policy/assessment, full metrics and uncertainty. |
+| G6 development risk | REOPENED / INVALID at +6h/+24h | [Chronology correction](policy_chronology_audit.md): target separation did not ensure policy availability at decision time. Guard/tests verified; corrected hosted scoring pending. |
 | G6 independent test | BLOCKED | [Bounded fresh-data screen](fresh_data_screen.md); no compatible fresh beam-DLPRB test with adequate history/provenance. |
 | Promotion | BLOCKED | Both primary quality gates fail; independent evidence absent. No new release candidate promoted. |
 | G7 | VERIFIED for frozen product | [Engineering QA](engineering_qa.md): 5 endpoints, Docker startup, dashboard, 72 CPU/API comparisons; research candidates are not deployed. |
@@ -138,6 +144,11 @@ the plan. The valid research handoff can be finished while these claims remain
 unverified.
 
 ## Delivery decision
+
+**The previous completion decision below is superseded:** G6/T6.3 is reopened
+by the chronology audit. Corrected causal assessment remains pending; only the
+guard, index-only regression tests and validity correction are complete. The
+older delivery wording is retained for traceability, not as current status.
 
 The bounded plan's required deliverables and engineering handoff are complete
 with the documented negative results and independent-test blocker. Milestone

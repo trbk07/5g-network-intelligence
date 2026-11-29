@@ -1,5 +1,24 @@
 # Conversation handoff — 2026-11-29
 
+## Latest correction: risk chronology defect, G6 reopened
+
+A code-level audit found policy labels through473 were unavailable at the first
+assessment origins468 (+6h) and450 (+24h). Original target-only separation is
+not causal frozen-policy assessment; +1h passes this specific check. The previous
+three-horizon risk conclusion is withdrawn as performance evidence. Point
+results and original CSVs/JSON/logs remain unchanged. See `policy_chronology_audit.md`.
+
+The current worker preflights all horizons using `src/risk/temporal_policy.py`
+and rejects this historical protocol before loading scores/choosing cutoffs.
+Index-only regression/integrity checks:29 PASS/1 cloud-fitting test deselected;
+lint PASS. Both prior Kaggle jobs were authoritatively queried and are COMPLETE.
+No new cloud job, scoring, calibration or fitting was performed. The review
+notebook now warns readers and blocks manual execution of the closed study.
+T6.3/G6 is unchecked in the plan; T6.3a guard/tests is checked. The original goal
+remains active/incomplete. A corrected hosted-only assessment needs its own
+bounded correction protocol and stop-rule/budget decision; do not silently
+change the original config or use this bug to reopen model/policy search.
+
 ## Priority correction: original goal remains incomplete
 
 The owner rejected equating bounded investigation delivery with solving the

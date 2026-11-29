@@ -56,8 +56,9 @@ hoặc cho phép chạy lại search đã dừng theo §13:
 
 - [ ] Forecasting Quality: candidate đạt §2.4 — **NO GAIN**; mức giảm MAE
   tương đối trung bình 0,1765% / 0,1416% theo hai fold, dưới gate 3%; thua strongest matched control.
-- [ ] Risk Prediction: P90 recall tăng ≥10 điểm phần trăm tại FPR ≤5% —
-  **FAIL**; mức tăng trung bình +0,0907 điểm phần trăm, assessment FPR vượt 5%.
+- [ ] Risk Prediction: **UNVERIFIED / T6.3 REOPENED** — assessment +6/+24h
+  dùng policy labels chưa có tại forecast origin; kết luận risk ba horizons cũ
+  không còn là bằng chứng causal. Xem `policy_chronology_audit.md` dưới đây.
 - [ ] Generalization: fresh independent DLPRB evaluation — **BLOCKED**;
   chưa có nguồn tương thích đủ điều kiện, không dùng lại holdout đã quan sát.
 - [ ] Freeze/promotion mới — **INELIGIBLE** do các gate trên chưa đạt.
@@ -103,9 +104,13 @@ Không chạy lại phần lịch sử đã đạt chỉ để tick.
   `reports/core_quality/risk_comparison.csv` giữ cả deterministic comparators.
 - [x] T6.2: reuse hosted direct-risk classifiers không refit; AP/Brier/coverage
   đủ 3 horizons/P90/P95 — `reports/core_quality/risk_comparison.csv`.
-- [x] T6.3: chronological policy/assessment, same 5% policy budget, strongest
-  comparator chọn trên policy labels, frozen cutoffs và paired CI — **NO GAIN**
-  cho P90; assessment FPR vượt 5%; `reports/core_quality/risk_policy.md`.
+- [ ] T6.3: **REOPENED** — target-disjoint chưa đủ: policy labels tới 473
+  chưa có ở assessment origins 468 (+6h) / 450 (+24h). Cần corrected hosted
+  assessment có protocol/stop-rule decision riêng; không sửa số cũ hoặc tự rerun.
+- [x] T6.3a: phát hiện/reproduce lỗi bằng indices, thêm fail-closed availability
+  guard trước mọi policy selection, focused 29 tests PASS và expanded CI subset
+  82 PASS/1 fitting test deselected, lint PASS;
+  `reports/core_quality/policy_chronology_audit.md` và JSON kèm theo.
 - [ ] T6.4: freeze/tag mới cho promotion — **không thực hiện**: candidate chưa
   đạt gate; giữ nguyên frozen champion và `pre-holdout` lịch sử.
 - [ ] T6.5: fresh independent final evaluation — **BLOCKED**:
@@ -324,6 +329,11 @@ Risk model riêng dùng binary LightGBM hoặc tái sử dụng direct/nested pr
 
 ### 8.2. Calibration, alert policy & freeze
 
+- **Decision-time availability:** mọi nhãn dùng chọn/calibrate policy hoặc
+  comparator phải đã có tại mỗi assessment origin: `max(policy target indices)
+  <= min(assessment origins)`. Tách target times đơn thuần chưa đủ ở multi-step
+  horizons. Kiểm tra trước mọi selection; không sửa window sau khi xem metrics.
+
 - Tách fit/stopping/candidate selection khỏi calibration và policy selection bằng chronological partitions hoặc OOF phù hợp. Calibration-fit và policy-selection không dùng cùng labels nếu làm sai lệch đánh giá; nếu ít dữ liệu, bỏ calibrator và dùng raw ranking score, chốt threshold trên partition hợp lệ. Không bắt buộc Platt/isotonic nếu không đủ evidence.
 - Không mặc định threshold 0.5. Chọn policy trên development theo FPR budget đã định (mặc định 5%), so sánh strongest comparator cũng được chọn theo cùng budget; nếu chỉ có deterministic risk state không tạo ROC giả, ghi rõ hạn chế. Báo AP/Recall@FixedFPR từ ranking curve riêng với recall/FPR của frozen threshold; không chọn threshold deploy từ test curve.
 - Chọn point model theo validation mean normalized MAE so với best baseline theo horizon; ưu tiên model đơn giản nếu khác biệt không rõ. Horizon-specific family chỉ khi gain ≥5% và CI hỗ trợ; không tối ưu risk bằng cách thay point champion sau test.
@@ -444,7 +454,7 @@ Trong task 5, tối đa 1h tìm fresh DLPRB dataset nếu cần. Nếu chưa có
 - [x] G3 LightGBM training/evaluation hợp lệ và reproducible — frozen causal40 và matched C0 metadata.
 - [x] G4 Neural comparator có evidence hoặc blocker/fallback được ghi rõ — reuse GRU A/B, không retrain.
 - [x] G5 Causal hierarchical/activity ablation có kết luận, không cherry-pick — **NO GAIN**, đủ 18 fits và paired intervals.
-- [x] G6 Risk model/policy được kiểm chứng trên development với same alert budget, đủ metrics; final test hợp lệ hoặc BLOCKED rõ — **NO GAIN / assessment FPR FAIL; fresh test BLOCKED**. Tick quy trình khoa học, không phải risk quality PASS.
+- [ ] G6 Risk policy validity — **REOPENED**: +6/+24h assessment vi phạm decision-time availability; corrected hosted assessment chưa chạy, fresh test vẫn BLOCKED. `reports/core_quality/policy_chronology_audit.md`.
 - [ ] Promotion cho từng nhánh chỉ khi fresh test đạt gate; nếu không đạt giữ champion.
 
 ### Engineering và portfolio
