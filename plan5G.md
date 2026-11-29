@@ -62,9 +62,11 @@ Không chạy lại phần lịch sử đã đạt chỉ để tick.
   `reports/core_quality/release_integrity.json` (96/96 checks).
 - [x] T2.1–T2.4: origins, metrics/common mask, baselines và leakage;
   reuse evaluator/tests và `reports/development_signal_audit.md`.
-- [ ] T2.5: còn thiếu bảng per-beam lag autocorrelation 1/6/24/168 và daily/weekly
-  phase profiles trong evidence hiện có; đang bổ sung diagnostic-only hosted job,
-  không fit/tune/chọn lại model. Chưa tick cho tới khi hash/protocol được xác minh.
+- [x] T2.5: đã bổ sung per-beam lag autocorrelation 1/6/24/168 và daily/weekly
+  relative-phase profiles bằng hosted diagnostic-only job: 0 fits, 4,718 giây;
+  2.880 beam rows, 768 tier/phase rows và plot. Source/input/output hashes verified
+  tại `reports/core_quality/forecastability_completion/import_verification.json`.
+  Đây là documentation sau outcome, không dùng chọn lại model/hypothesis.
 - [x] T2.6: baseline/error breakdown và hai hypotheses —
   `reports/core_quality/forecast_diagnostics.csv`, `forecastability.md`.
 - [x] T3.1–T3.5: causal40 LightGBM, hosted training/benchmark/error analysis;
@@ -423,7 +425,7 @@ Trong task 5, tối đa 1h tìm fresh DLPRB dataset nếu cần. Nếu chưa có
 
 ### Khoa học
 - [x] G1 Data audit, provenance, missing/zero/unit policy, split đúng — reuse historical evidence và 96/96 integrity checks.
-- [ ] G2 Origins, common mask, leakage canaries và baseline benchmark đúng; forecastability có bằng chứng — contracts đã verified; còn hoàn tất per-beam ACF/profile của T2.5.
+- [x] G2 Origins, common mask, leakage canaries và baseline benchmark đúng; forecastability có bằng chứng — T2.5 lag/profile hosted completion đã verify, 0 fits; không dùng kết quả sau outcome để chọn lại phương pháp.
 - [x] G3 LightGBM training/evaluation hợp lệ và reproducible — frozen causal40 và matched C0 metadata.
 - [x] G4 Neural comparator có evidence hoặc blocker/fallback được ghi rõ — reuse GRU A/B, không retrain.
 - [x] G5 Causal hierarchical/activity ablation có kết luận, không cherry-pick — **NO GAIN**, đủ 18 fits và paired intervals.

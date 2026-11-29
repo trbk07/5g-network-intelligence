@@ -32,6 +32,16 @@ The peak/transition/zero breakdowns do not show a practical resolution of the
 forecasting weakness. Conclude NO GAIN and stop further feature search under §13;
 do not infer an intrinsic forecastability limit from this bounded negative result.
 
+## Full T2.5 descriptive completion
+
+A detailed acceptance audit found that earlier reports did not include all
+per-beam lag1/6/24/168 tables or relative phase profiles. That checkbox was
+reopened and closed only after a separate hosted **zero-fit** diagnostic job.
+See [forecastability_completion/README.md](forecastability_completion/README.md),
+the 2,880-beam table, 768 tier/phase rows and hashed source/runtime metadata.
+This post-outcome documentation does not change hypotheses, candidate/policy
+selection or the negative quality conclusions above.
+
 Hosted outputs will include baseline and matched hurdle/fixed-MLP-blend scores,
 coverage, active/zero/transition/peak/load-tier error breakdowns and paired
 BS-cluster intervals. A small positive point estimate cannot override the

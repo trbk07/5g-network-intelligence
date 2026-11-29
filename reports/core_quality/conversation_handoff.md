@@ -56,12 +56,14 @@ the Kaggle executed version remains immutable.
 ## Remaining
 
 Milestone `872dd13` is committed/pushed to `core-quality-v8-review`; its remote
-CI passed 59 tests. A subsequent detailed audit found incomplete T2.5 per-beam
-lag/profile deliverables: its checkbox was reopened. One diagnostic-only hosted
-completion (zero fits, unchanged prefix, 1,200s cap) is allowed to fill that
-documentation gap; inspect ledger/job state before any action. It does not
-reopen point/risk search or change the negative findings. Finish/check that
-evidence, final checklist and final commit/CI. No new model release or main merge.
+CI passed 59 tests. A subsequent detailed audit reopened T2.5 per-beam lag/profile
+deliverables, then completed a zero-fit hosted diagnostic (source `c2a1c37`):
+4.718 seconds, 2,880 beam rows, 768 tier/phase rows and plot, all verified.
+That job is COMPLETE and must not be resubmitted. It did not reopen point/risk
+search or change the negative findings. The expanded final CI subset passes
+65 tests locally (1 fitting test deselected). Finish/check the final checklist
+commit and corresponding remote CI if still pending in the ledger.
+No new model release or main merge is needed.
 Fresh independent evaluation cannot proceed without a compatible, genuinely
 unseen source and a separately bounded preregistered protocol. Report this
 limitation clearly; do not claim all model-quality/generalization gates passed.

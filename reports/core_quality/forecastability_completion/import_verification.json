@@ -1,0 +1,19 @@
+{
+  "status": "VERIFIED",
+  "scope": "Hosted diagnostic source/hash/axis checks only; no local raw scoring",
+  "kernel": "truongbaokien/5g-ni-development-forecastability-audit/1",
+  "source_commit": "c2a1c37",
+  "source_sha256": "81f6e1c19b783ad857bc42194885e6f4eaa4ae6b0f6771b44d77df2301e1a338",
+  "model_fits": 0,
+  "beam_summary_rows": 2880,
+  "phase_summary_rows": 768,
+  "worker_seconds": 4.717752046999976,
+  "max_log_seconds": 15.90143801,
+  "log_sha256": "7ec47e62762189d344a8009723df4964d290251b5f43e11c2dfca6a7036ea60b",
+  "files": {
+    "forecastability_profiles.png": "2785b2a4fb716ee10c173984a69430032ce45d6ee68fa48876f194d7162a334c",
+    "beam_profiles.csv": "fb17ccdd00c41e2bb023d583fa4a3a9d7e8bc69cf80276384dc41d3a0f82e174",
+    "forecastability_by_beam.csv": "0f00d5b02d9ec8f27d34e95c95202fb0dc395a6b896896ece91cdd97fa977450",
+    "metadata.json": "e35ecef413dc76e496cdd777f79d86d9eb36a809f8be44e721bf4c38021aaa8c"
+  }
+}

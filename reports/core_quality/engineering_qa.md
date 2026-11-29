@@ -29,7 +29,8 @@ that candidate. No unverified probability or research model was added to the UI.
 ## Completion tooling checks
 
 After importing the completed hosted study, the expanded CI subset passes
-**59 tests, 1 fitting test deselected** locally; importer/causality/notebook
+**65 tests, 1 fitting test deselected** locally, including the later six
+diagnostic source/math/identity tests; importer/causality/notebook
 checks pass **17 tests, 1 fitting test deselected**. Source lint passes. The
 new importer rejects altered aggregates, conflicting destination evidence,
 path traversal and metadata declaring local execution or holdout use. A

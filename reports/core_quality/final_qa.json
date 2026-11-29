@@ -2,7 +2,7 @@
   "observed_utc": "2026-11-29T02:54:14.606965+00:00",
   "scope": "Non-fitting code/integrity checks after hosted aggregate import; no scientific scoring",
   "ci_subset_local": {
-    "passed": 59,
+    "passed": 65,
     "deselected_cloud_training": 1
   },
   "import_causality_notebook_subset": {
@@ -29,5 +29,14 @@
     "status": "PASS: exact bytes preserved in Git index",
     "raw_model_files_staged": false,
     "attributes_scope": "Three cloud manifest/log paths only; preserve original CRLF bytes"
+  },
+  "descriptive_completion": {
+    "source_commit": "c2a1c37",
+    "tests": 6,
+    "beam_summary_rows": 2880,
+    "phase_summary_rows": 768,
+    "source_input_output_hashes": "PASS",
+    "model_fits": 0,
+    "local_scientific_evaluation": false
   }
 }

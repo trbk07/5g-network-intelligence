@@ -44,7 +44,7 @@
     },
     "diagnostics_completion": {
       "kernel": "truongbaokien/5g-ni-development-forecastability-audit",
-      "status": "PREDECLARED_NOT_SUBMITTED",
+      "status": "COMPLETE",
       "reason": "Detailed acceptance audit found T2.5 per-beam lag1/6/24/168 and phase-profile outputs incomplete; original grouped tick was reopened. Descriptive completion only, not a new hypothesis or candidate selection.",
       "data_indices": [
         0,
@@ -55,7 +55,12 @@
       "candidate_selection": false,
       "policy_selection": false,
       "changes_to_quality_decisions": false,
-      "source_sha256": "81f6e1c19b783ad857bc42194885e6f4eaa4ae6b0f6771b44d77df2301e1a338"
+      "source_sha256": "81f6e1c19b783ad857bc42194885e6f4eaa4ae6b0f6771b44d77df2301e1a338",
+      "source_commit": "c2a1c37",
+      "worker_elapsed_seconds": 4.717752046999976,
+      "max_log_seconds": 15.90143801,
+      "result_import": "reports/core_quality/forecastability_completion/import_verification.json",
+      "source_hash_verified": true
     }
   },
   "engineering": {
@@ -80,7 +85,12 @@
       "url": "https://github.com/trbk07/5g-network-intelligence/actions/runs/46219365831"
     },
     "clean_clone": "reports/core_quality/clean_clone_qa.json",
-    "cpu_latency": "reports/core_quality/inference_benchmark.json"
+    "cpu_latency": "reports/core_quality/inference_benchmark.json",
+    "final_local_ci_subset": {
+      "passed": 65,
+      "deselected": 1,
+      "fitting": false
+    }
   },
   "holdout_tuning": false,
   "local_fitting": false,
@@ -89,8 +99,7 @@
   "pending": [
     "Fresh independent DLPRB test: BLOCKED (bounded screen completed)",
     "New promotion/freeze: not eligible; primary quality gates failed",
-    "Final tooling QA and milestone commit",
-    "T2.5 diagnostic-only hosted completion: per-beam lag correlations and phase profiles"
+    "Final tooling QA and milestone commit"
   ],
   "budget_note": "Worker v2 555.900s; log through 600.680s. Failed bootstrap v1 log through 22.035s, no fit. Allocation overhead not measured exactly. Cumulative 24h engineering/8h hosted caps not reset. One diagnostic-only completion of the specifically identified T2.5 gap is capped at 1200s; no further fits or model/policy search.",
   "outcomes": {

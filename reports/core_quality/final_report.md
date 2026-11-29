@@ -28,6 +28,13 @@ is distinct from a quality PASS or a production promotion.
 
 ## Forecasting quality
 
+A detailed acceptance check reopened T2.5 because earlier descriptive reports
+did not include every per-beam lag/profile output. A [separate hosted diagnostic](forecastability_completion/README.md)
+then completed the 2,880-beam lag1/6/24/168 table, 768 tier/phase rows, peer
+correlations and one three-panel plot with zero fits. Source/input/output hashes
+were verified before re-ticking T2.5. It ran **after** the model outcomes were
+known and is documentation only; it does not change candidates or policies.
+
 [Both hypotheses](forecast_analysis.md) were fixed before execution. Activity
 features reduce three-horizon mean relative MAE by 0.1765% on inner1 and
 0.1416% on inner2 against matched causal40; hierarchy gives -0.1503% and
@@ -85,8 +92,10 @@ protocol and budget before fitting. This report does not authorize another run.
 - Worker v2 reports **555.900 seconds**, 18/18 fits; execution log extends to
   **600.680 seconds** including notebook export. Failed bootstrap v1 log extends
   to **22.035 seconds**, with no training/policy selection. These are measured
-  execution/log durations, not an exact billable allocation time. No new job,
-  paid quota, additional arm, weighting search or scientific rerun is started.
+  execution/log durations, not an exact billable allocation time. The separate
+  zero-fit T2.5 completion reports **4.718 worker seconds**, log through
+  **15.901 seconds**, under a 1,200-second cap. No additional model job, paid
+  quota, extra arm, weighting search or model-evaluation rerun is started.
 - The earliest v8 protocol commit is 08:45 +07 on this date; this report's
   finalization is tracked in the ledger. Exact active time before that commit
   was not instrumented, so no invented precise engineering total is reported.
@@ -104,7 +113,7 @@ for ten beams (100 repetitions after 10 warm-ups); this is not a network SLA
 or an end-to-end HTTP latency claim. Load time is 6.252 seconds; native-memory
 measurement caveats remain in the benchmark.
 
-Final tooling QA adds **59 passing expanded CI-subset tests** (1 fitting test
+Final tooling QA adds **65 passing expanded CI-subset tests** (1 fitting test
 deselected), **17 passing importer/causality/notebook checks** (1 fitting test
 deselected), source lint PASS and a repeated **96/96** protected-identity audit.
 See [final QA](final_qa.json) and [final integrity](final_release_integrity.json).

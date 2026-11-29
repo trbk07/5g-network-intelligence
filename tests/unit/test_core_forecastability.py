@@ -1,5 +1,10 @@
 """Hand-computed synthetic diagnostic contracts; no fitting or scientific run."""
 
+import csv
+import hashlib
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -48,3 +53,17 @@ def test_profiles_use_observed_denominator_and_relative_phases():
 def test_local_scientific_entrypoint_is_forbidden():
     with pytest.raises(RuntimeError, match="local scientific execution forbidden"):
         main()
+
+
+def test_saved_hosted_diagnostics_match_source_and_manifest():
+    root = Path("reports/core_quality/forecastability_completion")
+    metadata = json.loads((root / "metadata.json").read_text(encoding="utf-8"))
+    assert metadata["model_fits"] == 0 and metadata["data_indices"] == [0, 503]
+    assert metadata["candidate_selection"] is metadata["policy_selection"] is False
+    assert hashlib.sha256(Path("scripts/audit_core_forecastability.py").read_bytes()).hexdigest() == metadata["source_sha256"]
+    for name, expected in metadata["files"].items():
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected
+    with (root / "forecastability_by_beam.csv").open(encoding="utf-8", newline="") as stream:
+        assert len(list(csv.DictReader(stream))) == 2880
+    with (root / "beam_profiles.csv").open(encoding="utf-8", newline="") as stream:
+        assert len(list(csv.DictReader(stream))) == 768
