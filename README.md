@@ -1,238 +1,146 @@
 # 5G Network Intelligence
 
-**5G Network Intelligence: KPI Forecasting & Capacity Risk Monitoring**
+Forecast hourly **DLPRB usage** at **+1h / +6h / +24h** across **2,880 beams**
+in NETOP GOTS-F, then inspect historical P90/P95 threshold exceedances.
+The frozen **v1.0.0** LightGBM C1 product combines CPU inference, FastAPI,
+Streamlit and Docker Compose.
 
-A reproducible 5G beam-level KPI forecasting and historical capacity-risk monitoring
-system using LightGBM, GRU, FastAPI, Streamlit, and Docker.
+> **Offline Historical Replay Prototype - Not Live Network Telemetry**
 
-Code: [MIT license](LICENSE), copyright 2026 Truong Bao Kien. Dataset attribution
-and its MIT declaration remain in [the pinned dataset card](dataset_card.md).
+## Frozen product - v1.0.0
 
-**Core-quality outcome:** [the v8 report](reports/core_quality/final_report.md)
-and [safe review notebook](notebooks/47_causal_network_features_and_alert_policy.ipynb)
-record 18 completed hosted fits and frozen risk policies selected under a
-5% policy-window FPR budget.
-Activity features improve mean development MAE by only 0.14–0.18%, below the
-3% gate. A [zero-fit chronology correction](reports/core_quality/risk_policy_correction/README.md)
-repairs unavailable-policy-label leakage in the original assessment while keeping
-all decisions frozen. Corrected P90 gain is only 0.66 pp and assessment FPR is
-5.61–10.33%, above 5%; the invalid original assessment remains archived.
-The [plan checklist](plan5G.md#04-tiến-độ-đã-xác-minh--cập-nhật-29112026)
-tracks verified tasks separately from failed quality gates. A fresh compatible
-DLPRB test remains [blocked](reports/core_quality/fresh_data_screen.md), so the
-frozen release remains the deployed model and research stops at the declared limits.
-Training, tuning, calibration, full-data preprocessing and scientific evaluation
-run only on hosted Colab/Kaggle. Local work is limited to code, non-training
-tests, artifact checks, product inference and latency measurements.
-
-**Release:** [v1.0.0](https://github.com/trbk07/5g-network-intelligence/releases/tag/v1.0.0)
-includes the verified demo package and champion manifest. The repository remains
-private; release assets require repository access. Download the package, then run
-`python -m scripts.fetch_demo_assets --demo-archive PATH_TO_5g-demo-assets.tar.gz`
-and `docker compose up --build -d --wait`.
-
-**Problem:** beam-level usage changes make future load hard to inspect from raw
-KPI tables. This project forecasts usage at +1/+6/+24 hours and shows historical
-P90/P95 exceedance scenarios through an explicitly offline replay dashboard.
-
-| Internal holdout | 1h | 6h | 24h |
+| Internal holdout metric | +1h | +6h | +24h |
 | --- | ---: | ---: | ---: |
-| Champion MAE | 0.228237 | 0.250562 | 0.249446 |
+| LightGBM C1 MAE (dataset usage units) | 0.228237 | 0.250562 | 0.249446 |
+| WAPE | 40.98% | 44.29% | 44.87% |
 | Validation-selected baseline MAE | 0.298215 | 0.327570 | 0.326987 |
-| MAE reduction | 23.47% | 23.51% | 23.71% |
+| Relative MAE reduction | 23.47% | 23.51% | 23.71% |
 
-Evaluation is chronological, uses common finite pairs and preserves a pre-holdout
-freeze. Historical risk is not verified congestion; P90 recall is only about
-10-16%. See the [model card](docs/model_card.md), [experiment report](reports/experiment_report.md)
-and [limitations](docs/limitations.md).
+Source: [saved holdout aggregates](reports/champion_benchmark_holdout.csv) and
+[paired comparisons and protocol](reports/week6_results.md). Baselines were
+selected on validation: persistence at +1h/+24h, seasonal naive 24h at +6h.
+The final chronological holdout (672-839) was evaluated once after the
+`pre-holdout` freeze. Closeout reads saved aggregates only.
+All paired BS-bootstrap MAE-difference intervals favor C1; they do not prove
+transfer to unseen networks. DLPRB physical units remain unverified.
 
-**Current product:** Weeks 1-7 are implemented. The historical replay dashboard
-and five-endpoint API run on CPU with the frozen Week 6 champion. See
-[Week 7 startup and verification](docs/week7.md) and
-[product evidence](reports/week7_product_evidence.json).
+GRU-A/B with phase4 and global per-KPI preprocessing were compared on validation;
+C1 remained the selected champion. GRU validation results are not holdout scores:
+[comparison](reports/model_comparison_val.csv), [training summary](reports/week5_training_summary.csv).
+
+```mermaid
+flowchart LR
+    D[Hourly KPI panel] --> F[Causal40 features]
+    F --> L[Frozen LightGBM C1]
+    L --> R[Historical P90/P95 risk engine]
+    L --> A[FastAPI]
+    R --> A
+    A --> S[Streamlit offline replay]
+    S --> C[Docker Compose on CPU]
+```
+
+The lookback contains 168 observed hours. Inputs comprise origin lags,
+target-aligned seasonal history, rolling statistics, phase and supporting KPIs.
+The deployed risk engine compares point forecasts with per-beam historical
+thresholds; it does not serve the research classifier.
+See [architecture](docs/architecture.md) and [model card](docs/model_card.md).
+
+### Run the demo in two steps
+
+Prerequisites: Python 3.12+, the dependencies in `requirements-api.lock.txt`,
+Docker Compose, and the existing `5g-demo-assets.tar.gz` from
+[release v1.0.0](https://github.com/trbk07/5g-network-intelligence/releases/tag/v1.0.0).
+The repository and the existing product release are publicly accessible.
+The package contains actual replay data and the frozen models; installation
+verifies the pinned archive checksum without fitting or accessing the full panel.
 
 ```powershell
-# Prepare 24 verified real-data demo beams from the completed Week 6 artifacts.
-.venv/Scripts/python.exe -m scripts.fetch_demo_assets
+python -m scripts.fetch_demo_assets --demo-archive PATH_TO_5g-demo-assets.tar.gz
 docker compose up --build -d --wait
 ```
 
-Open [the dashboard](http://127.0.0.1:8501) or [API docs](http://127.0.0.1:8000/docs).
-Watch the [two-minute walkthrough](docs/demo_walkthrough.webm), or inspect the
-[real API screenshot](docs/screenshots/api_docs.png).
-For an authorized clean clone, asset setup supports `--download` from existing
-private Kaggle outputs; no public release asset is assumed. The app never trains.
+Open [Streamlit](http://127.0.0.1:8501) and
+[FastAPI Swagger](http://127.0.0.1:8000/docs).
+See [startup details](docs/week7.md) and the [recorded walkthrough](docs/demo_walkthrough.webm).
 
-![Historical offline replay dashboard](reports/figures/week7_dashboard.png)
+| Warm CPU request | p50 (ms) | p95 (ms) |
+| --- | ---: | ---: |
+| 1 beam(s), all horizons + history | 3.107 | 3.685 |
+| 10 beam(s), all horizons + history | 7.797 | 10.492 |
 
-Week 7 model research is isolated to the original fit/validation ranges. It
-does not replace the frozen champion or reuse the final holdout for selection.
-Review [the commented notebook](notebooks/07_product_and_research.ipynb).
-Cloud research completed 12 fits: `deeper_l1` reduces mean normalized validation
-MAE by **0.337%** (a small exploratory gain). It is saved separately as a research
-candidate; the deployed champion and final holdout remain unchanged. See
-[Week 7 results and trade-offs](reports/week7_results.md).
+| Measured footprint | Value |
+| --- | ---: |
+| Cold model load | 6252.019 ms |
+| Process RSS after load | 186585088 bytes |
+| Python traced peak allocations | 58461858 bytes |
+| API Docker image | 142259260 bytes |
+| Dashboard Docker image | 196415076 bytes |
 
-The subsequent chronological search improves mean normalized validation MAE by
-**0.878% vs C1** and **0.543% vs the Week 7 candidate**. Its causal40 ensemble
-combines dense-origin LightGBM with a seasonal residual model at 1h and
-LightGBM/CatBoost at 6h/24h. See [measured results](reports/model_improvement_results.md)
-and [the report-only notebook](notebooks/08_model_improvement_review.ipynb).
-This is an independently loadable research candidate; fresh unseen chronological
-data is required before promotion. The frozen dashboard champion remains intact.
+[Benchmark evidence](reports/core_quality/inference_benchmark.json): Intel
+Core i7-13650HX, Windows, Python 3.12.13; sequential requests with 10 warm-ups
+and 100 repetitions. Timing covers the shared predictor, not HTTP transport.
+Python allocation tracing excludes native LightGBM/NumPy memory. Image sizes
+refer to the recorded images; these are measurements, with no service SLA.
+[Clean-clone QA](reports/core_quality/engineering_qa.md) records 72 CPU/API
+point comparisons across the real demo beams and all horizons.
 
-Later transfer, hurdle and neural studies are reconciled in the
-[common-population research comparison](reports/research_validation_comparison.md).
-The latest fixed 80/20 hurdle/MLP-B blend has validation MAE
-**0.226480 / 0.249664 / 0.248324** at 1/6/24h, lower point estimates than the
-prior Linear blend and other cases in that selected research table. Architecture,
-weights and the ten-epoch refit were fixed before this audit. See the
-[audit and trade-offs](reports/mlp_blend_candidate_analysis.md) and
-[review notebook](notebooks/23_fixed_mlp_blend_candidate_audit.ipynb).
-Zero false-positive rates worsen. The [fixed-threshold risk audit](reports/research_risk_analysis.md)
-shows higher recall/F1 than hurdle but many missed historical exceedances. WAPE remains **40.80% / 44.28% / 44.79%**,
-above the 10% research target. Repeated validation does not establish unseen
-future accuracy or absence of overfitting. The frozen production model remains
-unchanged; no original holdout was replayed for this research.
+![Actual Streamlit historical replay dashboard](docs/screenshots/dashboard.png)
 
-The repository contains dataset ingestion, provenance, panel construction,
-forecasting, historical-risk replay and application components described in
-[the execution plan](plan5G.md). Original release evidence and later exploratory
-model-quality work remain separately documented.
+![Actual FastAPI Swagger interface](docs/screenshots/api_docs.png)
 
-Week 2 adds chronological origins, metrics with coverage flags, a history-only
-evaluator, three baselines and leakage canaries. Run the validation benchmark
-only on a hosted Colab/Kaggle runtime; preserve the historical result files:
+## Research post-mortem - v8.0
 
-```powershell
-python -m scripts.run_baselines --segment val
-```
+The delivered product and the unpromoted research extension have separate outcomes.
 
-See [evaluation protocol](docs/evaluation.md), [baseline analysis](reports/baseline_analysis.md)
-and `notebooks/02_baselines.ipynb`. Validation results are not final holdout results.
-
-LightGBM uses the updated **40-feature** causal contract. Legacy Week 3 44-feature
-and Week 4 static6 artifacts were rejected and retrained on cloud in Week 5. Run training
-inside hosted Colab/Kaggle only (local training is forbidden by the owner):
-
-```powershell
-python -m scripts.train_lgbm
-python -m scripts.evaluate_models --model lightgbm --segment val
-```
-
-See [LightGBM protocol](docs/lightgbm.md), [validation analysis](reports/lightgbm_analysis.md)
-and `notebooks/03_lightgbm.ipynb`. The observed selected configuration is C1;
-Week 5 produces a champion-ready candidate only; Week 6 performs the final freeze
-and holdout evaluation under the updated [plan](plan5G.md).
-
-Week 4 adds GRU-A/B input preprocessing, beam sampling, resumable GPU training
-and validation replay. See [GRU protocol](docs/gru.md) and the
-[GPU pilot measurements](reports/gru_compute.md). Full neural training requires CUDA.
-All training, including synthetic fitting tests, runs only on hosted Colab/Kaggle.
-Local test runs automatically skip tests marked `cloud_training`.
-Use [the commented GRU review notebook](notebooks/04_gru_review.ipynb) to inspect
-the code, debug one beam and view the measured comparison. It does not retrain
-on Run All. All four GRU runs finished on Kaggle; C1 remains better on validation.
-
-Week 5 quality/research evidence is in [the quality gate](reports/model_quality_gate.md),
-[common-mask analysis](reports/model_analysis.md) and [error atlas](reports/error_atlas.md).
-Candidate metadata is in `configs/champion_candidate.yaml`: **not frozen**, holdout disabled.
-P1 quantile bands were skipped because all legacy models required cloud retraining.
-Use [the Week 5 review notebook](notebooks/05_model_quality.ipynb) for code, coverage,
-paired intervals and the atlas; Run All does not train or reopen holdout.
-
-```powershell
-# Historical reproduction only, on hosted Colab/Kaggle; do not overwrite evidence.
-python -m scripts.quality_audit
-python -m scripts.evaluate_models --model lightgbm --segment val --diagnostics
-```
-
-Week 6 is complete: LightGBM C1 was frozen at tag `pre-holdout`, refitted on
-hosted Kaggle CPU with 284/457/414 fixed rounds and evaluated once on the internal
-holdout. No local training or holdout tuning occurred. The deployment configuration
-is `configs/champion.yaml`; Week 5 candidate metadata remains a historical record.
-
-| Horizon | Holdout MAE | Best validation baseline MAE | MAE reduction |
-| --- | ---: | ---: | ---: |
-| 1h | 0.228237 | 0.298215 | 23.47% |
-| 6h | 0.250562 | 0.327570 | 23.51% |
-| 24h | 0.249446 | 0.326987 | 23.71% |
-
-All three paired BS-bootstrap 95% MAE-difference intervals favor C1. Historical
-P90 recall is only 10-16%, so the alerting limitation remains explicit.
-See [final evidence and limitations](reports/week6_results.md),
-[the Week 6 protocol](docs/week6.md) and
-[the readable review notebook](notebooks/06_champion_risk_holdout.ipynb).
-The [private Kaggle review](https://www.kaggle.com/code/truongbaokien/5g-network-intelligence-week6-review)
-displays saved results and never retrains on Run All. Checkpoints remain in
-the [completed private execution Output](https://www.kaggle.com/code/truongbaokien/5g-network-intelligence-week6-final/output).
-
-## Run Week 1
-
-Requires Python 3.12+ and internet access for the public dataset.
-Run commands from the repository root (PowerShell):
-
-```powershell
-uv venv --python 3.12 .venv
-uv pip install --python .venv/Scripts/python.exe -e ".[dev,ml,neural]"
-# Run full-data preparation on hosted Colab/Kaggle, not on this local environment.
-.venv/Scripts/python.exe -m pytest -q
-.venv/Scripts/ruff.exe check .
-```
-
-Or activate a standard Python virtual environment and use `pip install -e ".[dev,ml,neural]"`.
-Full-data pipeline stages run on hosted Colab/Kaggle. The Windows setup/test
-commands above are for the local engineering environment; run
-`python -m scripts.prepare_data --step all` on the hosted runtime instead of
-executing the full-data command locally.
-Individual pipeline stages: `--step download`, `--step panel`, `--step audit`.
-Configuration lives in `configs/data.yaml`; paths resolve from the working directory.
-`requirements-week1.lock.txt` records the validated environment.
-The panel stage also writes `configs/evaluation.yaml` from the resolved split
-decision, keeping it consistent with `data/processed/split.json`. Source manifests
-reject missing or unexpected CSVs in addition to checksum mismatches.
-
-For cloud setup, use [the Colab/Kaggle bootstrap notebook](notebooks/00_runtime_setup.ipynb)
-and [infrastructure instructions](docs/infra.md). It checks the actual GPU and
-checkpoint storage; cloud access and GPU quota must be verified in your own session.
-
-## Data and methodology
-
-Dataset: [NETOP GOTS-F](https://huggingface.co/datasets/netop/gotsf-ds), MIT license.
-The revision is pinned in configuration; the downloaded card and file checksums
-are retained. Please cite Fechete et al., “Goal-Oriented Time-Series Forecasting:
-Foundation Framework Design,” as requested by the dataset authors.
-
-Four hourly KPIs are aligned on numeric time and `(BS, cell, beam)` identifiers.
-NaN remains missing; zero remains observed. Missing keys are outer-aligned as NaN;
-duplicate keys, nonnumeric values and infinities raise errors. Never silently drop rows.
-DLPRB is described as **usage**, since its physical unit is unverified.
-
-The conservative default uses train indices 0–503 for fit, 504–671 for validation,
-and 672–839 for internal holdout. Week 6 and week 11 remain separate. Primary
-splitting requires a documented continuity review and matching source indices.
-Do not train before reviewing `reports/split_decision.md` and `split.json`.
-
-## Outputs
-
-| Path | Content |
+| Question | Controlled evidence and decision |
 | --- | --- |
-| `data/raw/` | Revision-pinned source CSVs, card and provenance |
-| `data/processed/panel.npz` | Main time × beam × KPI panel |
-| `data/processed/panel_meta.json` | Panel schema and provenance |
-| `data/processed/week6.npz`, `week11.npz` | Separate target weeks |
-| `data/processed/split.json` | Inclusive chronological split bounds |
-| `reports/data_manifest.json` | SHA256, size, rows, columns, revision, license |
-| `reports/data_audit.md`, `data_audit.json` | Audit summary and machine-readable detail |
-| `reports/figures/data_audit.png` | Distribution, zeros, sample series, phase profiles |
-| `reports/run_metadata.json` | Config, hash, seed, package versions, Git commit |
+| Why extend point forecasting into risk prediction? | Frozen point-proxy P90 recall is only 16.19% / 10.43% / 10.67%. L1 forecasts target conditional medians and can miss peaks. |
+| Did added features or a classifier solve it? | Activity features gained only 0.1765% / 0.1416% mean MAE across the two folds, below the 3% gate; hierarchy/activity lost to the fixed blend. Corrected P90 recall gain was +0.6639 percentage points against a +10-point gate; FPR was 5.6652% / 5.6067% / 10.3328%, above the 5% budget. **NO GAIN / FPR FAIL**. |
+| What was learned, and what shipped? | We found a multi-step decision-time availability error, added a fail-closed guard and preserved the negative results. The 0-503 development window leaves only 7 causal +24h origins. A compatible independent evaluation remained **BLOCKED**. No research model was promoted; v1.0.0 remains frozen. |
 
-Audit figures include holdout observations for Week 1 data verification only;
-do not use them to tune models. Final internal holdout and historical risk results
-are recorded in [the Week 6 report](reports/week6_results.md).
-This project is historical/offline replay, not live network telemetry. Statistical
-threshold exceedance is not verified congestion or incident detection.
+Disjoint policy and assessment target windows had still allowed policy labels
+from the future at early assessment origins. The correction enforces
+`max(policy_targets) <= min(assessment_origins)` before policy selection.
+The earlier hosted correction retained all scores, cutoffs and controls and
+restricted assessment to origins where policy labels existed; it did not refit.
+It cannot undo prior exposure to development labels or turn beam pairs into
+independent time observations. No additional fitting or evaluation is authorized
+for this closeout, and the historical holdout stays closed.
 
-GitHub repository name: `5g-network-intelligence`. Dashboard name: **5G Network
-Intelligence**. CV title: **5G Network Intelligence — KPI Forecasting & Capacity
-Risk Monitoring**.
+Evidence: [final study report](reports/core_quality/final_report.md),
+[feature ablation](reports/core_quality/forecast_analysis.md),
+[causal correction](reports/core_quality/risk_policy_correction/README.md),
+[complete verification log](docs/CORE_QUALITY_LOG.md).
+The reports retain their original research-goal status; v8.1 closes the project
+administratively while preserving the unmet scientific gates.
+
+## Limitations and reproducibility
+
+- The short series and sparse zero-to-active transitions constrain the observed
+  forecasting results. WAPE is about 41-45%; this does not prove an irreducible error bound.
+- The internal temporal holdout does not test new BSs, networks or later independent periods.
+- Historical P90/P95 exceedances have no operational congestion or incident labels.
+- The interface replays historical relative time; it has no live telemetry ingestion.
+- Latency and footprint describe a sequential CPU prototype, without operational guarantees.
+
+[Model card](docs/model_card.md), [evaluation contract](docs/evaluation.md),
+[limitations](docs/limitations.md), [dataset card](dataset_card.md), and
+[closeout plan](plan5G.md) document scope and provenance. Model artifacts stay
+at v1.0.0; v1.0.1-docs packages documentation and the research post-mortem.
+The [safe review notebook](notebooks/47_causal_network_features_and_alert_policy.ipynb)
+reads saved reports by default. Historical executed snapshots and all results
+under `reports/` are immutable.
+
+Non-fitting engineering QA from an environment with the project development,
+ML and CPU Torch dependencies installed:
+
+```powershell
+ruff check .
+pytest -q -m "not fitting"
+```
+
+`cloud_training` tests are also marked `fitting` before pytest deselection.
+Ruff checks source modules; immutable notebook snapshots are excluded explicitly.
+No training, refitting, tuning, calibration or holdout replay belongs to closeout.
+Code: [MIT](LICENSE), copyright 2026 Truong Bao Kien.
+Dataset attribution remains in the pinned dataset card.

@@ -1,0 +1,72 @@
+# v8.1 closeout QA and documentation release
+
+The deployed model artifact remains frozen v1.0.0. Research ends with
+NO GAIN / FPR FAIL / BLOCKED, without promoting a candidate. This documentation
+release implements the [owner contract](closeout_contract_v8_1.md); it does not
+rewrite the immutable reports' historical goal status.
+
+## Delivered documentation
+
+- Complete v8.0 plan section 0.4 moved to [CORE_QUALITY_LOG](CORE_QUALITY_LOG.md),
+  with only link destinations rebased; the root plan is now a concise v8.1 contract.
+- README separates the frozen product from the research post-mortem and includes
+  saved holdout metrics, architecture, two-step startup, CPU measurements and real screenshots.
+- Model card, a 190-word English portfolio summary with four CV bullets, and ten
+  interview answers explain the conditional-noise caveat and policy-label availability bug.
+
+## Non-fitting local QA
+
+Executed from the isolated closeout worktree using the owner's Python 3.12 project environment:
+
+| Command | Actual result |
+| --- | --- |
+| `ruff check .` | PASS; source modules linted, immutable historical notebook snapshots explicitly excluded |
+| `pytest -q -m "not fitting"` | 429 passed, 2 skipped, 6 deselected in 24.59 s |
+| `git diff --check` | PASS |
+
+Six hosted model/policy-fitting tests were excluded at collection using the
+`fitting` alias for `cloud_training`. No fitting test executed. The two skips
+are optional real-demo HTTP/dashboard and real-artifact integration tests:
+the isolated worktree has neither demo assets nor a running API. Existing real
+product checks remain in [historical engineering evidence](../reports/core_quality/engineering_qa.md).
+No accuracy metric, policy cutoff or holdout result was recomputed.
+
+The CI workflow now runs source lint, all local Markdown/image/anchor checks
+and the full non-fitting suite, with CPU Torch available for forward-only tests.
+Main CI and final release verification are pending until the clean merges finish.
+
+## Preservation and link repairs
+
+Existing report files are compared byte-for-byte with source `8a2e8f6`.
+Mixed-line-ending reports are explicitly exempted from Git normalization in
+`.gitattributes`; their stored bytes are unchanged. Model/config/split/frozen
+holdout tables match main before merge. No training/refitting/tuning/calibration
+or cloud fitting job was launched.
+
+A missing legacy image destination was restored at
+`reports/legacy_w3_w4/figures/data_audit.png` from its original Git blob
+`3d38bd605016c9b94bc7a4859c7abe3f4d4988ca` (the pre-Week-5 figure at
+`60010ed^:reports/figures/data_audit.png`). This adds the archived original,
+without editing an existing report or using the later replacement figure.
+The unchanged dataset card's missing HTML images were fetched from its pinned
+publisher revision; [illustration provenance and checksums](../images/README.md)
+record the exact files. No KPI observations were downloaded.
+
+## Historical tags verified before closeout
+
+| Tag | Annotated tag object | Peeled commit |
+| --- | --- | --- |
+| pre-holdout | `fc5c191f781d1ba0973f135cce4aa5d692a86c81` | `12262838648dbc36cef9ca7390857a88075247cc` |
+| v1.0.0 | `79aaf7184f8939cf209a387a6ff5cb9bed8425bd` | `c976d6ca803496c8fe5e2a32f4cee047c6839cff` |
+
+Local tags match the remote tag objects and commits. Owner Git identity remains
+Truong Bao Kien / `157883397+trbk07@users.noreply.github.com`.
+The owner's original dirty worktree and untracked research files are preserved.
+
+## Documentation release note
+
+Documentation, research post-mortem & portfolio packaging; deployed model artifact remains frozen v1.0.0.
+
+v1.0.0 remains the product release and its existing asset identities are retained.
+The new v1.0.1-docs tag will annotate the closed main branch. There are no new
+model artifacts, prediction metrics or operational claims in this release.

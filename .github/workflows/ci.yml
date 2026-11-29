@@ -19,18 +19,12 @@ jobs:
         run: |
           python -m pip install -r requirements-api.lock.txt
           python -m pip install -e '.[dev]' httpx scikit-learn
+          python -m pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
       - name: Lint
         # Historical executed notebooks are immutable evidence, not lint targets.
-        run: ruff check src scripts tests app
+        run: ruff check .
+      - name: Local Markdown links, image paths and heading anchors
+        run: python -m scripts.check_markdown_links
       - name: Causal, metric, policy-boundary and HTTP contracts (no fitting)
         run: >-
-          python -m pytest -q -p no:cacheprovider -m 'not cloud_training'
-          tests/unit/test_origins.py tests/unit/test_metrics.py
-          tests/unit/test_common_mask.py tests/unit/test_lightgbm_features.py
-          tests/unit/test_leakage.py tests/unit/test_evaluator.py
-          tests/unit/test_baselines.py tests/unit/test_network_context.py
-          tests/unit/test_core_quality_import.py tests/unit/test_policy_chronology.py
-          tests/unit/test_risk_policy_correction.py
-          tests/unit/test_risk_policy_correction_import.py
-          tests/unit/test_core_forecastability.py
-          tests/unit/test_runtime.py tests/integration/test_api.py
+          python -m pytest -q -m 'not fitting'

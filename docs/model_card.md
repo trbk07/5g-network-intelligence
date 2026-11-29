@@ -1,59 +1,93 @@
-# Model card - frozen LightGBM C1
+# Model card - frozen v1.0.0 LightGBM C1
 
-The deployed model is a historical beam-level DLPRB usage forecaster, not a live
-network controller. Intended users are reviewers, researchers and analysts
-exploring offline KPI forecasting and statistical capacity-risk scenarios.
+**Deployment:** three global LightGBM `regression_l1` forecasters with `causal40`
+inputs for hourly DLPRB usage at +1h/+6h/+24h. The original artifact identity is
+freeze commit `12262838648dbc36cef9ca7390857a88075247cc` (`pre-holdout`);
+the product release is v1.0.0. v1.0.1-docs changes packaging documentation only.
 
-Three independent global LightGBM models forecast +1/+6/+24 hours from 168
-observed hours and 40 causal inputs. Native missing values are retained. Beam
-IDs and fit-beam summaries are metadata, not numerical model inputs. The model
-version is the annotated `pre-holdout` commit recorded in the artifact manifest.
+## Data, causal inputs and intended use
 
-Data: NETOP GOTS-F (MIT), revision
-`c9ecaf153354b2cc415c64750a966c47c7f3f6ac`; 2880 beams and four hourly KPIs.
-Physical DLPRB units and continuity with external test weeks are unverified.
-Fallback internal split, validation-only selection and one final holdout are
-documented in [the experiment report](../reports/experiment_report.md).
+NETOP GOTS-F (MIT), revision `c9ecaf153354b2cc415c64750a966c47c7f3f6ac`;
+2,880 beams, four hourly KPIs. A 168-hour observed lookback supplies 40 inputs:
+9 origin lags, 5 target-aligned seasonal, 9 rolling, 2 phase and 15 supporting-KPI
+features. Beam IDs and full-fit beam summaries are metadata, not numerical inputs.
+Zero is observed; NaN remains missing. Absolute errors use dataset usage units;
+physical units and external-week continuity have not been established.
 
-All training occurred on hosted Kaggle, never the owner's computer. Final
-development fit covers hours 0-671, seed 17, fixed rounds 284/457/414 without
-holdout early stopping. Final MAE is 0.228237/0.250562/0.249446, reducing error
-23.47%/23.51%/23.71% relative to validation-selected baselines. See CSV evidence
-for exact values, masks, paired intervals and exclusions.
+Intended use is an offline historical replay for reviewers and analysts.
+The shared predictor serves FastAPI and Streamlit on CPU. Do not use it for
+automated resource allocation or customer-impacting operational alarms.
 
-Outputs are point usage forecasts. Normal/Warning/Critical statuses compare
-points with development-fitted historical P90/P95. These are not forecast
-quantiles, congestion probabilities, verified incidents or guaranteed coverage.
-No predictive bands are supplied. Missing values use JSON null; exclusions have
-explicit reasons. All-missing target history is excluded from risk scoring.
+## Frozen evaluation
 
-Do not use this demo for automated resource allocation, customer-impacting
-alarms, live operational decisions or claims of cross-network generalization.
-P90 recall is only about 10-16%. Low-load WAPE and actual-zero errors are material
-weaknesses. Inspect [limitations](limitations.md) before interpreting results.
+Development selection: fit 0-503, validation 504-671. The selected champion was
+refitted on hosted Kaggle using 0-671 with fixed rounds 284/457/414, seed 17.
+The internal holdout 672-839 was opened once after freeze and is now closed.
+No holdout early stopping, threshold tuning or candidate selection is allowed.
 
-The later improved ensemble is a separate research-only candidate, evaluated
-on reused validation. It is not silently promoted to this frozen model. A new
-promotion requires unseen chronological data and a frozen evaluation protocol.
+| Internal holdout metric | +1h | +6h | +24h |
+| --- | ---: | ---: | ---: |
+| LightGBM C1 MAE (dataset usage units) | 0.228237 | 0.250562 | 0.249446 |
+| WAPE | 40.98% | 44.29% | 44.87% |
+| Validation-selected baseline MAE | 0.298215 | 0.327570 | 0.326987 |
+| Relative MAE reduction | 23.47% | 23.51% | 23.71% |
 
-The completed bounded v8 study adds causal network/activity feature ablations
-and frozen risk policies selected under a 5% policy-window FPR budget,
-using development indices 0–503 only.
-Activity-arm mean MAE gains of 0.14–0.18% do not meet the 3% gate; both feature
-arms lose to the matched fixed-blend research control. The later
-[hosted chronology correction](../reports/core_quality/risk_policy_correction/README.md)
-repairs the unavailable-policy-label error without refitting or selecting new
-decisions. Corrected P90 mean recall gain is 0.66 pp and FPR is 5.61–10.33%, failing
-the practical risk gate. The original invalid assessment remains archived;
-only the separate corrected assessment is decision-time causal.
-See [the final report](../reports/core_quality/final_report.md) and
-[the independent-data blocker](../reports/core_quality/fresh_data_screen.md).
-It does not change this model, certify calibrated probabilities or establish
-fresh-time generalization. Current-source product QA includes72 CPU/API point
-comparisons and a fresh remote-clone Docker check; details and source identities
-are in [engineering QA](../reports/core_quality/engineering_qa.md).
+Sources: [point aggregates](../reports/champion_benchmark_holdout.csv),
+[paired BS intervals](../reports/paired_comparison_holdout.csv),
+[final protocol and counts](../reports/week6_results.md).
+All comparisons use common finite pairs. The baseline identity was fixed on
+validation. BS-cluster intervals do not establish future-network generalization.
+GRU-A/B (phase4, global per-KPI preprocessing) remained validation comparators:
+[results](../reports/model_comparison_val.csv).
 
-Artifacts have SHA256 manifests and independent load/predict parity checks.
-The app profile uses CPU LightGBM and has no Torch/CUDA dependency. Dataset
-attribution is in `dataset_card.md`; artifact access currently requires the
-authorized private project outputs.
+## Historical risk and mathematical limitation
+
+Per-beam historical P90/P95 thresholds are computed from development data.
+Normal/Warning/Critical statuses compare point forecasts with those thresholds;
+these are neither forecast quantiles nor incident probabilities. Missing values
+use JSON null and exclusions have explicit reasons. Near-zero/low-activity guards
+and the P90=P95 case are explicit; an all-missing target history is excluded.
+
+Minimizing expected absolute error targets a conditional median. Rare high-load
+outcomes can therefore lie well above the L1-optimal forecast, especially with
+sparse activity. Lower MAE does not imply high threshold recall. Frozen P90
+recall is 16.19% / 10.43% / 10.67%; P95 recall is 8.56% / 4.42% / 4.74%.
+[Saved risk counts](../reports/risk_holdout.csv) distinguish misses, false
+alarms and base rates. No predictive bands are supplied.
+
+## Why v8.0 did not replace this model
+
+Hierarchy/activity ablations failed the practical MAE gate; activity mean gains
+were 0.1765% / 0.1416% and both arms lost to the stronger matched control.
+The multi-step risk assessment initially used policy labels unavailable at early
+assessment origins. A fail-closed guard now requires
+`max(policy_targets) <= min(assessment_origins)`. The completed hosted correction
+kept scores, cutoffs and controls frozen. Its primary P90 mean recall gain was
++0.6639 percentage points, with FPR 5.6652% / 5.6067% / 10.3328%, failing the
+predeclared gates. Only 7 causal +24h origins remain in development 0-503.
+No compatible independent evaluation was available; no candidate was promoted.
+
+[Feature report](../reports/core_quality/forecast_analysis.md),
+[corrected risk evidence](../reports/core_quality/risk_policy_correction/README.md),
+[fresh-data screen](../reports/core_quality/fresh_data_screen.md),
+[historical verification log](CORE_QUALITY_LOG.md).
+The closed research procedure does not turn negative gates into successful outcomes.
+
+## Limits, reproducibility and closeout
+
+WAPE of about 41-45% reflects measured residual error on this sparse, short panel.
+Unobserved scheduling, traffic and mobility can contribute conditional noise;
+their causal contributions and a mathematical irreducible floor were not measured.
+The negative feature study does not prove no better predictor can exist.
+
+The internal holdout covers one network and a short period. Historical thresholds
+have no operational event labels; no cross-network, live or service-guarantee claim
+is supported. [CPU benchmark](../reports/core_quality/inference_benchmark.json)
+and [engineering QA](../reports/core_quality/engineering_qa.md) describe their
+actual measurement scopes separately from accuracy.
+
+[Release assets](https://github.com/trbk07/5g-network-intelligence/releases/tag/v1.0.0)
+retain the frozen model, checksums and demo package in the public repository.
+Historical execution notebooks and all
+`reports/` results stay unchanged. Closeout performs zero model/policy/calibration
+fits, uses saved aggregates and non-fitting tests, and keeps the holdout closed.

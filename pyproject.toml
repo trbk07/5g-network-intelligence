@@ -24,12 +24,16 @@ include = ["src*"]
 pythonpath = ["."]
 testpaths = ["tests"]
 addopts = "--basetemp=.pytest_tmp"
-markers = ["cloud_training: model fitting tests allowed only on hosted Colab/Kaggle"]
+markers = [
+    "cloud_training: model fitting tests allowed only on hosted Colab/Kaggle",
+    "fitting: model or policy fitting; excluded from closeout QA",
+]
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-extend-exclude = [".uv-cache", ".venv", ".pytest_tmp"]
+# Executed notebook snapshots are immutable evidence; lint their source modules.
+extend-exclude = [".uv-cache", ".venv", ".pytest_tmp", "*.ipynb"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]

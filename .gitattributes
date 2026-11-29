@@ -23,3 +23,11 @@ reports/core_quality/forecastability_completion/kaggle_execution.log -text -eol 
 reports/core_quality/risk_policy_correction/results/*.csv -text -eol whitespace=cr-at-eol
 reports/core_quality/risk_policy_correction/results/*.json -text -eol whitespace=cr-at-eol
 reports/core_quality/risk_policy_correction/execution.log -text -eol whitespace=cr-at-eol
+
+# These committed Markdown reports contain mixed original line endings.
+# Preserve their bytes on checkout; closeout must not normalize old evidence.
+reports/hurdle_candidate_analysis.md -text -eol whitespace=cr-at-eol
+reports/legacy_w3_w4/baseline_analysis.md -text -eol whitespace=cr-at-eol
+reports/legacy_w3_w4/lightgbm_analysis.md -text -eol whitespace=cr-at-eol
+reports/risk_tradeoff_val.md -text -eol whitespace=cr-at-eol
+reports/transfer_ablation_decision.md -text -eol whitespace=cr-at-eol
