@@ -1,5 +1,6 @@
 """Allowlisted cloud transport and readable review/worker notebooks; no fitting."""
 
+import argparse
 import json
 import shutil
 import subprocess
@@ -19,7 +20,7 @@ def sha256(path):
     return file_sha256(Path(path))
 
 
-def notebook(commit, bundle_hash, training=False):
+def notebook(commit, bundle_hash, training=False, manifest_hash=None):
     cells = []
 
     def add(kind, source):
@@ -46,28 +47,47 @@ def notebook(commit, bundle_hash, training=False):
         "At +24h, the original scoring contract leaves only seven policy origins; report this limitation. "
         "Select thresholds and strongest point control only on policy labels; report actual "
         "assessment FPR without readjustment. These are reused development windows, never a fresh test.\n")
-    add("code", f"RUN_TRAINING = {training!r}\nSOURCE_COMMIT = {commit!r}\nBUNDLE_SHA256 = {bundle_hash!r}\n")
+    add("code", f"RUN_TRAINING = {training!r}\nSOURCE_COMMIT = {commit!r}\nBUNDLE_SHA256 = {bundle_hash!r}\nINPUT_MANIFEST_SHA256 = {manifest_hash!r}\n")
     add("markdown", "## Configuration and reproducible source\n\n"
         "The private source dataset contains named Python modules, this protocol, a "
         "504-hour prefix and previously verified comparator scores. A manifest pins "
         "each file. Checkpoints are retained only in Kaggle Output. "
         "Review Run All does not fit or select policy thresholds.\n")
-    add("code", "from pathlib import Path\nimport hashlib, json, os, subprocess, sys, tarfile, zipfile\n"
+    add("code", "from pathlib import Path\nimport hashlib, json, os, shutil, subprocess, sys, tarfile, zipfile\n"
         "if RUN_TRAINING:\n"
         "    if os.name == 'nt' or not Path('/kaggle/working').is_dir():\n"
         "        raise RuntimeError('Hosted Kaggle execution is required')\n"
         "    bundles = list(Path('/kaggle/input').rglob('core_quality_source.zip'))\n"
-        "    if len(bundles) != 1:\n        raise RuntimeError('Attach exactly one pinned source dataset')\n"
-        "    if hashlib.sha256(bundles[0].read_bytes()).hexdigest() != BUNDLE_SHA256:\n"
-        "        raise RuntimeError('Source transport checksum mismatch')\n"
         "    PROJECT = Path('/kaggle/working/core_quality')\n"
         "    PROJECT.mkdir(exist_ok=False)\n"
-        "    with zipfile.ZipFile(bundles[0]) as archive:\n"
-        "        for name in archive.namelist():\n"
-        "            destination = (PROJECT / name).resolve()\n"
-        "            if not destination.is_relative_to(PROJECT.resolve()):\n"
-        "                raise RuntimeError('Unsafe archive member')\n"
-        "        archive.extractall(PROJECT)\n"
+        "    if len(bundles) == 1:\n"
+        "        if hashlib.sha256(bundles[0].read_bytes()).hexdigest() != BUNDLE_SHA256:\n"
+        "            raise RuntimeError('Source transport checksum mismatch')\n"
+        "        with zipfile.ZipFile(bundles[0]) as archive:\n"
+        "            for name in archive.namelist():\n"
+        "                if not (PROJECT / name).resolve().is_relative_to(PROJECT.resolve()):\n"
+        "                    raise RuntimeError('Unsafe archive member')\n"
+        "            archive.extractall(PROJECT)\n"
+        "    elif not bundles:\n"
+        "        # Kaggle automatically extracts uploaded ZIP datasets. Preserve\n"
+        "        # the same source identity by checking the pinned member manifest.\n"
+        "        manifests = [p for p in Path('/kaggle/input').rglob('input_manifest.json')\n"
+        "            if hashlib.sha256(p.read_bytes()).hexdigest() == INPUT_MANIFEST_SHA256]\n"
+        "        if len(manifests) != 1:\n"
+        "            raise RuntimeError('Attach exactly one source with the pinned manifest')\n"
+        "        manifest_path = manifests[0]\n"
+        "        pinned = json.loads(manifest_path.read_text())\n"
+        "        for name, digest in pinned['files'].items():\n"
+        "            source = (manifest_path.parent / name).resolve()\n"
+        "            if not source.is_relative_to(manifest_path.parent.resolve()):\n"
+        "                raise RuntimeError('Unsafe source member')\n"
+        "            if hashlib.sha256(source.read_bytes()).hexdigest() != digest:\n"
+        "                raise RuntimeError(f'Source member checksum mismatch: {name}')\n"
+        "            destination = PROJECT / name\n"
+        "            destination.parent.mkdir(parents=True, exist_ok=True)\n"
+        "            shutil.copyfile(source, destination)\n"
+        "        shutil.copyfile(manifest_path, PROJECT / 'input_manifest.json')\n"
+        "    else:\n        raise RuntimeError('Ambiguous source attachments')\n"
         "    os.chdir(PROJECT)\n    sys.path.insert(0, str(PROJECT))\n"
         "    os.environ['SOURCE_GIT_COMMIT'] = SOURCE_COMMIT\n"
         "    import yaml\n    print(yaml.safe_load(Path('configs/core_quality.yaml').read_text()))\n"
@@ -128,7 +148,16 @@ def notebook(commit, bundle_hash, training=False):
             "nbformat": 4, "nbformat_minor": 5}
 
 
-def main():
+def main(refresh=False):
+    if refresh:
+        info = json.loads(Path("reports/core_quality/package.json").read_text())
+        for training, path in ((False, Path("notebooks") / NOTEBOOK),
+                               (True, Path(info["stage"]) / "worker" / NOTEBOOK)):
+            path.write_text(json.dumps(notebook(info["source_commit"], info["bundle_sha256"],
+                training=training, manifest_hash=info["input_manifest_sha256"]), indent=2,
+                ensure_ascii=False), encoding="utf-8")
+        print("Refreshed launcher/review only; original source bundle unchanged.")
+        return
     commit = subprocess.check_output(["git", "-c", "safe.directory=D:/5G", "rev-parse", "HEAD"], text=True).strip()
     stage = Path(f".cache/core-quality-{commit[:8]}")
     stage.mkdir(parents=True, exist_ok=False)
@@ -180,11 +209,12 @@ def main():
     (dataset / "dataset-metadata.json").write_text(json.dumps({
         "id": "truongbaokien/5g-ni-core-quality-v8-source",
         "title": "5G NI Core Quality V8 Source", "licenses": [{"name": "MIT"}]}))
-    review = notebook(commit, digest)
+    manifest_digest = sha256(source / "input_manifest.json")
+    review = notebook(commit, digest, manifest_hash=manifest_digest)
     Path("notebooks", NOTEBOOK).write_text(json.dumps(review, indent=2, ensure_ascii=False), encoding="utf-8")
     worker = stage / "worker"
     worker.mkdir()
-    (worker / NOTEBOOK).write_text(json.dumps(notebook(commit, digest, training=True), indent=2,
+    (worker / NOTEBOOK).write_text(json.dumps(notebook(commit, digest, training=True, manifest_hash=manifest_digest), indent=2,
                                              ensure_ascii=False), encoding="utf-8")
     (worker / "kernel-metadata.json").write_text(json.dumps({
         "id": f"truongbaokien/{SLUG}", "title": "5G NI Causal Network Features and Alert Policy",
@@ -202,4 +232,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh-notebooks", action="store_true")
+    main(refresh=parser.parse_args().refresh_notebooks)

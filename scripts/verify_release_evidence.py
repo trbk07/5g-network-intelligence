@@ -1,5 +1,6 @@
 """Read-only release audit: pinned data, frozen artifacts, saved outputs and documentation links."""
 
+import argparse
 import json
 import re
 import subprocess
@@ -12,6 +13,9 @@ from src.utils.config import load_config
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=Path("reports/release_evidence_audit.json"))
+    args = parser.parse_args()
     root = Path.cwd()
     checks = []
 
@@ -79,7 +83,8 @@ def main():
         "scope": "Pinned inputs and frozen outputs checked without training or final replay; local doc targets only, no remote link availability claim",
         "checks": checks,
     }
-    Path("reports/release_evidence_audit.json").write_text(
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
         json.dumps(result, indent=2), encoding="utf-8", newline="\n"
     )
     print("Release evidence:", result["status"], ";", len(checks), "checks")

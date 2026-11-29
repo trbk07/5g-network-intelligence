@@ -1,0 +1,11 @@
+{
+  "source_commit": "9319837c838361d2bad9453ba6384be3b4dc0dc3",
+  "bundle_sha256": "3519a4c0866d524cf06dd66e55f3782171e01fc0bb4bf4958c6fa1d91895ecb2",
+  "bytes": 83664185,
+  "input_manifest_sha256": "a11f7516222198130186d6fea037df0f2fae1752c651cdf46a86751988c54008",
+  "source_files": 109,
+  "training_performed": false,
+  "checkpoints_in_transport": false,
+  "original_values_504_onward_present": false,
+  "stage": ".cache/core-quality-9319837c"
+}
